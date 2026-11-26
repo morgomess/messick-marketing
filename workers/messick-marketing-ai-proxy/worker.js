@@ -214,8 +214,13 @@ function cleanHeadline(title) {
 __name(cleanHeadline, "cleanHeadline");
 function deriveHeadline(f) {
   const angle = f["Angle/Hook"] || "";
-  const m = angle.match(/overlay text:\s*(.+?)\s*(?:\r?\n|description:|link target:|$)/i);
-  const raw = m && m[1] ? m[1] : cleanHeadline(f["Title"]);
+  // A quoted overlay ends at its closing quote (2026-11-26). The unquoted form used to read to the
+  // end of the line, so a brief with Overlay text: '...' mid-paragraph composited its own keywords,
+  // word count and Link: onto the pin (sessions/2026-08-12-pin-overlay-extractor-bug.md).
+  const quoted = angle.match(/overlay text:\s*(?:'(.+?)'(?=[\s.,;:!?)]|$)|"(.+?)"|\u2018(.+?)\u2019|\u201C(.+?)\u201D)/i);
+  const loose = angle.match(/overlay text:\s*(.+?)\s*(?:\r?\n|description:|link target:|link:|keywords?:|tone:|cta:|\d+\s*-\s*\d+\s*words|$)/i);
+  const picked = quoted ? quoted.slice(1).find(Boolean) : loose && loose[1];
+  const raw = picked ? picked : cleanHeadline(f["Title"]);
   return sanitizeHeadline(raw);
 }
 __name(deriveHeadline, "deriveHeadline");
@@ -915,7 +920,12 @@ ${text}`,
                 console.log("AIOS HCTI composite failed for", brief.id, "- using bare photo:", String(e));
               }
             }
-            visualAttachments = [{ url: pinUrl || photoUrl }];
+            // A pin without its composited headline is worse than no pin (pin audit 2026-08-07, defect B):
+            // when Pinterest is a channel and both compositors failed, no image is attached, so the record
+            // shows up on the review page without one instead of publishing a bare photo.
+            const pinBound = channels.includes("Pinterest");
+            if (!pinUrl && pinBound) pinVariant = "composite-failed";
+            visualAttachments = pinUrl ? [{ url: pinUrl }] : pinBound ? null : [{ url: photoUrl }];
           } else if (type === "Reel" && REEL_STORYBOARD_FRAMES > 0) {
             const frames = [];
             for (let i = 0; i < REEL_STORYBOARD_FRAMES; i++) {
