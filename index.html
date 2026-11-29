@@ -334,6 +334,7 @@ h2.sh.on-dark em{color:var(--steel-light)}
 .contact-body{font-size:.95rem;font-weight:300;color:var(--text-muted-light);line-height:1.85;margin-bottom:1.5rem}
 .contact-email{display:flex;align-items:center;gap:.7rem;margin-bottom:1.5rem}
 .contact-email svg{width:16px;height:16px;stroke:var(--steel);fill:none;stroke-width:1.5;flex-shrink:0}
+.contact-body a{color:var(--steel)}
 .contact-email a{font-size:.9rem;color:var(--steel);text-decoration:none;transition:color .2s}
 .contact-email a:hover{color:var(--black)}
 .contact-list{list-style:none}
@@ -487,26 +488,31 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MarketingAgency",
+  "@type": "Organization",
+  "@id": "https://messickmarketing.com/#organization",
   "name": "Messick Marketing",
   "url": "https://messickmarketing.com",
-  "description": "Healthcare marketing agency specializing in vascular, vein, and interventional radiology practices.",
+  "logo": "https://messickmarketing.com/logo.png",
+  "image": "https://messickmarketing.com/og-image.jpg",
+  "email": "morgan@messickmarketing.com",
+  "description": "Healthcare content marketing that grows specialty practices by reaching the right patients: social media, video, blogs and websites.",
+  "slogan": "Ads rent attention. Content earns trust.",
   "areaServed": "United States",
-  "serviceType": [
-    "Healthcare Marketing",
-    "Website Design",
-    "SEO",
-    "Paid Advertising",
-    "Content Marketing"
+  "founder": { "@type": "Person", "name": "Morgan Messick", "jobTitle": "Founder & Lead Strategist" },
+  "knowsAbout": [
+    "Healthcare content marketing",
+    "Social media management for specialty practices",
+    "Patient education blogs and long-form content",
+    "Healthcare video and YouTube channel management",
+    "Medical practice website design and web copy",
+    "Local SEO and AI search visibility for medical practices"
   ],
-  "audience": {
-    "@type": "MedicalBusiness",
-    "audienceType": [
-      "Vascular Surgery Practices",
-      "Vein Clinics",
-      "Interventional Radiology Clinics"
-    ]
-  }
+  "sameAs": [
+    "https://www.linkedin.com/company/messick-marketing/",
+    "https://www.youtube.com/@messickmarketing",
+    "https://www.instagram.com/messickmarketing",
+    "https://www.facebook.com/profile.php?id=61588691457371"
+  ]
 }
 </script>
   <!-- Microsoft Clarity -->
@@ -564,7 +570,7 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
           <h1 class="hero-headline">Content that reaches the patients<br>your practice was <em>built for.</em></h1>
           <p class="hero-body">Specialty practices don't need everyone. They need the patients who qualify for what they do, and most of those patients don't know the treatment exists yet. We create the social, video, blog and web content that reaches them and earns their trust before they book.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-steel">Book My Growth Assessment</a>
+            <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn btn-steel" target="_blank" rel="noopener">Book My Growth Assessment</a>
             <a href="#visibility" class="btn btn-ghost">View Services</a>
           </div>
         </div>
@@ -913,6 +919,7 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
       <p class="eyebrow">Growth Assessment</p>
       <h2 class="contact-headline">Who are your right patients, and is your content reaching them?</h2>
       <p class="contact-body">Request a growth assessment and we&apos;ll look at who your practice is built to treat, where those patients are searching, and whether your content meets them there.</p>
+      <p class="contact-body">Rather talk it through? <a href="https://calendly.com/morgan-messickmarketing/30min" target="_blank" rel="noopener">Book a 30 minute call</a>. No pitch decks, just a conversation.</p>
       <div class="contact-email">
         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <a href="mailto:morgan@messickmarketing.com">morgan@messickmarketing.com</a>

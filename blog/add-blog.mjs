@@ -190,7 +190,7 @@ ${relatedCards}
 `<section class="cta-strip">
   <h2>Content that actually<br><em>moves the needle.</em></h2>
   <p>We build your content strategy and handle the execution, so the right people find your practice. You focus on patients.</p>
-  <a href="/#contact" class="btn-white">Let's Get Started</a>
+  <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn-white" target="_blank" rel="noopener">Book My Growth Assessment</a>
 </section>`;
   html = html.replace(/<section class="cta-strip">[\s\S]*?<\/section>/, cta);
 
