@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Google Business Profile Checkup | Messick Marketing</title>
+  <meta name="description" content="A free Google Business Profile checkup for local businesses in Savannah, Bluffton, Hilton Head and Charleston. 15 minutes, the top 5 fixes in plain words, no pitch." />
+  <link rel="canonical" href="https://messickmarketing.com/smallbiz"/>
+  <meta property="og:title" content="Free Google Business Profile Checkup" />
+  <meta property="og:description" content="15 minutes on your Google profile and a short list of the top 5 fixes. For local businesses from Savannah to Charleston." />
+  <meta property="og:url" content="https://messickmarketing.com/smallbiz" />
+  <meta property="og:image" content="https://messickmarketing.com/og-image.jpg" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/tex-gyre-heros" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #111111; --white: #faf8f5; --blue: #3a6b8a; --blue-light: #5a9ab8;
+      --blue-pale: #e8f2f7; --gray: #666; --gray-light: #e8e6e3;
+      --font-display: 'TeX Gyre Heros', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    }
+    body { font-family: var(--font-body); background: var(--white); color: var(--black); font-size: 17px; line-height: 1.6; }
+    a { color: inherit; }
+
+    nav { background: var(--black); height: 80px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { height: 60px; width: auto; display: block; }
+    .nav-cta { background: var(--blue); color: var(--white); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.6rem 1rem; border-radius: 2px; }
+    .nav-cta:hover { background: #315c76; }
+
+    .hero { background: var(--black); color: var(--white); padding: 72px 32px 88px; text-align: center; }
+    .eyebrow { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 20px; }
+    .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.3rem, 5.5vw, 4.2rem); line-height: 1.1; max-width: 900px; margin: 0 auto 24px; }
+    .hero h1 em { font-style: normal; color: var(--blue-light); }
+    .hero p { color: rgba(250,248,245,0.78); max-width: 620px; margin: 0 auto 36px; font-size: 1.1rem; font-weight: 300; }
+    .btn { display: inline-block; background: var(--blue); color: var(--white); text-decoration: none; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.9rem; padding: 1.05rem 2rem; border-radius: 2px; transition: background 0.2s; }
+    .btn:hover { background: var(--blue-light); }
+    .fine { display: block; margin-top: 14px; font-size: 0.85rem; color: rgba(250,248,245,0.55); }
+
+    section.block { max-width: 980px; margin: 0 auto; padding: 80px 32px 0; }
+    .label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 3.5vw, 2.5rem); line-height: 1.15; margin-bottom: 20px; }
+    .lede { color: var(--gray); max-width: 680px; }
+
+    .checks { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 36px; }
+    .checks li { background: #fff; border: 1px solid var(--gray-light); border-top: 3px solid var(--blue); padding: 22px 22px 24px; border-radius: 2px; }
+    .checks strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin-bottom: 6px; }
+    .checks span { color: var(--gray); font-size: 0.95rem; }
+
+    .steps { counter-reset: s; list-style: none; margin-top: 32px; display: grid; gap: 14px; max-width: 720px; }
+    .steps li { counter-increment: s; position: relative; padding-left: 56px; min-height: 40px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-pale); color: var(--blue); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+    .who { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .who span { background: var(--blue-pale); color: var(--blue); padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; }
+
+    .about { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 720px; }
+
+    .cta { background: var(--black); color: var(--white); text-align: center; padding: 80px 32px; margin-top: 88px; }
+    .cta h2 { color: var(--white); margin-bottom: 14px; }
+    .cta p { color: rgba(250,248,245,0.75); max-width: 560px; margin: 0 auto 30px; }
+
+    footer { background: var(--black); border-top: 1px solid #2a2a2a; color: rgba(250,248,245,0.5); text-align: center; padding: 26px 32px; font-size: 0.85rem; }
+    footer a { color: rgba(250,248,245,0.75); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 18px; height: 68px; }
+      .nav-logo img { height: 46px; }
+      .nav-cta { font-size: 0.7rem; padding: 0.5rem 0.75rem; }
+      .hero { padding: 56px 22px 68px; }
+      section.block { padding: 60px 22px 0; }
+    }
+  </style>
+  <!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xc2edikxg7");
+</script>
+<!-- End Microsoft Clarity -->
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1294794672598859');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><img src="/logo.png" alt="Messick Marketing" decoding="async"></a>
+  <a href="https://calendly.com/morgan-messickmarketing/30min" class="nav-cta book" target="_blank" rel="noopener">Book a checkup</a>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">Savannah &middot; Bluffton &middot; Hilton Head &middot; Charleston</p>
+  <h1>Show up when locals search for <em>what you do.</em></h1>
+  <p>A free Google Business Profile checkup for local small businesses. I spend 15 minutes on your profile and send you the top 5 fixes, in plain words. No cost and no pitch.</p>
+  <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn book" target="_blank" rel="noopener">Book my free checkup</a>
+  <span class="fine">Pick any open time. All you need is your business name.</span>
+</header>
+
+<section class="block">
+  <p class="label">Why it matters</p>
+  <h2>Your Google profile is often the first thing a new customer sees.</h2>
+  <p class="lede">When someone nearby searches "nail salon near me" or "plumber in Bluffton", Google shows a map and a few business profiles before any website. Small gaps on that profile quietly send people to the next business on the list.</p>
+
+  <ul class="checks">
+    <li><strong>Categories and services</strong><span>Whether Google knows everything you actually do, so you show up for each of those searches.</span></li>
+    <li><strong>Hours</strong><span>Regular hours, holiday hours and special hours, so nobody drives to a locked door.</span></li>
+    <li><strong>Photos</strong><span>Recent, real photos of your place, your work and your team.</span></li>
+    <li><strong>Reviews</strong><span>How many you have, how recent they are, and whether each one got a reply.</span></li>
+    <li><strong>Contact and booking</strong><span>Phone, website and booking links that work and point to the right place.</span></li>
+    <li><strong>Updates</strong><span>Whether the profile looks active, with posts and offers people can see.</span></li>
+  </ul>
+</section>
+
+<section class="block">
+  <p class="label">How it works</p>
+  <h2>Three steps, about 15 minutes of your time.</h2>
+  <ol class="steps">
+    <li>Book a time and tell me your business name.</li>
+    <li>I look over your profile the way a new customer and Google see it.</li>
+    <li>You get a short list of the top 5 fixes, in plain words, that you can make yourself.</li>
+  </ol>
+
+  <div class="who">
+    <span>Salons and barbers</span><span>Gyms and studios</span><span>Trades and home services</span><span>Restaurants and cafes</span><span>Shops and boutiques</span><span>Any local business</span>
+  </div>
+</section>
+
+<section class="block about">
+  <p class="label">Who you'll talk to</p>
+  <h2>I'm Morgan, owner of Messick Marketing.</h2>
+  <p class="lede">I set up and manage Google Business Profiles and local search for practices and local businesses. If you want help with the fixes after the checkup, we can talk about it. If you'd rather do them yourself, that's what the list is for.</p>
+</section>
+
+<section class="cta">
+  <h2>Get your free checkup.</h2>
+  <p>15 minutes, the top 5 fixes, no pitch.</p>
+  <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn book" target="_blank" rel="noopener">Book my free checkup</a>
+</section>
+
+<footer>
+  <a href="/">Messick Marketing</a> &middot; &copy; 2026 Messick Marketing. All rights reserved.
+</footer>
+
+<script>
+  document.querySelectorAll('a.book').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (window.fbq) fbq('trackCustom', 'GBPCheckupClick');
+      if (window.clarity) clarity('event', 'gbp_checkup_book');
+    });
+  });
+</script>
+
+</body>
+</html>
