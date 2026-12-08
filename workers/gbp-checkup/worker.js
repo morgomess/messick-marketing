@@ -24,6 +24,17 @@ export default {
     const h = cors(origin);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     const url = new URL(req.url);
+    const m = url.pathname.match(/^\/r\/([a-z0-9-]+\.(png|pdf))$/);
+    if (req.method === 'GET' && m) {
+      const body = await env.GBP_REPORTS.get(m[1], 'arrayBuffer');
+      if (!body) return new Response('Not found', { status: 404 });
+      return new Response(body, { headers: {
+        'Content-Type': m[2] === 'pdf' ? 'application/pdf' : 'image/png',
+        'Content-Disposition': 'inline; filename="google-business-profile-checkup.' + m[2] + '"',
+        'Cache-Control': 'public, max-age=86400',
+        'X-Robots-Tag': 'noindex, nofollow',
+      } });
+    }
     if (req.method !== 'POST' || url.pathname !== '/checkup') {
       return new Response('Not found', { status: 404, headers: h });
     }

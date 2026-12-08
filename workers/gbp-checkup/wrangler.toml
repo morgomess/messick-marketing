@@ -10,3 +10,9 @@ account_id = "2bfca046889b3aa600b9cf0f39228024"
 
 [vars]
 ML_GROUP = "206306259956139878"
+
+# Report files (PNG and PDF) for the checkup emails, served at /r/<key>.
+# Keys are <slug>-<random>, uploaded by claude-memory/tools/gbp-report.mjs --publish.
+[[kv_namespaces]]
+binding = "GBP_REPORTS"
+id = "8f2b0d69f5a44e7cb4eb15c5906236d3"
