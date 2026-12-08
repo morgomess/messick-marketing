@@ -64,7 +64,7 @@
     .who { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
     .who span { background: var(--blue-pale); color: var(--blue); padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; }
 
-    .about { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; max-width: 860px; padding-bottom: 88px; }
+    .about { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; max-width: 860px; }
     @media (min-width: 700px) { .about { grid-template-columns: 180px 1fr; gap: 44px; } }
     .about-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 10px 28px rgba(17,17,17,0.15); }
     @media (max-width: 699px) { .about-photo { width: 140px; height: 140px; } }
@@ -94,7 +94,9 @@
       .hero { padding: 56px 22px 68px; }
       section.block { padding: 60px 22px 0; }
     }
-  </style>
+      section.block.about { padding-bottom: 96px; }
+    @media (max-width: 600px) { section.block.about { padding-bottom: 64px; } }
+</style>
   <!-- Microsoft Clarity -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
