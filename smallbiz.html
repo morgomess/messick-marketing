@@ -54,6 +54,13 @@
     .steps li { counter-increment: s; position: relative; padding-left: 56px; min-height: 40px; }
     .steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-pale); color: var(--blue); font-weight: 700; display: flex; align-items: center; justify-content: center; }
 
+    .how { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    @media (min-width: 900px) { .how { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
+    .peek { position: relative; max-width: 420px; margin: 0 auto; padding: 18px; }
+    .peek-frame { height: 430px; overflow: hidden; transform: rotate(2deg); box-shadow: 0 18px 40px rgba(17,17,17,0.18), 0 2px 6px rgba(17,17,17,0.08); border-radius: 3px; background: #fff; }
+    .peek-frame img { width: 100%; height: auto; display: block; }
+    .peek-frame::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(250,248,245,0), var(--white)); }
+    .peek-cap { text-align: center; font-size: 0.85rem; color: var(--gray); margin-top: 14px; }
     .who { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
     .who span { background: var(--blue-pale); color: var(--blue); padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; }
 
@@ -144,13 +151,21 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 </section>
 
 <section class="block">
+  <div class="how">
+  <div>
   <p class="label">How it works</p>
   <h2>Simple and quick.</h2>
   <ol class="steps">
     <li>Send me your business name, location and email below.</li>
     <li>I look over your Google profile.</li>
-    <li>I email you your top 5 opportunities, in plain words, to keep.</li>
+    <li>I email you a one-page report with your top 5 opportunities, in plain words, to keep.</li>
   </ol>
+  </div>
+  <figure class="peek">
+    <div class="peek-frame"><img src="/smallbiz-sample-report.png" alt="A sample one-page Google Business Profile checkup report: what is already working and the top 5 opportunities" loading="lazy" width="850" height="1100"></div>
+    <figcaption class="peek-cap">A peek at a sample report</figcaption>
+  </figure>
+  </div>
 
   <div class="who">
     <span>Salons and barbers</span><span>Gyms and studios</span><span>Trades and home services</span><span>Restaurants and cafes</span><span>Shops and boutiques</span><span>Any local business</span>
