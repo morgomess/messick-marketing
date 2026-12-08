@@ -1,0 +1,80 @@
+// POST /checkup  {business, location, email, name?, botcheck?}
+// 1. Upserts the subscriber in MailerLite (company, city, name, gbp_status=received)
+//    and adds them to the GBP Checkup Requests group.
+// 2. Texts Morgan on Telegram so she knows a request came in.
+// Either step failing still returns ok if the other worked; the page also
+// sends a Web3Forms email as a backup.
+
+const ALLOWED = ['https://messickmarketing.com', 'https://www.messickmarketing.com'];
+
+function cors(origin) {
+  return {
+    'Access-Control-Allow-Origin': ALLOWED.includes(origin) ? origin : ALLOWED[0],
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Vary': 'Origin',
+  };
+}
+
+const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
+
+export default {
+  async fetch(req, env) {
+    const origin = req.headers.get('Origin') || '';
+    const h = cors(origin);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+    const url = new URL(req.url);
+    if (req.method !== 'POST' || url.pathname !== '/checkup') {
+      return new Response('Not found', { status: 404, headers: h });
+    }
+    const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...h, 'Content-Type': 'application/json' } });
+
+    let d;
+    try { d = await req.json(); } catch { return json({ ok: false, error: 'bad json' }, 400); }
+    if (d.botcheck) return json({ ok: true }); // honeypot: pretend success
+
+    const business = clean(d.business, 200);
+    const location = clean(d.location, 200);
+    const email = clean(d.email, 200).toLowerCase();
+    const name = clean(d.name, 100);
+    if (!business || !location || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      return json({ ok: false, error: 'missing fields' }, 400);
+    }
+    const test = d.test === true;
+
+    let ml = false, tg = false;
+    try {
+      const r = await fetch('https://connect.mailerlite.com/api/subscribers', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + env.ML_TOKEN, 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email,
+          fields: { company: business, city: location, ...(name ? { name } : {}), gbp_status: 'received' },
+          groups: [env.ML_GROUP],
+        }),
+      });
+      ml = r.ok;
+      if (!r.ok) console.log('mailerlite', r.status, await r.text());
+    } catch (e) { console.log('mailerlite error', e.message); }
+
+    try {
+      const text =
+        (test ? 'TEST. ' : '') +
+        'New free GBP checkup request (messickmarketing.com/smallbiz)\n\n' +
+        'Business: ' + business + '\n' +
+        'Location: ' + location + '\n' +
+        'Email: ' + email + (name ? '\nName: ' + name : '') + '\n\n' +
+        (ml ? 'Added to MailerLite group "Messick: GBP Checkup Requests".' : 'MailerLite add FAILED, the Web3Forms email has the details.') +
+        '\nTo start the audit, tell Mo: audit ' + business;
+      const r = await fetch('https://api.telegram.org/bot' + env.TG_TOKEN + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: env.TG_CHAT, text, disable_web_page_preview: true }),
+      });
+      tg = r.ok;
+      if (!r.ok) console.log('telegram', r.status, await r.text());
+    } catch (e) { console.log('telegram error', e.message); }
+
+    return json({ ok: ml || tg, ml, tg }, ml || tg ? 200 : 502);
+  },
+};

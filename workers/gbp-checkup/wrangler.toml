@@ -1,0 +1,12 @@
+name = "messick-gbp-checkup"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+account_id = "2bfca046889b3aa600b9cf0f39228024"
+
+# Receives the /smallbiz checkup form. Adds the requester to MailerLite group
+# "Messick: GBP Checkup Requests" and texts Morgan through the Mo bot.
+# ML_TOKEN, TG_TOKEN and TG_CHAT are secrets (wrangler secret put). Never vars:
+# this repo is public.
+
+[vars]
+ML_GROUP = "206306259956139878"

@@ -196,9 +196,15 @@ document.getElementById('checkupForm').addEventListener('submit', async function
   var data = Object.fromEntries(new FormData(this));
   if (data.business) data.subject = 'Free GBP checkup request: ' + data.business;
   try {
-    var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
-    var out = await res.json();
-    if (out.success) {
+    var post = function (url, body) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); }).catch(function () { return {}; });
+    };
+    var results = await Promise.all([
+      post('https://messick-gbp-checkup.morgan-2bf.workers.dev/checkup', data),
+      post('https://api.web3forms.com/submit', data)
+    ]);
+    if (results[0].ok || results[1].success) {
       ok.style.display = 'block'; this.reset();
       if (window.fbq) fbq('track', 'Lead', { content_name: 'GBP checkup' });
       if (window.clarity) clarity('event', 'gbp_checkup_request');
