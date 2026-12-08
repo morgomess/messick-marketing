@@ -64,7 +64,10 @@
     .who { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
     .who span { background: var(--blue-pale); color: var(--blue); padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; }
 
-    .about { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 720px; }
+    .about { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; max-width: 860px; padding-bottom: 88px; }
+    @media (min-width: 700px) { .about { grid-template-columns: 180px 1fr; gap: 44px; } }
+    .about-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 10px 28px rgba(17,17,17,0.15); }
+    @media (max-width: 699px) { .about-photo { width: 140px; height: 140px; } }
 
     .cta { background: var(--black); color: var(--white); text-align: center; padding: 80px 32px; margin-top: 88px; }
     .cta h2 { color: var(--white); margin-bottom: 14px; }
@@ -135,22 +138,6 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 </header>
 
 <section class="block">
-  <p class="label">Why it matters</p>
-  <h2>Your profile does a lot of work for you.</h2>
-  <p class="lede">When people nearby look for what you offer, Google often shows a map and a few business profiles first. A complete, active profile helps you show up there and gives people everything they need to call, book or stop by.</p>
-  <p class="lede" style="margin-top:14px">It matters for AI search too. Google's AI Overviews and Gemini draw on your profile's hours, services, location and reviews when they recommend local businesses, so the details you keep there travel further than ever.</p>
-
-  <ul class="checks">
-    <li><strong>Categories and services</strong><span>Giving Google the full picture of what you offer, so you appear in more of the searches that fit you.</span></li>
-    <li><strong>Hours</strong><span>Regular, holiday and special hours, so customers always know when to find you.</span></li>
-    <li><strong>Photos</strong><span>Fresh photos of your space, your work and your team. They're one of the first things people look at.</span></li>
-    <li><strong>Reviews</strong><span>Easy ways to earn more reviews, and replies that build trust with the next customer reading them.</span></li>
-    <li><strong>Contact and booking</strong><span>Making it simple to call, visit your site or book in one tap.</span></li>
-    <li><strong>Updates</strong><span>Quick posts and offers that keep your profile fresh and give people a reason to choose you.</span></li>
-  </ul>
-</section>
-
-<section class="block">
   <div class="how">
   <div>
   <p class="label">How it works</p>
@@ -172,13 +159,6 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="block about">
-  <p class="label">About me</p>
-  <h2>Hi, I'm Morgan.</h2>
-  <p class="lede">I run Messick Marketing, where I help businesses get found and chosen: Google Business Profiles and local search, social media, websites, blogs and video. I love this work and I'm happy to share what I know. If your checkup sparks a bigger idea, I'd be glad to help with that too.</p>
-  <p class="lede" style="margin-top:14px"><a href="/" style="color:var(--blue)">See what else I do</a></p>
-</section>
-
 <section class="cta" id="checkup">
   <h2>Get your free checkup.</h2>
   <p>Tell me where to find your business and where to send your results.</p>
@@ -197,6 +177,34 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <p class="gform-privacy">Your details are only used to send your checkup. I never share or sell them.</p>
   </form>
 </section>
+
+<section class="block">
+  <p class="label">Why it matters</p>
+  <h2>Your profile does a lot of work for you.</h2>
+  <p class="lede">When people nearby look for what you offer, Google often shows a map and a few business profiles first. A complete, active profile helps you show up there and gives people everything they need to call, book or stop by.</p>
+  <p class="lede" style="margin-top:14px">It matters for AI search too. Google's AI Overviews and Gemini draw on your profile's hours, services, location and reviews when they recommend local businesses, so the details you keep there travel further than ever.</p>
+
+  <ul class="checks">
+    <li><strong>Categories and services</strong><span>Giving Google the full picture of what you offer, so you appear in more of the searches that fit you.</span></li>
+    <li><strong>Hours</strong><span>Regular, holiday and special hours, so customers always know when to find you.</span></li>
+    <li><strong>Photos</strong><span>Fresh photos of your space, your work and your team. They're one of the first things people look at.</span></li>
+    <li><strong>Reviews</strong><span>Easy ways to earn more reviews, and replies that build trust with the next customer reading them.</span></li>
+    <li><strong>Contact and booking</strong><span>Making it simple to call, visit your site or book in one tap.</span></li>
+    <li><strong>Updates</strong><span>Quick posts and offers that keep your profile fresh and give people a reason to choose you.</span></li>
+  </ul>
+</section>
+
+<section class="block about">
+  <img class="about-photo" src="/smallbiz-morgan.jpg" alt="Morgan Messick" width="180" height="180" loading="lazy">
+  <div>
+  <p class="label">About me</p>
+  <h2>Hi, I'm Morgan.</h2>
+  <p class="lede">I run Messick Marketing, where I help businesses get found and chosen: Google Business Profiles and local search, social media, websites, blogs and video. I love this work and I'm happy to share what I know. If your checkup sparks a bigger idea, I'd be glad to help with that too.</p>
+  <p class="lede" style="margin-top:14px"><a href="/" style="color:var(--blue)">See what else I do</a></p>
+  <p style="margin-top:26px"><a href="#checkup" class="btn">Get my free checkup</a></p>
+  </div>
+</section>
+
 
 <footer>
   <a href="/">Messick Marketing</a> &middot; &copy; 2026 Messick Marketing. All rights reserved.
