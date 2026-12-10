@@ -1128,6 +1128,33 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
           <div id="rl-upload-preview" style="display:none;"></div>
 
           <div id="rl-audit-form" style="display:none; margin-top:20px;">
+            <div class="form-group">
+              <label class="form-label">Audit for</label>
+              <select class="form-input" id="rl-audit-brandmode" onchange="refreshAuditBrandMode()">
+                <option value="channel">Connected channel</option>
+                <option value="oneoff">One-off brand (client, prospect or pitch; not saved)</option>
+              </select>
+            </div>
+            <div id="rl-oneoff-fields" style="display:none; padding:14px; border:1px solid var(--border2); border-radius:10px; margin-bottom:16px;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Brand or business name</label>
+                  <input type="text" class="form-input" id="rl-oneoff-name" placeholder="e.g. Lakeside Dental">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Website or handle (optional)</label>
+                  <input type="text" class="form-input" id="rl-oneoff-site" placeholder="e.g. lakesidedental.com or @lakesidedental">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">What they do and who they want to reach</label>
+                <input type="text" class="form-input" id="rl-oneoff-niche" placeholder="e.g. Family dentist in Austin, parents with young kids">
+              </div>
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-muted); cursor:pointer;">
+                <input type="checkbox" id="rl-oneoff-pitch" style="cursor:pointer;"> Pitch mode: write the audit for the business owner to read
+              </label>
+              <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">Used for this audit only. Nothing is saved, and your connected channel is left out.</div>
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Platform</label>
@@ -1327,15 +1354,23 @@ function switchBrand(id) {
   renderBrandTabs();
   renderNicheBadge();
   renderAuditBody();
+  refreshAuditBrandMode();
 }
 
 // ============================================================
 // SYSTEM PROMPT BUILDER
 // ============================================================
-function buildSystem(featureInstructions) {
-  const brand = getActive();
+function buildSystem(featureInstructions, oneOff) {
+  // oneOff: a brand typed in for a single audit ({name, niche, site}); replaces the connected channel
+  const brand = oneOff ? null : getActive();
   let ctx = '';
-  if (brand) {
+  if (oneOff) {
+    ctx = 'BRAND CONTEXT (one-off, not a connected channel):\n';
+    if (oneOff.name) ctx += `Brand: ${oneOff.name}\n`;
+    if (oneOff.niche) ctx += `What they do and audience: ${oneOff.niche}\n`;
+    if (oneOff.site) ctx += `Website or handle: ${oneOff.site}\n`;
+    ctx += '\n';
+  } else if (brand) {
     const np = brand.nicheProfile;
     ctx = 'CHANNEL CONTEXT:\n';
     ctx += `Channel: ${brand.channelName}\n`;
@@ -4976,6 +5011,7 @@ function switchReelsTab(tab) {
 function injectBrandIntoAuditForm() {
   const brand = getActive();
   if (!brand?.nicheProfile) return;
+  if (document.getElementById('rl-audit-brandmode')?.value === 'oneoff') return;
   const np = brand.nicheProfile;
   const colorsEl = document.getElementById('rl-audit-colors');
   const contextEl = document.getElementById('rl-audit-context');
@@ -5329,6 +5365,7 @@ async function setCoverImage(blob, label) {
   preview.style.display = 'block';
   document.getElementById('rl-audit-form').style.display = 'block';
   document.getElementById('rl-audit-out').innerHTML = '';
+  refreshAuditBrandMode();
 }
 
 function fmtVideoTime(t) {
@@ -5456,6 +5493,38 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// "Audit for": the connected channel, or a one-off brand typed in (never saved)
+function refreshAuditBrandMode() {
+  const sel = document.getElementById('rl-audit-brandmode');
+  if (!sel) return;
+  const brand = getActive();
+  const chOpt = sel.querySelector('option[value="channel"]');
+  chOpt.textContent = brand ? `Connected channel: ${brand.channelName}` : 'Connected channel (none connected)';
+  chOpt.disabled = !brand;
+  if (!brand) sel.value = 'oneoff';
+  const oneOff = sel.value === 'oneoff';
+  document.getElementById('rl-oneoff-fields').style.display = oneOff ? 'block' : 'none';
+  // The colors field is prefilled from the channel; keep those colors out of a one-off audit and bring them back after
+  const colorsEl = document.getElementById('rl-audit-colors');
+  const chColors = brand ? brandColorsFor(brand) : '';
+  if (colorsEl && chColors) {
+    if (oneOff && colorsEl.value.trim() === chColors) colorsEl.value = '';
+    if (!oneOff && !colorsEl.value.trim()) colorsEl.value = chColors;
+  }
+  if (colorsEl) colorsEl.placeholder = oneOff ? "e.g. the client's colors: forest green and cream" : 'e.g. #1a3a5c navy blue, #ffffff white';
+}
+
+function auditOneOff() {
+  if (document.getElementById('rl-audit-brandmode')?.value !== 'oneoff') return null;
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  return {
+    name: val('rl-oneoff-name'),
+    niche: val('rl-oneoff-niche'),
+    site: val('rl-oneoff-site'),
+    pitch: !!document.getElementById('rl-oneoff-pitch')?.checked
+  };
+}
+
 async function auditCoverUpload() {
   if (!coverUploadB64 || !coverUploadFile) return;
   const platform = document.getElementById('rl-audit-platform').value;
@@ -5464,13 +5533,19 @@ async function auditCoverUpload() {
   const out = document.getElementById('rl-audit-out');
   out.innerHTML = '<div class="spinner-wrap"><div class="spinner"></div>Auditing cover thumbnail...</div>';
 
-  const brand = getActive();
-  const brandCtx = brand?.nicheProfile ? `Channel niche: ${brand.nicheProfile.primaryNiche}. Target audience: ${brand.nicheProfile.targetAudience}.` : '';
+  const oneOff = auditOneOff();
+  const brand = oneOff ? null : getActive();
+  const brandCtx = oneOff
+    ? [oneOff.name && `Brand: ${oneOff.name}.`, oneOff.niche && `What they do and audience: ${oneOff.niche}.`].filter(Boolean).join(' ')
+    : (brand?.nicheProfile ? `Channel niche: ${brand.nicheProfile.primaryNiche}. Target audience: ${brand.nicheProfile.targetAudience}.` : '');
+  const pitchRules = oneOff?.pitch ? `
+PITCH MODE: the business owner${oneOff.name ? ' at ' + oneOff.name : ''} will read this audit as a free review. Write every text field to them ("your cover"), in plain words with no design jargon. Be generous: name what already works first, and frame each fix as an opportunity to reach more of their audience, never as a mistake. No internal notes, no harsh labels, no em dashes.
+` : '';
 
   const auditPrompt = `Audit this reel cover thumbnail for ${platMap[platform]}.
 ${context ? 'Topic: ' + context : ''}
 ${brandCtx}
-
+${pitchRules}
 Score and critique it as a cover thumbnail designer. Return ONLY valid JSON:
 {
   "overall_score": number 0-100,
@@ -5487,7 +5562,7 @@ Score and critique it as a cover thumbnail designer. Return ONLY valid JSON:
   "canva_search_terms": ["3-4 search terms to find a better template"]
 }`;
 
-  const system = buildSystem('You are a social media visual designer. Return ONLY valid JSON with no markdown.');
+  const system = buildSystem('You are a social media visual designer. Return ONLY valid JSON with no markdown.', oneOff);
 
   try {
     const res = await mmAuth.fetch(WORKER_URL, {
@@ -5630,13 +5705,15 @@ ${thumbRefRules(bothFormats ? 'both' : ratioSel)}`;
   const compNotes = audit.composition_notes || '';
   const headline = (audit.headline_rewrites || [])[0] || '';
 
-  const activeBrand = getActive();
+  // A one-off brand replaces the connected channel entirely (no saved colors or style leak in)
+  const oneOff = auditOneOff();
+  const activeBrand = oneOff ? null : getActive();
   const np = activeBrand?.nicheProfile || {};
   // Merge: typed colors take priority; fall back to detected brand colors from niche profile
-  const effectiveColors = brandColors || brandColorsFor(activeBrand);
+  const effectiveColors = brandColors || (activeBrand ? brandColorsFor(activeBrand) : '');
   const effectiveStyle = np.thumbnailStyle || '';
-  const effectiveArchetype = np.audienceArchetype || np.targetAudience || '';
-  const channelName = activeBrand?.channelName || '';
+  const effectiveArchetype = oneOff ? oneOff.niche : (np.audienceArchetype || np.targetAudience || '');
+  const channelName = oneOff ? oneOff.name : (activeBrand?.channelName || '');
 
   const brandColorDesc = effectiveColors
     ? `Brand colors: ${effectiveColors}. Use these as background, overlay, and accent colors - describe them by color name in the prompt, never as hex codes.`
