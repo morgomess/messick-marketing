@@ -1114,14 +1114,16 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
       <div class="reels-panel" id="rp-audit">
         <div class="reels-panel-inner">
           <div class="panel-title">Audit &amp; Regenerate</div>
-          <div class="panel-sub">Upload any existing thumbnail or cover. AI scores it on CTR potential, text legibility, visual hierarchy, and platform fit — then generates an improved version in your chosen format.</div>
+          <div class="panel-sub">Upload an existing thumbnail, or an MP4 and pick the frame (or a separate image) to use as the cover. AI scores it on CTR potential, text legibility, visual hierarchy, and platform fit, then generates an improved version in your chosen format.</div>
 
           <div class="upload-drop-zone" id="rl-drop-zone" onclick="document.getElementById('rl-file-input').click()">
             <div class="upload-drop-icon">🖼️</div>
-            <div class="upload-drop-title">Drop cover image or click to upload</div>
-            <div class="upload-drop-sub">JPG or PNG - your current reel cover thumbnail</div>
-            <input type="file" id="rl-file-input" accept="image/*" style="display:none" onchange="handleCoverUpload(this.files[0])">
+            <div class="upload-drop-title">Drop a cover image or MP4, or click to upload</div>
+            <div class="upload-drop-sub">JPG or PNG thumbnail, or an MP4 video to pick the cover from</div>
+            <input type="file" id="rl-file-input" accept="image/*,video/mp4,video/quicktime,video/*" style="display:none" onchange="handleCoverUpload(this.files[0]); this.value='';">
           </div>
+
+          <div id="rl-video-picker" style="display:none; margin-top:16px;"></div>
 
           <div id="rl-upload-preview" style="display:none;"></div>
 
@@ -5290,24 +5292,156 @@ Return ONLY valid JSON: { "headline_options": ["3 options"], "visual_concept": "
 }
 
 // -- Upload & Audit --
+// An image goes straight in as the cover; an MP4 opens the frame picker
+let coverVideoURL = null;
+let coverVideoFrames = [];
+let coverPreviewURL = null;
+
+function isVideoFile(f) {
+  return !!f && ((f.type || '').startsWith('video/') || /\.(mp4|m4v|mov|webm)$/i.test(f.name || ''));
+}
+
 function handleCoverUpload(file) {
   if (!file) return;
-  coverUploadFile = file;
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    // Downscaled JPEG: the same bytes go to Claude (audit) and to the image model (reference photo)
-    try { const ref = await toRefImage(file); coverUploadB64 = ref.data; coverUploadMime = ref.mimeType; }
-    catch (err) { coverUploadB64 = e.target.result.split(',')[1]; coverUploadMime = file.type || 'image/jpeg'; }
-    const preview = document.getElementById('rl-upload-preview');
-    preview.innerHTML = `<div style="margin-top:16px; text-align:center;"><img src="${e.target.result}" style="max-width:100%; max-height:320px; border-radius:10px; border:1px solid var(--border2);"><div style="font-size:12px; color:var(--text-dim); margin-top:8px;">${file.name} - ${(file.size/1024).toFixed(1)} KB</div></div>`;
-    preview.style.display = 'block';
-    document.getElementById('rl-audit-form').style.display = 'block';
-    document.getElementById('rl-audit-out').innerHTML = '';
-    const zone = document.getElementById('rl-drop-zone');
-    zone.querySelector('.upload-drop-title').textContent = '✓ Cover loaded';
-    zone.querySelector('.upload-drop-sub').textContent = file.name;
-  };
-  reader.readAsDataURL(file);
+  if (isVideoFile(file)) { handleCoverVideo(file); return; }
+  // A fresh image replaces any video that was loaded
+  const picker = document.getElementById('rl-video-picker');
+  picker.innerHTML = ''; picker.style.display = 'none';
+  setCoverImage(file, `${file.name} - ${(file.size/1024).toFixed(1)} KB`);
+  const zone = document.getElementById('rl-drop-zone');
+  zone.querySelector('.upload-drop-title').textContent = '✓ Cover loaded';
+  zone.querySelector('.upload-drop-sub').textContent = file.name;
+}
+
+// Sets the cover the audit uses: an uploaded image, a separate image picked for a video, or a video frame
+async function setCoverImage(blob, label) {
+  coverUploadFile = blob;
+  // Downscaled JPEG: the same bytes go to Claude (audit) and to the image model (reference photo)
+  try { const ref = await toRefImage(blob); coverUploadB64 = ref.data; coverUploadMime = ref.mimeType; }
+  catch (err) {
+    const du = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
+    coverUploadB64 = du.split(',')[1]; coverUploadMime = blob.type || 'image/jpeg';
+  }
+  if (coverPreviewURL) URL.revokeObjectURL(coverPreviewURL);
+  coverPreviewURL = URL.createObjectURL(blob);
+  const preview = document.getElementById('rl-upload-preview');
+  preview.innerHTML = `<div style="margin-top:16px; text-align:center;"><div style="font-size:11px; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-dim); font-weight:600; margin-bottom:8px;">Cover to audit</div><img src="${coverPreviewURL}" style="max-width:100%; max-height:320px; border-radius:10px; border:1px solid var(--border2);"><div style="font-size:12px; color:var(--text-dim); margin-top:8px;">${esc(label)}</div></div>`;
+  preview.style.display = 'block';
+  document.getElementById('rl-audit-form').style.display = 'block';
+  document.getElementById('rl-audit-out').innerHTML = '';
+}
+
+function fmtVideoTime(t) {
+  const m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function seekVideoTo(v, t) {
+  return new Promise((res, rej) => {
+    const to = setTimeout(() => rej(new Error('The video took too long to seek')), 15000);
+    v.onseeked = () => { clearTimeout(to); v.onseeked = null; res(); };
+    v.currentTime = t;
+  });
+}
+
+function videoFrameBlob(v, maxDim = 1920) {
+  const s = Math.min(1, maxDim / Math.max(v.videoWidth, v.videoHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+}
+
+// Evenly spaced frames across the video (skipping the first and last 3%), decoded here in the browser
+function extractVideoFrames(url, n = 12) {
+  return new Promise((resolve, reject) => {
+    const v = document.createElement('video');
+    v.muted = true; v.preload = 'auto'; v.playsInline = true;
+    v.onerror = () => reject(new Error('This browser could not read that video. An MP4 (H.264) works best.'));
+    v.onloadeddata = async () => {
+      try {
+        const d = v.duration;
+        if (!isFinite(d) || d <= 0) throw new Error('Could not read the video length');
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const t = d * (0.03 + 0.94 * i / (n - 1));
+          await seekVideoTo(v, t);
+          out.push({ t, blob: await videoFrameBlob(v), w: v.videoWidth, h: v.videoHeight });
+        }
+        v.removeAttribute('src'); v.load();
+        resolve(out);
+      } catch (e) { reject(e); }
+    };
+    v.src = url;
+  });
+}
+
+async function handleCoverVideo(file) {
+  if (coverVideoURL) URL.revokeObjectURL(coverVideoURL);
+  coverVideoFrames.forEach(f => f.url && URL.revokeObjectURL(f.url));
+  coverVideoFrames = [];
+  coverVideoURL = URL.createObjectURL(file);
+  coverUploadFile = null; coverUploadB64 = null;
+  document.getElementById('rl-upload-preview').style.display = 'none';
+  document.getElementById('rl-audit-form').style.display = 'none';
+  document.getElementById('rl-audit-out').innerHTML = '';
+  const zone = document.getElementById('rl-drop-zone');
+  zone.querySelector('.upload-drop-title').textContent = '✓ Video loaded';
+  zone.querySelector('.upload-drop-sub').textContent = `${file.name} - click to swap it`;
+
+  const box = document.getElementById('rl-video-picker');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-dim); font-weight:600; margin-bottom:6px;">Pick the cover</div>
+    <div style="font-size:12px; color:var(--text-dim); margin-bottom:10px;">Click a frame below, or scrub the video to the exact moment and press <b>Use this frame</b>. Have a different photo in mind? Choose an image instead.</div>
+    <video id="rl-cover-video" src="${coverVideoURL}" controls muted playsinline preload="auto" style="width:100%; max-height:360px; background:#000; border-radius:10px;"></video>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 14px;">
+      <button class="btn-copy" type="button" onclick="useCurrentVideoFrame()">Use this frame</button>
+      <label class="btn-copy" style="display:inline-block; cursor:pointer;">Choose an image instead<input type="file" accept="image/*" style="display:none" onchange="if(this.files[0]){ markCoverFrame(-1); setCoverImage(this.files[0], this.files[0].name + ' (picked image)'); } this.value='';"></label>
+    </div>
+    <div id="rl-frame-grid"><div class="spinner-wrap"><div class="spinner"></div>Reading frames from the video...</div></div>`;
+
+  try {
+    const frames = await extractVideoFrames(coverVideoURL, 12);
+    frames.forEach(f => f.url = URL.createObjectURL(f.blob));
+    coverVideoFrames = frames;
+    // Match the output to the video's shape: vertical video, vertical cover
+    const tall = frames[0].h > frames[0].w;
+    document.getElementById('rl-audit-platform').value = tall ? 'youtube' : 'youtube_yt';
+    document.getElementById('rl-aspect-ratio').value = tall ? '9:16' : '16:9';
+    const cols = tall ? 6 : 4;
+    document.getElementById('rl-frame-grid').innerHTML = `<div style="display:grid; grid-template-columns:repeat(${cols}, 1fr); gap:8px;">${frames.map((f, i) => `
+      <button type="button" class="rl-frame-pick" data-i="${i}" onclick="pickCoverFrame(${i})" title="Use the frame at ${fmtVideoTime(f.t)}" style="padding:0; border:2px solid var(--border2); border-radius:8px; overflow:hidden; background:#000; cursor:pointer; position:relative;">
+        <img src="${f.url}" style="display:block; width:100%; aspect-ratio:${f.w}/${f.h}; object-fit:cover;">
+        <span style="position:absolute; right:4px; bottom:4px; font-size:10px; color:#fff; background:rgba(0,0,0,0.6); padding:1px 5px; border-radius:4px;">${fmtVideoTime(f.t)}</span>
+      </button>`).join('')}</div>`;
+  } catch (e) {
+    document.getElementById('rl-frame-grid').innerHTML = `<div class="error-msg">${esc(e.message)} You can still scrub the player above, or choose an image instead.</div>`;
+  }
+}
+
+function markCoverFrame(i) {
+  document.querySelectorAll('.rl-frame-pick').forEach(b => {
+    b.style.borderColor = Number(b.dataset.i) === i ? 'var(--blue-light)' : 'var(--border2)';
+  });
+}
+
+function pickCoverFrame(i) {
+  const f = coverVideoFrames[i];
+  if (!f) return;
+  markCoverFrame(i);
+  const v = document.getElementById('rl-cover-video');
+  if (v) { v.pause(); v.currentTime = f.t; }
+  setCoverImage(f.blob, `Frame at ${fmtVideoTime(f.t)}`);
+}
+
+async function useCurrentVideoFrame() {
+  const v = document.getElementById('rl-cover-video');
+  if (!v || !v.videoWidth) { alert('The video is still loading. Try again in a moment.'); return; }
+  v.pause();
+  markCoverFrame(-1);
+  const blob = await videoFrameBlob(v);
+  if (blob) setCoverImage(blob, `Frame at ${fmtVideoTime(v.currentTime)}`);
 }
 
 // drag and drop init
