@@ -251,6 +251,9 @@ async function load(){
   }
 }
 
+// Plain words, never a percentage (Morgan, 2026-11-27): 34 becomes "1 in 3".
+const oneIn = p => p >= 50 ? "1 in 2" : p > 0 ? "1 in " + Math.max(2, Math.round(100 / p)) : "";
+
 function renderInsights(ins){
   const img = t => t.img ? `<img src="${esc(t.img.startsWith('http') ? t.img : API + '/img?c=' + encodeURIComponent(code) + '&k=' + encodeURIComponent(t.img))}" alt="" loading="lazy">` : `<div class="txt-tile">${esc(t.tile || 'Text post')}</div>`;
   let h = `<section id="highlights"><div class="sec-head"><div class="eyebrow">Recent highlights</div><h2>What stood out</h2></div>`;
@@ -266,7 +269,7 @@ function renderInsights(ins){
   if (ins.audience && ins.audience.length) h += `<h3 class="sub">Who's following</h3><div class="aud">` + ins.audience.map(a => {
     const max = Math.max(...a.bars.map(b => b[1]), 1);
     return `<div class="panel"><h4>${esc(a.platform)}</h4><div class="note">${esc(a.note)}</div>` +
-      a.bars.map(b => `<div class="bar"><div class="lbl"><span>${esc(b[0])}</span><span>${Math.round(b[1])}%</span></div><div class="trk"><div class="fill" style="width:${Math.round(100 * b[1] / max)}%"></div></div></div>`).join('') +
+      a.bars.map(b => `<div class="bar"><div class="lbl"><span>${esc(b[0])}</span><span>${oneIn(b[1])}</span></div><div class="trk"><div class="fill" style="width:${Math.round(100 * b[1] / max)}%"></div></div></div>`).join('') +
       (a.fact ? `<p class="fact">${esc(a.fact)}</p>` : '') + `</div>`;
   }).join('') + `</div>`;
   return h + `</section>`;
