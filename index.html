@@ -311,9 +311,10 @@ h2.sh.on-dark em{color:var(--steel-light)}
 
 /* â”€â”€ TESTIMONIALS â”€â”€ */
 #testimonials{background:var(--black)}
-.testi-stage{max-width:760px;margin:2.5rem auto 0;position:relative}
-.testi-card{display:none;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);padding:2.8rem 2.6rem;border-radius:2px;position:relative}
-.testi-card.active{display:block;animation:fadeSlide .5s ease}
+.testi-stage{max-width:760px;margin:2.5rem auto 0;position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+/* All cards share one grid cell, so the stage is always as tall as the longest quote and the page below never hops when the slider advances */
+.testi-card{grid-area:1/1;visibility:hidden;opacity:0;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);padding:2.8rem 2.6rem;border-radius:2px;position:relative}
+.testi-card.active{visibility:visible;opacity:1;animation:fadeSlide .5s ease}
 @keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .testi-card::before{content:'\201C';font-family:var(--font-heading);font-size:5rem;line-height:1;color:var(--steel);opacity:.4;position:absolute;top:.8rem;left:1.8rem}
 .testi-text{font-family:var(--font-heading);font-size:1.2rem;font-style:italic;font-weight:300;line-height:1.75;color:var(--text-dark);margin-bottom:1.6rem;padding-top:1.8rem}
@@ -493,6 +494,13 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
   .hero-body{margin:0 auto 1.7rem;font-size:1.08rem}
   .hero-actions{justify-content:center}
   .scroll-cue{display:none}
+  /* Results keep their full height from the start and only sharpen on scroll. Growing them mid-swipe pushed the whole page down 130px+ */
+  .results{max-height:none;padding:.5rem;opacity:.22;filter:blur(2px);transition:opacity .45s ease,filter .45s ease}
+  .results.show{max-height:none;opacity:1;filter:none}
+}
+/* Touch screens: no hover lifts. A tap leaves :hover stuck, so cards jumped and stayed raised while scrolling */
+@media(hover:none){
+  .btn:hover,.portfolio-stat:hover,.svc-card:hover,.client-card:hover,.proof-card:hover,.work-card:hover,.footer-social a:hover,.cf-submit:hover{transform:none}
 }
 @media(max-width:580px){
   .hb-more{display:none}
@@ -1239,10 +1247,11 @@ function render(p){
   const empty=typed.textContent==='';ph.style.display=empty?'':'none';caretPh.style.display=empty?'':'none';if(empty)caret.style.display='none';
   scrollCue.classList.toggle('in',p<0.72);
 }
+let baseW=innerWidth,baseH=innerHeight;
 function onScroll(){
   if(stacked.matches){
     sticky.classList.remove('is-fixed','is-bottom');
-    render(Math.max(0,Math.min(1,scrollY/(innerHeight*0.42))));
+    render(Math.max(0,Math.min(1,scrollY/(baseH*0.42))));
     return;
   }
   const rect=track.getBoundingClientRect();
@@ -1257,7 +1266,9 @@ if(reduce){if(!stacked.matches)track.style.height='100vh';measure();
   typed.innerHTML='GAE for knee pain <span class="near">near me</span>';caret.style.display='none';
   ph.style.display='none';caretPh.style.display='none';results.classList.add('show');setRisen(true);
 }else{
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{rowStep=0;risenState=null;onScroll();});
+  addEventListener('scroll',onScroll,{passive:true});
+  // Phones fire resize every time the address bar slides in or out. Only a width change (rotation, desktop resize) is a real layout change.
+  addEventListener('resize',()=>{if(innerWidth!==baseW){baseW=innerWidth;baseH=innerHeight;rowStep=0;risenState=null;}else if(!stacked.matches){baseH=innerHeight;}onScroll();});
   addEventListener('load',()=>{measure();onScroll();});onScroll();
   panel.addEventListener('click',()=>{
     if(stacked.matches){if(scrollY<8)scrollTo({top:innerHeight*0.45,behavior:'smooth'});}
