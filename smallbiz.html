@@ -98,7 +98,30 @@
     }
       section.block.about { padding-bottom: 96px; }
     @media (max-width: 600px) { section.block.about { padding-bottom: 64px; } }
-</style>
+    /* One-screen layout: form first, sample beside it (below it on phones) */
+    .one { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 360px); gap: 72px; justify-content: center; align-items: center; min-height: calc(100vh - 160px); padding: 36px 32px 48px; text-align: left; }
+    .one .eyebrow { font-size: 0.78rem; margin: 0 0 12px; max-width: none; color: var(--blue-light); font-weight: 500; }
+    .one h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; }
+    .one .sub { font-size: 1.05rem; margin: 0 0 22px; max-width: none; }
+    .one .gform { margin: 0; max-width: none; }
+    .one .gform p { font-size: 0.95rem; margin: 0; max-width: none; }
+    .one .gform p.gform-privacy { font-size: 0.78rem; }
+    .one .peek { max-width: 320px; padding: 0; }
+    .one .peek-frame { height: 360px; background: transparent; box-shadow: none; }
+    .one .peek-frame::after { left: -2px; right: -2px; bottom: -2px; background: linear-gradient(rgba(17,17,17,0), var(--black)); }
+    .one .peek-cap { color: rgba(250,248,245,0.6); }
+    .me { display: flex; gap: 14px; align-items: center; max-width: 320px; margin: 22px auto 0; }
+    .me img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+    .one .me p { font-size: 0.92rem; line-height: 1.45; margin: 0; }
+    @media (max-width: 800px) {
+      .one { grid-template-columns: minmax(0, 520px); gap: 34px; min-height: 0; padding: 18px 22px 30px; }
+      .one h1 { font-size: 2rem; margin-bottom: 8px; }
+      .one .sub { font-size: 1rem; margin-bottom: 16px; }
+      .one .gform { gap: 11px; }
+      .one .peek { max-width: 280px; }
+      .one .peek-frame { height: 210px; }
+    }
+  </style>
   <!-- Microsoft Clarity -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -130,42 +153,13 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 
 <nav>
   <a href="/" class="nav-logo"><img src="/logo.png" alt="Messick Marketing" decoding="async"></a>
-  <a href="#checkup" class="nav-cta">Get my checkup</a>
 </nav>
 
-<header class="hero">
-  <p class="eyebrow">Free Google Business Profile checkup</p>
-  <h1>Help Google, and AI, <em>recommend your business.</em></h1>
-  <p>Your Google Business Profile is one of the most useful free tools a local business has. Tell me where to find yours and I'll email you the 5 changes that will help it most. It's on me.</p>
-  <a href="#checkup" class="btn">Get my free checkup</a>
-  <span class="fine">No call needed. Just your business name, location and email.</span>
-</header>
-
-<section class="block">
-  <div class="how">
-  <div>
-  <p class="label">How it works</p>
-  <h2>Simple and quick.</h2>
-  <ol class="steps">
-    <li>Send me your business name, location and email below.</li>
-    <li>I look over your Google profile.</li>
-    <li>I email you a one-page report with your top 5 opportunities, in plain words, to keep.</li>
-  </ol>
-  </div>
-  <figure class="peek">
-    <div class="peek-frame"><img src="/smallbiz-sample-report.png" alt="A sample one-page Google Business Profile checkup report: what is already working and the top 5 opportunities" loading="lazy" width="850" height="1100"></div>
-    <figcaption class="peek-cap">A peek at a sample report</figcaption>
-  </figure>
-  </div>
-
-  <div class="who">
-    <span>Salons and barbers</span><span>Gyms and studios</span><span>Trades and home services</span><span>Restaurants and cafes</span><span>Shops and boutiques</span><span>Any local business</span>
-  </div>
-</section>
-
-<section class="cta" id="checkup">
-  <h2>Get your free checkup.</h2>
-  <p>Tell me where to find your business and where to send your results.</p>
+<header class="hero one" id="checkup">
+  <div class="one-form">
+  <p class="eyebrow">Free Google profile checkup</p>
+  <h1>Get your top 5 Google fixes, <em>free.</em></h1>
+  <p class="sub">One page, made for your business and emailed to you. No call needed.</p>
   <form class="gform" id="checkupForm">
     <input type="hidden" name="access_key" value="590eb132-940d-4550-917d-7cd59d09b4e3">
     <input type="hidden" name="subject" value="Free GBP checkup request (messickmarketing.com/smallbiz)">
@@ -174,41 +168,23 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <label>Business name *<input type="text" name="business" required placeholder="Your business name"></label>
     <label>Location *<input type="text" name="location" required placeholder="City and state, or address"></label>
     <label>Email for your results *<input type="email" name="email" required placeholder="you@example.com"></label>
-    <label><span>Your name <span class="opt">(optional)</span></span><input type="text" name="name" placeholder="First name is fine"></label>
     <button type="submit" class="btn" id="gform-submit">Send me my checkup</button>
     <p class="gform-msg ok" id="gform-ok">Got it, thank you! I'll take a look and email your results.</p>
     <p class="gform-msg err" id="gform-err">Something went wrong. You can email me at <a href="mailto:morgan@messickmarketing.com">morgan@messickmarketing.com</a> instead.</p>
     <p class="gform-privacy">Your details are only used to send your checkup. I never share or sell them.</p>
   </form>
-</section>
-
-<section class="block">
-  <p class="label">Why it matters</p>
-  <h2>Your profile does a lot of work for you.</h2>
-  <p class="lede">When people nearby look for what you offer, Google often shows a map and a few business profiles first. A complete, active profile helps you show up there and gives people everything they need to call, book or stop by.</p>
-  <p class="lede" style="margin-top:14px">It matters for AI search too. Google's AI Overviews and Gemini draw on your profile's hours, services, location and reviews when they recommend local businesses, so the details you keep there travel further than ever.</p>
-
-  <ul class="checks">
-    <li><strong>Categories and services</strong><span>Giving Google the full picture of what you offer, so you appear in more of the searches that fit you.</span></li>
-    <li><strong>Hours</strong><span>Regular, holiday and special hours, so customers always know when to find you.</span></li>
-    <li><strong>Photos</strong><span>Fresh photos of your space, your work and your team. They're one of the first things people look at.</span></li>
-    <li><strong>Reviews</strong><span>Easy ways to earn more reviews, and replies that build trust with the next customer reading them.</span></li>
-    <li><strong>Contact and booking</strong><span>Making it simple to call, visit your site or book in one tap.</span></li>
-    <li><strong>Updates</strong><span>Quick posts and offers that keep your profile fresh and give people a reason to choose you.</span></li>
-  </ul>
-</section>
-
-<section class="block about">
-  <img class="about-photo" src="/smallbiz-morgan.jpg" alt="Morgan Messick" width="180" height="180" loading="lazy">
-  <div>
-  <p class="label">About me</p>
-  <h2>Hi, I'm Morgan.</h2>
-  <p class="lede">I run Messick Marketing, where I help businesses get found and chosen: Google Business Profiles and local search, social media, websites, blogs and video. I love this work and I'm happy to share what I know. If your checkup sparks a bigger idea, I'd be glad to help with that too.</p>
-  <p class="lede" style="margin-top:14px"><a href="/" style="color:var(--blue)">See what else I do</a></p>
-  <p style="margin-top:26px"><a href="#checkup" class="btn">Get my free checkup</a></p>
   </div>
-</section>
-
+  <div class="one-side">
+    <figure class="peek">
+      <div class="peek-frame"><img src="/smallbiz-sample-report.png" alt="A sample one-page Google Business Profile checkup report: what is already working and the top 5 opportunities" width="850" height="1100"></div>
+      <figcaption class="peek-cap">A sample report</figcaption>
+    </figure>
+    <div class="me">
+      <img src="/smallbiz-morgan.jpg" alt="Morgan Messick" width="56" height="56">
+      <p>Hi, I'm Morgan with Messick Marketing. I review every report before it goes out.</p>
+    </div>
+  </div>
+</header>
 
 <footer>
   <a href="/">Messick Marketing</a> &middot; &copy; 2026 Messick Marketing. All rights reserved. &middot; <a href="/privacy">Privacy</a>
