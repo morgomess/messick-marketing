@@ -130,6 +130,25 @@
       .one .peek { max-width: 280px; }
       .one .peek-frame { height: 210px; }
     }
+    /* Quiz: step 1 name and town, step 2 four questions, step 3 score, tips and email */
+    .qstep { display: none; }
+    .qstep.on { display: grid; gap: 14px; }
+    .qprog { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,248,245,0.55); margin: 0; }
+    .q { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .q legend { font-size: 1rem; line-height: 1.4; color: var(--white); padding: 0; margin-bottom: 8px; }
+    .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .choices label { display: block; cursor: pointer; text-transform: none; letter-spacing: 0; }
+    .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .choices span { display: block; text-align: center; padding: 0.7rem 0.4rem; border: 1px solid #3a3a3a; background: #1c1c1c; color: var(--white); border-radius: 2px; font-size: 0.95rem; }
+    .choices input:checked + span { background: var(--blue); border-color: var(--blue-light); }
+    .choices input:focus-visible + span { outline: 2px solid var(--blue-light); outline-offset: 1px; }
+    .qerr { display: none; color: #f0a8a0; font-size: 0.9rem; margin: 0; }
+    .one .gform p.score { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.2; color: var(--white); margin: 0; }
+    .score em { font-style: normal; color: var(--blue-light); }
+    .tips { list-style: none; display: grid; gap: 10px; margin: 0; }
+    .tips li { background: #1c1c1c; border-left: 3px solid var(--blue-light); padding: 12px 14px; font-size: 0.95rem; line-height: 1.45; color: rgba(250,248,245,0.88); }
+    .tips strong { color: var(--white); font-weight: 500; }
+    .linkbtn { background: none; border: 0; color: rgba(250,248,245,0.6); font: inherit; font-size: 0.88rem; text-decoration: underline; cursor: pointer; justify-self: start; padding: 0; }
   </style>
   <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -167,20 +186,49 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 <header class="hero one" id="checkup">
   <div class="one-form">
   <p class="eyebrow">Free Google profile checkup</p>
-  <h1>Get your top 5 Google fixes, <em>free.</em></h1>
-  <p class="sub">One page, made for your business and emailed to you. No call needed.</p>
-  <form class="gform" id="checkupForm">
+  <h1>How does your Google profile <em>stack up?</em></h1>
+  <p class="sub">Answer 4 quick questions and see your score right away. Then I'll look at your actual profile and email your top 5 fixes.</p>
+  <form class="gform" id="checkupForm" novalidate>
     <input type="hidden" name="access_key" value="590eb132-940d-4550-917d-7cd59d09b4e3">
     <input type="hidden" name="subject" value="Free GBP checkup request (messickmarketing.com/smallbiz)">
     <input type="hidden" name="from_name" value="Messick Marketing: GBP checkup">
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-    <label>Business name *<input type="text" name="business" required placeholder="Your business name"></label>
-    <label>Location *<input type="text" name="location" required placeholder="City and state, or address"></label>
-    <label>Email for your results *<input type="email" name="email" required placeholder="you@example.com"></label>
-    <button type="submit" class="btn" id="gform-submit">Send me my checkup</button>
-    <p class="gform-msg ok" id="gform-ok">Got it, thank you! I'll take a look and email your results.</p>
-    <p class="gform-msg err" id="gform-err">Something went wrong. You can email me at <a href="mailto:morgan@messickmarketing.com">morgan@messickmarketing.com</a> instead.</p>
-    <p class="gform-privacy">Your details are only used to send your checkup. I never share or sell them.</p>
+
+    <div class="qstep on" id="step1">
+      <p class="qprog">Step 1 of 3</p>
+      <label>Business name<input type="text" name="business" placeholder="Your business name" autocomplete="organization"></label>
+      <label>Town<input type="text" name="location" placeholder="City and state, like Savannah, GA"></label>
+      <p class="qerr" id="err1">Please add your business name and town.</p>
+      <button type="button" class="btn" id="go2">Start my checkup</button>
+    </div>
+
+    <div class="qstep" id="step2">
+      <p class="qprog">Step 2 of 3</p>
+      <fieldset class="q"><legend>Have you claimed your Google Business Profile?</legend>
+        <div class="choices"><label><input type="radio" name="q_claimed" value="yes"><span>Yes</span></label><label><input type="radio" name="q_claimed" value="no"><span>No</span></label><label><input type="radio" name="q_claimed" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>Are your hours right, including holiday hours?</legend>
+        <div class="choices"><label><input type="radio" name="q_hours" value="yes"><span>Yes</span></label><label><input type="radio" name="q_hours" value="no"><span>No</span></label><label><input type="radio" name="q_hours" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>Have you added photos in the last 3 months?</legend>
+        <div class="choices"><label><input type="radio" name="q_photos" value="yes"><span>Yes</span></label><label><input type="radio" name="q_photos" value="no"><span>No</span></label><label><input type="radio" name="q_photos" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>Do you reply to your Google reviews?</legend>
+        <div class="choices"><label><input type="radio" name="q_reviews" value="yes"><span>Yes</span></label><label><input type="radio" name="q_reviews" value="no"><span>No</span></label><label><input type="radio" name="q_reviews" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <p class="qerr" id="err2">Please answer all 4 questions.</p>
+      <button type="button" class="btn" id="go3">See my score</button>
+      <button type="button" class="linkbtn" id="back1">Back</button>
+    </div>
+
+    <div class="qstep" id="step3">
+      <p class="qprog">Step 3 of 3</p>
+      <p class="score" id="score"></p>
+      <ul class="tips" id="tips"></ul>
+      <p>These come from your answers. For the full checkup, I'll look at your actual Google profile and email your top 5 changes, in order, within the hour during business hours.</p>
+      <label>Email for your full checkup<input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
+      <p class="qerr" id="err3">Please add an email so I can send your checkup.</p>
+      <button type="submit" class="btn" id="gform-submit">Send me my full checkup</button>
+      <p class="gform-msg ok" id="gform-ok">Got it, thank you! Check your inbox for a quick confirmation. Your full checkup arrives within the hour during business hours.</p>
+      <p class="gform-msg err" id="gform-err">Something went wrong. You can email me at <a href="mailto:morgan@messickmarketing.com">morgan@messickmarketing.com</a> instead.</p>
+      <p class="gform-privacy">Your details are only used to send your checkup. I never share or sell them.</p>
+    </div>
   </form>
   </div>
   <div class="one-side">
@@ -204,6 +252,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   <a href="/">Messick Marketing</a> &middot; &copy; 2026 Messick Marketing. All rights reserved. &middot; <a href="/privacy">Privacy</a>
 </footer>
 
+
 <script>
 (function () {
   var z = document.getElementById('zoom');
@@ -214,30 +263,92 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   document.getElementById('zoom-x').addEventListener('click', function () { z.close(); });
   z.addEventListener('click', function (e) { if (e.target === z) z.close(); });
 })();
-document.getElementById('checkupForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  var btn = document.getElementById('gform-submit'), ok = document.getElementById('gform-ok'), err = document.getElementById('gform-err');
-  ok.style.display = 'none'; err.style.display = 'none';
-  btn.disabled = true; btn.textContent = 'Sending...';
-  var data = Object.fromEntries(new FormData(this));
-  if (data.business) data.subject = 'Free GBP checkup request: ' + data.business;
-  try {
-    var post = function (url, body) {
-      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json(); }).catch(function () { return {}; });
+(function () {
+  var form = document.getElementById('checkupForm');
+  var QS = [
+    { key: 'q_claimed', label: 'claimed',
+      tip: '<strong>Claim your profile.</strong> Until you do, you can\'t update it yourself or reply to reviews.' },
+    { key: 'q_hours', label: 'hours',
+      tip: '<strong>Check your hours, including holiday hours.</strong> Google uses them to decide when to show you, and wrong hours send people to a locked door.' },
+    { key: 'q_photos', label: 'photos',
+      tip: '<strong>Add a few new photos.</strong> Fresh photos show people you\'re open and active and give people a reason to pick you.' },
+    { key: 'q_reviews', label: 'reviews',
+      tip: '<strong>Reply to your reviews, good and bad.</strong> New customers read your replies, and it shows them someone is paying attention.' }
+  ];
+  function show(n) {
+    ['step1', 'step2', 'step3'].forEach(function (id, i) { document.getElementById(id).classList.toggle('on', i === n - 1); });
+    var top = document.getElementById('checkup');
+    if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: 'smooth' });
+  }
+  function val(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  document.getElementById('go2').addEventListener('click', function () {
+    var ok = form.business.value.trim() && form.location.value.trim();
+    document.getElementById('err1').style.display = ok ? 'none' : 'block';
+    if (!ok) return;
+    show(2);
+    if (window.clarity) clarity('event', 'gbp_quiz_start');
+  });
+  document.getElementById('back1').addEventListener('click', function () { show(1); });
+
+  document.getElementById('go3').addEventListener('click', function () {
+    var answered = QS.every(function (q) { return val(q.key); });
+    document.getElementById('err2').style.display = answered ? 'none' : 'block';
+    if (!answered) return;
+    var score = 0, tips = [];
+    QS.forEach(function (q) { if (val(q.key) === 'yes') score++; else tips.push(q.tip); });
+    var name = esc(form.business.value.trim());
+    document.getElementById('score').innerHTML = name + ' has <em>' + score + ' of 4</em> basics in place.';
+    var list = tips.slice(0, 2);
+    if (!list.length) list = ['<strong>Nice work, the basics are covered.</strong> The full checkup looks past them at the changes that will help you most.'];
+    document.getElementById('tips').innerHTML = list.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    show(3);
+    if (window.clarity) clarity('event', 'gbp_quiz_score');
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    // Enter on an earlier step moves the quiz along instead of submitting
+    if (document.getElementById('step1').classList.contains('on')) { document.getElementById('go2').click(); return; }
+    if (document.getElementById('step2').classList.contains('on')) { document.getElementById('go3').click(); return; }
+    var email = form.email.value.trim();
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    document.getElementById('err3').style.display = okEmail ? 'none' : 'block';
+    if (!okEmail) return;
+    var btn = document.getElementById('gform-submit'), ok = document.getElementById('gform-ok'), err = document.getElementById('gform-err');
+    ok.style.display = 'none'; err.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var score = QS.filter(function (q) { return val(q.key) === 'yes'; }).length;
+    var data = {
+      access_key: form.access_key.value, from_name: form.from_name.value, botcheck: form.botcheck.checked ? 'on' : '',
+      business: form.business.value.trim(), location: form.location.value.trim(), email: email,
+      quiz_score: score + ' of 4',
+      quiz_answers: QS.map(function (q) { return q.label + ': ' + val(q.key); }).join('; ')
     };
-    var results = await Promise.all([
-      post('https://messick-gbp-checkup.morgan-2bf.workers.dev/checkup', data),
-      post('https://api.web3forms.com/submit', data)
-    ]);
-    if (results[0].ok || results[1].success) {
-      ok.style.display = 'block'; this.reset();
-      if (window.fbq) fbq('track', 'Lead', { content_name: 'GBP checkup' });
-      if (window.clarity) clarity('event', 'gbp_checkup_request');
-    } else { err.style.display = 'block'; }
-  } catch (x) { err.style.display = 'block'; }
-  btn.disabled = false; btn.textContent = 'Send me my checkup';
-});
+    data.subject = 'Free GBP checkup request: ' + data.business + ' (' + data.quiz_score + ')';
+    try {
+      var post = function (url, body) {
+        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json(); }).catch(function () { return {}; });
+      };
+      var results = await Promise.all([
+        post('https://messick-gbp-checkup.morgan-2bf.workers.dev/checkup', data),
+        post('https://api.web3forms.com/submit', data)
+      ]);
+      if (results[0].ok || results[1].success) {
+        ok.style.display = 'block'; btn.style.display = 'none'; form.email.disabled = true;
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'GBP checkup' });
+        if (window.clarity) clarity('event', 'gbp_checkup_request');
+        return;
+      } else { err.style.display = 'block'; }
+    } catch (x) { err.style.display = 'block'; }
+    btn.disabled = false; btn.textContent = 'Send me my full checkup';
+  });
+})();
 </script>
 
 </body>

@@ -1,4 +1,4 @@
-// POST /checkup  {business, location, email, name?, botcheck?}
+// POST /checkup  {business, location, email, name?, quiz_score?, quiz_answers?, botcheck?}
 // 1. Upserts the subscriber in MailerLite (company, city, name, gbp_status=received)
 //    and adds them to the GBP Checkup Requests group.
 // 2. Texts Morgan on Telegram so she knows a request came in.
@@ -48,6 +48,8 @@ export default {
     const location = clean(d.location, 200);
     const email = clean(d.email, 200).toLowerCase();
     const name = clean(d.name, 100);
+    const quizScore = clean(d.quiz_score, 40);
+    const quizAnswers = clean(d.quiz_answers, 300);
     if (!business || !location || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return json({ ok: false, error: 'missing fields' }, 400);
     }
@@ -60,7 +62,7 @@ export default {
         headers: { Authorization: 'Bearer ' + env.ML_TOKEN, 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           email,
-          fields: { company: business, city: location, ...(name ? { name } : {}), gbp_status: 'received' },
+          fields: { company: business, city: location, ...(name ? { name } : {}), ...(quizScore ? { gbp_quiz_score: quizScore } : {}), ...(quizAnswers ? { gbp_quiz_answers: quizAnswers } : {}), gbp_status: 'received' },
           groups: [env.ML_GROUP],
         }),
       });
@@ -74,7 +76,8 @@ export default {
         'New free GBP checkup request (messickmarketing.com/smallbiz)\n\n' +
         'Business: ' + business + '\n' +
         'Location: ' + location + '\n' +
-        'Email: ' + email + (name ? '\nName: ' + name : '') + '\n\n' +
+        'Email: ' + email + (name ? '\nName: ' + name : '') +
+        (quizScore ? '\nQuiz: ' + quizScore + (quizAnswers ? ' (' + quizAnswers + ')' : '') : '') + '\n\n' +
         (ml ? 'Added to MailerLite group "Messick: GBP Checkup Requests".' : 'MailerLite add FAILED, the Web3Forms email has the details.') +
         '\nTo start the audit, tell Mo: audit ' + business;
       const r = await fetch('https://api.telegram.org/bot' + env.TG_TOKEN + '/sendMessage', {
