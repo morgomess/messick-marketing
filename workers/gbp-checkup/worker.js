@@ -1,6 +1,7 @@
 // POST /checkup  {business, location, email, name?, quiz_score?, quiz_answers?, botcheck?}
 // 1. Upserts the subscriber in MailerLite (company, city, name, gbp_status=received)
-//    and adds them to the GBP Checkup Requests group.
+//    and adds them to the GBP Checkup Requests group, or to AI Visibility Requests
+//    when quiz_answers starts with "offer: AI" (the /ai-visibility page).
 // 2. Texts Morgan on Telegram so she knows a request came in.
 // Either step failing still returns ok if the other worked; the page also
 // sends a Web3Forms email as a backup.
@@ -54,6 +55,7 @@ export default {
       return json({ ok: false, error: 'missing fields' }, 400);
     }
     const test = d.test === true;
+    const ai = quizAnswers.startsWith('offer: AI'); // from /ai-visibility; everything else is /smallbiz
 
     let ml = false, tg = false;
     try {
@@ -63,7 +65,7 @@ export default {
         body: JSON.stringify({
           email,
           fields: { company: business, city: location, ...(name ? { name } : {}), ...(quizScore ? { gbp_quiz_score: quizScore } : {}), ...(quizAnswers ? { gbp_quiz_answers: quizAnswers } : {}), gbp_status: 'received' },
-          groups: [env.ML_GROUP],
+          groups: [ai ? '206855978960815425' : env.ML_GROUP],
         }),
       });
       ml = r.ok;
@@ -73,12 +75,12 @@ export default {
     try {
       const text =
         (test ? 'TEST. ' : '') +
-        'New free GBP checkup request (messickmarketing.com/smallbiz)\n\n' +
+        (ai ? 'New free AI visibility check request (messickmarketing.com/ai-visibility)' : 'New free GBP checkup request (messickmarketing.com/smallbiz)') + '\n\n' +
         'Business: ' + business + '\n' +
         'Location: ' + location + '\n' +
         'Email: ' + email + (name ? '\nName: ' + name : '') +
         (quizScore ? '\nQuiz: ' + quizScore + (quizAnswers ? ' (' + quizAnswers + ')' : '') : '') + '\n\n' +
-        (ml ? 'Added to MailerLite group "Messick: GBP Checkup Requests".' : 'MailerLite add FAILED, the Web3Forms email has the details.') +
+        (ml ? 'Added to MailerLite group "Messick: ' + (ai ? 'AI Visibility' : 'GBP Checkup') + ' Requests".' : 'MailerLite add FAILED, the Web3Forms email has the details.') +
         '\nTo start the audit, tell Mo: audit ' + business;
       const r = await fetch('https://api.telegram.org/bot' + env.TG_TOKEN + '/sendMessage', {
         method: 'POST',
