@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Visibility Check | Messick Marketing</title>
+  <meta name="description" content="A free AI visibility check for local businesses. See what ChatGPT, Google's AI answers and Perplexity can find about your business, and get your top 5 changes by email." />
+  <link rel="canonical" href="https://messickmarketing.com/ai-visibility"/>
+  <meta property="og:title" content="Free AI Visibility Check" />
+  <meta property="og:description" content="See what AI assistants can find about your business, and the 5 changes that will help most." />
+  <meta property="og:url" content="https://messickmarketing.com/ai-visibility" />
+  <meta property="og:image" content="https://messickmarketing.com/og-smallbiz.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/tex-gyre-heros" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #111111; --white: #faf8f5; --blue: #3a6b8a; --blue-light: #5a9ab8;
+      --blue-pale: #e8f2f7; --gray: #666; --gray-light: #e8e6e3;
+      --font-display: 'TeX Gyre Heros', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    }
+    body { font-family: var(--font-body); background: var(--white); color: var(--black); font-size: 17px; line-height: 1.6; }
+    a { color: inherit; }
+
+    nav { background: var(--black); height: 80px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { height: 60px; width: auto; display: block; }
+    .nav-cta { background: var(--blue); color: var(--white); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.6rem 1rem; border-radius: 2px; }
+    .nav-cta:hover { background: #315c76; }
+
+    .hero { background: var(--black); color: var(--white); padding: 72px 32px 88px; text-align: center; }
+    .eyebrow { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 20px; }
+    .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.3rem, 5.5vw, 4.2rem); line-height: 1.1; max-width: 900px; margin: 0 auto 24px; }
+    .hero h1 em { font-style: normal; color: var(--blue-light); }
+    .hero p { color: rgba(250,248,245,0.78); max-width: 620px; margin: 0 auto 36px; font-size: 1.1rem; font-weight: 300; }
+    .btn { display: inline-block; background: var(--blue); color: var(--white); text-decoration: none; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.9rem; padding: 1.05rem 2rem; border-radius: 2px; transition: background 0.2s; }
+    .btn:hover { background: var(--blue-light); }
+    .fine { display: block; margin-top: 14px; font-size: 0.85rem; color: rgba(250,248,245,0.55); }
+
+    section.block { max-width: 980px; margin: 0 auto; padding: 80px 32px 0; }
+    .label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 3.5vw, 2.5rem); line-height: 1.15; margin-bottom: 20px; }
+    .lede { color: var(--gray); max-width: 680px; }
+
+    .checks { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 36px; }
+    .checks li { background: #fff; border: 1px solid var(--gray-light); border-top: 3px solid var(--blue); padding: 22px 22px 24px; border-radius: 2px; }
+    .checks strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin-bottom: 6px; }
+    .checks span { color: var(--gray); font-size: 0.95rem; }
+
+    .steps { counter-reset: s; list-style: none; margin-top: 32px; display: grid; gap: 14px; max-width: 720px; }
+    .steps li { counter-increment: s; position: relative; padding-left: 56px; min-height: 40px; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-pale); color: var(--blue); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+    .how { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    @media (min-width: 900px) { .how { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
+    .peek { position: relative; max-width: 420px; margin: 0 auto; padding: 18px; }
+    .peek-frame { height: 430px; overflow: hidden; transform: rotate(2deg); box-shadow: 0 18px 40px rgba(17,17,17,0.18), 0 2px 6px rgba(17,17,17,0.08); border-radius: 3px; background: #fff; }
+    .peek-frame img { width: 100%; height: auto; display: block; }
+    .peek-frame::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(250,248,245,0), var(--white)); }
+    .peek-cap { text-align: center; font-size: 0.85rem; color: var(--gray); margin-top: 14px; }
+    .who { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .who span { background: var(--blue-pale); color: var(--blue); padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; }
+
+    .about { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; max-width: 860px; }
+    @media (min-width: 700px) { .about { grid-template-columns: 180px 1fr; gap: 44px; } }
+    .about-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 10px 28px rgba(17,17,17,0.15); }
+    @media (max-width: 699px) { .about-photo { width: 140px; height: 140px; } }
+
+    .cta { background: var(--black); color: var(--white); text-align: center; padding: 80px 32px; margin-top: 88px; }
+    .cta h2 { color: var(--white); margin-bottom: 14px; }
+    .cta p { color: rgba(250,248,245,0.75); max-width: 560px; margin: 0 auto 30px; }
+
+
+    .gform { max-width: 520px; margin: 0 auto; text-align: left; display: grid; gap: 14px; }
+    .gform label { display: grid; gap: 6px; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(250,248,245,0.75); }
+    .gform .opt { text-transform: none; letter-spacing: 0; opacity: 0.7; }
+    .gform input[type=text], .gform input[type=email] { font: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; padding: 0.8rem 0.9rem; border: 1px solid #3a3a3a; background: #1c1c1c; color: var(--white); border-radius: 2px; }
+    .gform input:focus { outline: 2px solid var(--blue-light); outline-offset: 1px; }
+    .gform .hp { display: none; }
+    .gform .btn { border: 0; cursor: pointer; margin-top: 6px; }
+    .gform-msg { display: none; font-size: 0.95rem; margin: 0; }
+    .gform-msg.ok { color: #9fd3a8; } .gform-msg.err { color: #f0a8a0; } .gform-msg a { color: inherit; }
+    .gform-privacy { font-size: 0.78rem; color: rgba(250,248,245,0.5); margin: 0; }
+    footer { background: var(--black); border-top: 1px solid #2a2a2a; color: rgba(250,248,245,0.5); text-align: center; padding: 26px 32px; font-size: 0.85rem; }
+    footer a { color: rgba(250,248,245,0.75); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 18px; height: 68px; }
+      .nav-logo img { height: 46px; }
+      .nav-cta { font-size: 0.7rem; padding: 0.5rem 0.75rem; }
+      .hero { padding: 56px 22px 68px; }
+      section.block { padding: 60px 22px 0; }
+    }
+      section.block.about { padding-bottom: 96px; }
+    @media (max-width: 600px) { section.block.about { padding-bottom: 64px; } }
+    /* One-screen layout: form first, sample beside it (below it on phones) */
+    .one { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 360px); gap: 72px; justify-content: center; align-items: center; min-height: calc(100vh - 160px); padding: 36px 32px 48px; text-align: left; }
+    .one .eyebrow { font-size: 0.78rem; margin: 0 0 12px; max-width: none; color: var(--blue-light); font-weight: 500; }
+    .one h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; }
+    .one .sub { font-size: 1.05rem; margin: 0 0 22px; max-width: none; }
+    .one .gform { margin: 0; max-width: none; }
+    .one .gform p { font-size: 0.95rem; margin: 0; max-width: none; }
+    .one .gform p.gform-privacy { font-size: 0.78rem; }
+    .one .peek { max-width: 320px; padding: 0; }
+    .one .peek-frame { height: 360px; background: transparent; box-shadow: none; }
+    .one .peek-frame::after { left: -2px; right: -2px; bottom: -2px; background: linear-gradient(rgba(17,17,17,0), var(--black)); }
+    .one .peek-cap { color: rgba(250,248,245,0.6); }
+    .me { display: flex; gap: 14px; align-items: center; max-width: 320px; margin: 22px auto 0; }
+    .me img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+    .one .me p { font-size: 0.92rem; line-height: 1.45; margin: 0; }
+    .one button.peek-frame { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; font: inherit; }
+    .one button.peek-frame:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 4px; }
+    .peek-zoom { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; background: #fff; color: #111; font-size: 0.85rem; font-weight: 600; padding: 9px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
+    .zoom { width: min(900px, 96vw); max-width: none; height: 94vh; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #fff; }
+    .zoom::backdrop { background: rgba(0,0,0,0.8); }
+    .zoom-scroll { width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; }
+    .zoom-scroll img { display: block; width: 100%; height: auto; max-width: none; }
+    .zoom-x { position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+    @media (max-width: 800px) {
+      .zoom-scroll img { width: 680px; }
+      .one { grid-template-columns: minmax(0, 520px); gap: 34px; min-height: 0; padding: 18px 22px 30px; }
+      .one h1 { font-size: 2rem; margin-bottom: 8px; }
+      .one .sub { font-size: 1rem; margin-bottom: 16px; }
+      .one .gform { gap: 11px; }
+      .one .peek { max-width: 280px; }
+      .one .peek-frame { height: 210px; }
+    }
+    /* Quiz: step 1 name and town, step 2 four questions, step 3 score, tips and email */
+    .qstep { display: none; }
+    .qstep.on { display: grid; gap: 14px; }
+    .qprog { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,248,245,0.55); margin: 0; }
+    .q { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .q legend { font-size: 1rem; line-height: 1.4; color: var(--white); padding: 0; margin-bottom: 8px; }
+    .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .choices label { display: block; cursor: pointer; text-transform: none; letter-spacing: 0; }
+    .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .choices span { display: block; text-align: center; padding: 0.7rem 0.4rem; border: 1px solid #3a3a3a; background: #1c1c1c; color: var(--white); border-radius: 2px; font-size: 0.95rem; }
+    .choices input:checked + span { background: var(--blue); border-color: var(--blue-light); }
+    .choices input:focus-visible + span { outline: 2px solid var(--blue-light); outline-offset: 1px; }
+    .qerr { display: none; color: #f0a8a0; font-size: 0.9rem; margin: 0; }
+    .one .gform p.score { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.2; color: var(--white); margin: 0; }
+    .score em { font-style: normal; color: var(--blue-light); }
+    .tips { list-style: none; display: grid; gap: 10px; margin: 0; }
+    .tips li { background: #1c1c1c; border-left: 3px solid var(--blue-light); padding: 12px 14px; font-size: 0.95rem; line-height: 1.45; color: rgba(250,248,245,0.88); }
+    .tips strong { color: var(--white); font-weight: 500; }
+    .linkbtn { background: none; border: 0; color: rgba(250,248,245,0.6); font: inherit; font-size: 0.88rem; text-decoration: underline; cursor: pointer; justify-self: start; padding: 0; }
+  </style>
+  <!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xc2edikxg7");
+</script>
+<!-- End Microsoft Clarity -->
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1294794672598859');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><img src="/logo.png" alt="Messick Marketing" decoding="async"></a>
+</nav>
+
+<header class="hero one" id="checkup">
+  <div class="one-form">
+  <p class="eyebrow">Free AI visibility check</p>
+  <h1>When someone asks AI who to call, <em>do you come up?</em></h1>
+  <p class="sub">Answer 4 quick questions and see your score right away. Then I'll check what AI assistants actually find about you and email your top 5 changes.</p>
+  <form class="gform" id="checkupForm" novalidate>
+    <input type="hidden" name="access_key" value="590eb132-940d-4550-917d-7cd59d09b4e3">
+    <input type="hidden" name="subject" value="Free AI visibility check request (messickmarketing.com/ai-visibility)">
+    <input type="hidden" name="from_name" value="Messick Marketing: AI visibility check">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <div class="qstep on" id="step1">
+      <p class="qprog">Step 1 of 3</p>
+      <label>Business name<input type="text" name="business" placeholder="Your business name" autocomplete="organization"></label>
+      <label>Town<input type="text" name="location" placeholder="City and state, like Savannah, GA"></label>
+      <p class="qerr" id="err1">Please add your business name and town.</p>
+      <button type="button" class="btn" id="go2">Start my check</button>
+    </div>
+
+    <div class="qstep" id="step2">
+      <p class="qprog">Step 2 of 3</p>
+      <fieldset class="q"><legend>Have you asked ChatGPT or Google's AI who to go to for what you do in your town, and seen your business named?</legend>
+        <div class="choices"><label><input type="radio" name="q_claimed" value="yes"><span>Yes</span></label><label><input type="radio" name="q_claimed" value="no"><span>No</span></label><label><input type="radio" name="q_claimed" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>Is your Google Business Profile claimed, with current hours (including holiday hours), services and photos?</legend>
+        <div class="choices"><label><input type="radio" name="q_hours" value="yes"><span>Yes</span></label><label><input type="radio" name="q_hours" value="no"><span>No</span></label><label><input type="radio" name="q_hours" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>Does your website say in plain words what you do, who it is for and which towns you serve?</legend>
+        <div class="choices"><label><input type="radio" name="q_photos" value="yes"><span>Yes</span></label><label><input type="radio" name="q_photos" value="no"><span>No</span></label><label><input type="radio" name="q_photos" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>Do your recent reviews mention the specific services you offer?</legend>
+        <div class="choices"><label><input type="radio" name="q_reviews" value="yes"><span>Yes</span></label><label><input type="radio" name="q_reviews" value="no"><span>No</span></label><label><input type="radio" name="q_reviews" value="not sure"><span>Not sure</span></label></div></fieldset>
+      <p class="qerr" id="err2">Please answer all 4 questions.</p>
+      <button type="button" class="btn" id="go3">See my score</button>
+      <button type="button" class="linkbtn" id="back1">Back</button>
+    </div>
+
+    <div class="qstep" id="step3">
+      <p class="qprog">Step 3 of 3</p>
+      <p class="score" id="score"></p>
+      <ul class="tips" id="tips"></ul>
+      <p>These come from your answers. For the full check, I'll ask ChatGPT, Google's AI and Perplexity about your business, look at your Google profile and website, and email your top 5 changes, in order, within one business day.</p>
+      <label>Email for your full check<input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
+      <p class="qerr" id="err3">Please add an email so I can send your check.</p>
+      <button type="submit" class="btn" id="gform-submit">Send me my full check</button>
+      <p class="gform-msg ok" id="gform-ok">Got it, thank you! Check your inbox for a quick confirmation. Your full check arrives within one business day.</p>
+      <p class="gform-msg err" id="gform-err">Something went wrong. You can email me at <a href="mailto:morgan@messickmarketing.com">morgan@messickmarketing.com</a> instead.</p>
+      <p class="gform-privacy">Your details are only used to send your check. I never share or sell them.</p>
+      <p class="gform-privacy">No one can promise what an AI tool will say. You can make sure the facts it reads about you are clear, current and consistent.</p>
+    </div>
+  </form>
+  </div>
+  <div class="one-side">
+    <figure class="peek">
+      <button type="button" class="peek-frame" id="peek-open" aria-label="Zoom in on the sample report"><img src="/smallbiz-sample-report.png" alt="A sample one-page Google Business Profile checkup report: what is already working and the top 5 opportunities" width="850" height="1100"><span class="peek-zoom" aria-hidden="true">Tap to zoom in</span></button>
+      <figcaption class="peek-cap">A sample report</figcaption>
+    </figure>
+    <div class="me">
+      <img src="/smallbiz-morgan.jpg" alt="Morgan Messick" width="56" height="56">
+      <p>Hi, I'm Morgan with Messick Marketing. I run every check myself and review it before it goes out.</p>
+    </div>
+  </div>
+</header>
+
+<dialog class="zoom" id="zoom" aria-label="Sample report">
+  <button type="button" class="zoom-x" id="zoom-x" aria-label="Close">&times;</button>
+  <div class="zoom-scroll"><img src="/smallbiz-sample-report.png" alt="Sample checkup report, full size" width="850" height="1100" loading="lazy"></div>
+</dialog>
+
+<footer>
+  <a href="/">Messick Marketing</a> &middot; &copy; 2026 Messick Marketing. All rights reserved. &middot; <a href="/privacy">Privacy</a>
+</footer>
+
+
+<script>
+(function () {
+  var z = document.getElementById('zoom');
+  document.getElementById('peek-open').addEventListener('click', function () {
+    z.showModal();
+    if (window.clarity) clarity('event', 'gbp_sample_zoom');
+  });
+  document.getElementById('zoom-x').addEventListener('click', function () { z.close(); });
+  z.addEventListener('click', function (e) { if (e.target === z) z.close(); });
+})();
+(function () {
+  var form = document.getElementById('checkupForm');
+  var QS = [
+    { key: 'q_claimed', label: 'ai_named',
+      tip: '<strong>Try the search yourself.</strong> Ask ChatGPT who the best option is for what you do in your town, and note who comes up. That is the list you are competing with.' },
+    { key: 'q_hours', label: 'google_profile',
+      tip: '<strong>Bring your Google profile up to date.</strong> Google\'s AI answers and Maps pull hours, services, photos and reviews straight from it.' },
+    { key: 'q_photos', label: 'website',
+      tip: '<strong>Say it plainly on your site.</strong> One clear sentence on what you do, who it is for and where you are is something AI tools can read and repeat.' },
+    { key: 'q_reviews', label: 'reviews',
+      tip: '<strong>Ask happy customers to name the service.</strong> A review that names what you did for them tells AI tools what you are known for.' }
+  ];
+  function show(n) {
+    ['step1', 'step2', 'step3'].forEach(function (id, i) { document.getElementById(id).classList.toggle('on', i === n - 1); });
+    var top = document.getElementById('checkup');
+    if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: 'smooth' });
+  }
+  function val(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  document.getElementById('go2').addEventListener('click', function () {
+    var ok = form.business.value.trim() && form.location.value.trim();
+    document.getElementById('err1').style.display = ok ? 'none' : 'block';
+    if (!ok) return;
+    show(2);
+    if (window.clarity) clarity('event', 'ai_quiz_start');
+  });
+  document.getElementById('back1').addEventListener('click', function () { show(1); });
+
+  document.getElementById('go3').addEventListener('click', function () {
+    var answered = QS.every(function (q) { return val(q.key); });
+    document.getElementById('err2').style.display = answered ? 'none' : 'block';
+    if (!answered) return;
+    var score = 0, tips = [];
+    QS.forEach(function (q) { if (val(q.key) === 'yes') score++; else tips.push(q.tip); });
+    var name = esc(form.business.value.trim());
+    document.getElementById('score').innerHTML = name + ' has <em>' + score + ' of 4</em> AI visibility basics in place.';
+    var list = tips.slice(0, 2);
+    if (!list.length) list = ['<strong>Nice work, the basics are covered.</strong> The full check looks at what AI assistants actually say about you, and the changes that will help most.'];
+    document.getElementById('tips').innerHTML = list.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    show(3);
+    if (window.clarity) clarity('event', 'ai_quiz_score');
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    // Enter on an earlier step moves the quiz along instead of submitting
+    if (document.getElementById('step1').classList.contains('on')) { document.getElementById('go2').click(); return; }
+    if (document.getElementById('step2').classList.contains('on')) { document.getElementById('go3').click(); return; }
+    var email = form.email.value.trim();
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    document.getElementById('err3').style.display = okEmail ? 'none' : 'block';
+    if (!okEmail) return;
+    var btn = document.getElementById('gform-submit'), ok = document.getElementById('gform-ok'), err = document.getElementById('gform-err');
+    ok.style.display = 'none'; err.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var score = QS.filter(function (q) { return val(q.key) === 'yes'; }).length;
+    var data = {
+      access_key: form.access_key.value, from_name: form.from_name.value, botcheck: form.botcheck.checked ? 'on' : '',
+      business: form.business.value.trim(), location: form.location.value.trim(), email: email,
+      quiz_score: score + ' of 4',
+      quiz_answers: 'offer: AI; ' + QS.map(function (q) { return q.label + ': ' + val(q.key); }).join('; ')
+    };
+    data.subject = 'Free AI visibility check request: ' + data.business + ' (' + data.quiz_score + ')';
+    try {
+      var post = function (url, body) {
+        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json(); }).catch(function () { return {}; });
+      };
+      var results = await Promise.all([
+        post('https://messick-gbp-checkup.morgan-2bf.workers.dev/checkup', data),
+        post('https://api.web3forms.com/submit', data)
+      ]);
+      if (results[0].ok || results[1].success) {
+        ok.style.display = 'block'; btn.style.display = 'none'; form.email.disabled = true;
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'AI visibility check' });
+        if (window.clarity) clarity('event', 'ai_check_request');
+        return;
+      } else { err.style.display = 'block'; }
+    } catch (x) { err.style.display = 'block'; }
+    btn.disabled = false; btn.textContent = 'Send me my full check';
+  });
+})();
+</script>
+
+</body>
+</html>
