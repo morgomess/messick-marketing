@@ -27,11 +27,13 @@ export default {
     const url = new URL(req.url);
     const m = url.pathname.match(/^\/r\/([a-z0-9-]+\.(png|pdf))$/);
     if (req.method === 'GET' && m) {
-      const body = await env.GBP_REPORTS.get(m[1], 'arrayBuffer');
+      const { value: body, metadata } = await env.GBP_REPORTS.getWithMetadata(m[1], 'arrayBuffer');
       if (!body) return new Response('Not found', { status: 404 });
+      // AI visibility reports carry their own download name; GBP checkups keep the standard one.
+      const file = (metadata?.filename || 'google-business-profile-checkup') + '.' + m[2];
       return new Response(body, { headers: {
         'Content-Type': m[2] === 'pdf' ? 'application/pdf' : 'image/png',
-        'Content-Disposition': 'inline; filename="google-business-profile-checkup.' + m[2] + '"',
+        'Content-Disposition': `inline; filename="${file.replace(/[^\x20-\x7e]|["\\]/g, '')}"; filename*=UTF-8''${encodeURIComponent(file).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}`,
         'Cache-Control': 'public, max-age=86400',
         'X-Robots-Tag': 'noindex, nofollow',
       } });
