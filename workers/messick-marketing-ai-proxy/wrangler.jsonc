@@ -1,0 +1,29 @@
+{
+  "name": "messick-marketing-ai-proxy",
+  "main": "worker.js",
+  "workers_dev": true,
+  "preview_urls": true,
+  "compatibility_date": "2026-04-10",
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "vars": {
+    "AUTH_MODE": "enforce",
+    "PIN_RENDER_URL": "https://pinrender-vercel.vercel.app/api",
+    "R2_PUBLIC_BASE": "https://pub-aeb146cf5a784c4d969d5bd6e9aa9a54.r2.dev"
+  },
+  "r2_buckets": [
+    {
+      "binding": "MM_MEDIA",
+      "bucket_name": "mm-media"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "id": "aa76673f04354e25b5d56e4ace371c74",
+      "binding": "MM_STATE"
+    }
+  ]
+}

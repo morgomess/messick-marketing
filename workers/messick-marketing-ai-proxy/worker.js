@@ -1075,6 +1075,49 @@ var mm_ai_proxy_worker_default = {
         if (data2.error) return new Response(JSON.stringify({ error: data2.error.message }), { status: 400, headers: corsHeaders });
         return new Response(JSON.stringify({ text: data2.content[0].text }), { headers: corsHeaders });
       }
+      if (url.pathname === "/claude-search") {
+        // One fresh question to the cheapest Haiku with web search on, for the AI visibility
+        // reports (claude-memory tools/ai-visibility.mjs). Returns the answer, the pages it
+        // cited and the usage, so the caller can work out what each report really cost.
+        if (request.method !== "POST") return new Response(JSON.stringify({ error: "POST only" }), { status: 405, headers: corsHeaders });
+        const { prompt: question } = await request.json();
+        if (typeof question !== "string" || !question.trim() || question.length > 600) {
+          return new Response(JSON.stringify({ error: "prompt must be 1 to 600 characters" }), { status: 400, headers: corsHeaders });
+        }
+        const searchModel = "claude-haiku-5-5";
+        const messages = [{ role: "user", content: question }];
+        const blocks = [];
+        const usage = { input_tokens: 0, output_tokens: 0, searches: 0 };
+        let stop = "";
+        // A long search turn can pause; sending it back unchanged lets it finish.
+        for (let turn = 0; turn < 3; turn++) {
+          const r = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-api-key": env.ANTHROPIC_KEY, "anthropic-version": "2023-06-01" },
+            body: JSON.stringify({
+              model: searchModel,
+              max_tokens: 8000,
+              messages,
+              tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 4 }]
+            })
+          });
+          const d = await r.json();
+          if (d.error) return new Response(JSON.stringify({ error: d.error.message }), { status: r.status === 429 || r.status === 529 ? 503 : 400, headers: corsHeaders });
+          blocks.push(...d.content || []);
+          const u = d.usage || {};
+          usage.input_tokens += (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+          usage.output_tokens += u.output_tokens || 0;
+          usage.searches += u.server_tool_use?.web_search_requests || 0;
+          stop = d.stop_reason;
+          if (stop !== "pause_turn") break;
+          messages.splice(1, messages.length, { role: "assistant", content: blocks.slice() });
+        }
+        const lastResult = blocks.map((b) => b.type).lastIndexOf("web_search_tool_result");
+        const answer = blocks.slice(lastResult + 1).filter((b) => b.type === "text");
+        const cited = [...new Set(answer.flatMap((b) => (b.citations || []).map((c) => c.url)).filter(Boolean))];
+        const searchError = blocks.find((b) => b.type === "web_search_tool_result" && !Array.isArray(b.content))?.content?.error_code || null;
+        return new Response(JSON.stringify({ text: answer.map((b) => b.text).join(""), cited, usage, model: searchModel, stop_reason: stop, search_error: searchError }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
       if (url.pathname === "/facebank") {
         // Per-channel identity photos for Thumbnail Studio's Redesign mode, kept in R2
         // so both machines see the same set. POST { action: list|add|delete, channel, ... }.
