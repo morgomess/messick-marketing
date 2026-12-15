@@ -508,6 +508,19 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
   .hero-actions .btn-steel{width:100%;max-width:340px;padding:1.05rem 1.2rem}
   .search-text{font-size:1rem}.r-name{font-size:.84rem}.r-meta{font-size:.64rem}.r-pin{width:30px;height:30px}.panel-bar .url{display:none}
 }
+
+#case-results{background:var(--steel-pale);padding:100px 5%}
+#case-results .res-head{text-align:center;max-width:760px;margin:0 auto 3rem}
+#case-results h2{font-family:var(--font-heading);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:400;line-height:1.2;color:var(--black);margin-bottom:1rem}
+#case-results .res-head p{color:var(--text-muted-light);line-height:1.7}
+.res-card{max-width:980px;margin:0 auto;background:var(--white);padding:3.2rem 3rem;border:1px solid rgba(58,107,138,.15)}
+.res-beat{font-size:.95rem;color:#444;line-height:1.7;margin-bottom:.9rem}
+.res-beat strong{display:block;font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--steel);margin-bottom:2px}
+.res-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--gray-mid)}
+.res-val{display:block;font-family:var(--font-heading);font-size:2.2rem;font-weight:600;color:var(--black);line-height:1}
+.res-lbl{display:block;margin-top:.5rem;font-size:.82rem;color:var(--text-muted-light);line-height:1.5}
+.res-note{margin-top:1.8rem;font-size:.78rem;color:#888;line-height:1.6}
+@media(max-width:760px){#case-results{padding:72px 5%}.res-card{padding:2.2rem 1.5rem}.res-metrics{grid-template-columns:1fr;gap:1.4rem}}
 </style>
 <script type="application/ld+json">
 {
@@ -814,9 +827,9 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
         <a class="work-card" href="/portfolio">
           <div class="work-media">
             <span class="work-badge">Reel</span>
-            <video data-src="/portfolio-assets/ecco-knee-end-of-day.mp4" poster="/portfolio-assets/ecco-knee-end-of-day-poster.jpg" autoplay muted loop playsinline preload="none"></video>
+            <video data-src="/portfolio-assets/tvi-legs-back.mp4" poster="/portfolio-assets/tvi-legs-back-poster.jpg" style="object-position:top" autoplay muted loop playsinline preload="none"></video>
           </div>
-          <div class="work-title"><small>ECCO Medical</small>Why knee pain gets worse by evening</div>
+          <div class="work-title"><small>Texas Vascular Institute</small>Hurst location reel</div>
         </a>
         <a class="work-card" href="/portfolio">
           <div class="work-media work-written">
@@ -902,6 +915,35 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
       <blockquote class="founder-quote fu">“The goal is not to go viral or just to post more. It is to help patients understand their options and to build trust and credibility before they ever pick up the phone.”</blockquote>
       <a href="#contact" class="btn btn-ink fu" style="margin-top:.5rem;display:inline-flex">Request a Growth Assessment</a>
     </div>
+  </div>
+</section>
+
+<!-- RESULTS: anonymous case study, numbers from Metricool monthly data -->
+<section id="case-results">
+  <div class="res-head fu">
+    <p class="eyebrow">Results</p>
+    <h2>A two-location specialty practice nearly doubled its Instagram audience in eleven months.</h2>
+    <p>We keep this practice anonymous here. The numbers come straight from its own social analytics.</p>
+  </div>
+  <div class="res-card fu">
+    <p class="res-beat"><strong>The practice</strong>Two clinics in the Mountain West offering minimally invasive procedures, vein care and cosmetic treatments. Many of its best-fit patients had never heard of the procedures it offers.</p>
+    <p class="res-beat"><strong>What we did</strong>About 15 pieces of content a month across Facebook, Instagram, LinkedIn, TikTok and YouTube: plain-language procedure explainers, patient stories and provider introductions.</p>
+    <p class="res-beat"><strong>What happened, January to November 2026</strong>Followers grew on Facebook, Instagram and LinkedIn every single month.</p>
+    <div class="res-metrics">
+      <div>
+        <span class="res-val">277 &#8594; 543</span>
+        <span class="res-lbl">Instagram followers, nearly double</span>
+      </div>
+      <div>
+        <span class="res-val">407 &#8594; 596</span>
+        <span class="res-lbl">Facebook followers</span>
+      </div>
+      <div>
+        <span class="res-val">8,600+</span>
+        <span class="res-lbl">Views on one TikTok explainer about waking up at night to use the bathroom</span>
+      </div>
+    </div>
+    <p class="res-note">Source: the practice&#8217;s own social analytics, January 1 to November 30, 2026.</p>
   </div>
 </section>
 
