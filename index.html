@@ -526,30 +526,143 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://messickmarketing.com/#organization",
-  "name": "Messick Marketing",
-  "url": "https://messickmarketing.com",
-  "logo": "https://messickmarketing.com/logo.png",
-  "image": "https://messickmarketing.com/og-image.jpg",
-  "email": "morgan@messickmarketing.com",
-  "description": "Healthcare content marketing that grows specialty practices by reaching the right patients: social media, video, blogs and websites.",
-  "slogan": "Ads rent attention. Content earns trust.",
-  "areaServed": "United States",
-  "founder": { "@type": "Person", "name": "Morgan Messick", "jobTitle": "Founder & Lead Strategist" },
-  "knowsAbout": [
-    "Healthcare content marketing",
-    "Social media management for specialty practices",
-    "Patient education blogs and long-form content",
-    "Healthcare video and YouTube channel management",
-    "Medical practice website design and web copy",
-    "Local SEO and AI search visibility for medical practices"
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/company/messick-marketing/",
-    "https://www.youtube.com/@messickmarketing",
-    "https://www.instagram.com/messickmarketing",
-    "https://www.facebook.com/profile.php?id=61588691457371"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://messickmarketing.com/#organization",
+      "name": "Messick Marketing",
+      "url": "https://messickmarketing.com",
+      "logo": "https://messickmarketing.com/logo.png",
+      "image": "https://messickmarketing.com/og-image.jpg",
+      "email": "morgan@messickmarketing.com",
+      "description": "Healthcare content marketing that grows specialty practices by reaching the right patients: social media, video, blogs and websites.",
+      "slogan": "Ads rent attention. Content earns trust.",
+      "areaServed": "United States",
+      "founder": {
+        "@id": "https://messickmarketing.com/#morgan-messick"
+      },
+      "knowsAbout": [
+        "Healthcare content marketing",
+        "Social media management for specialty practices",
+        "Patient education blogs and long-form content",
+        "Healthcare video and YouTube channel management",
+        "Medical practice website design and web copy",
+        "Local SEO and AI search visibility for medical practices",
+        "Answer engine optimization (AEO) for medical practices",
+        "Google Business Profile for medical practices"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/messick-marketing/",
+        "https://www.youtube.com/@messickmarketing",
+        "https://www.instagram.com/messickmarketing",
+        "https://www.facebook.com/profile.php?id=61588691457371"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Healthcare content marketing services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Content strategy",
+              "description": "A content approach built around a practice's procedures and patient journey.",
+              "provider": {
+                "@id": "https://messickmarketing.com/#organization"
+              },
+              "areaServed": "United States"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Social media management",
+              "description": "Content for Instagram, Facebook, LinkedIn and YouTube, with scheduling, moderation and monthly reporting.",
+              "provider": {
+                "@id": "https://messickmarketing.com/#organization"
+              },
+              "areaServed": "United States"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Blog and long-form content",
+              "description": "Procedure explainers and patient education written with clinical accuracy.",
+              "provider": {
+                "@id": "https://messickmarketing.com/#organization"
+              },
+              "areaServed": "United States"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Website and web copy",
+              "description": "Service pages and web copy that answer patients' questions clearly.",
+              "provider": {
+                "@id": "https://messickmarketing.com/#organization"
+              },
+              "areaServed": "United States"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SEO and local visibility",
+              "description": "Google Business Profile optimization, local search and AI search positioning.",
+              "provider": {
+                "@id": "https://messickmarketing.com/#organization"
+              },
+              "areaServed": "United States"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI search visibility for medical practices",
+              "description": "Helping specialty practices show up accurately in ChatGPT, Google AI Overviews, Gemini and Claude.",
+              "provider": {
+                "@id": "https://messickmarketing.com/#organization"
+              },
+              "areaServed": "United States",
+              "url": "https://messickmarketing.com/ai-search-for-medical-practices"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://messickmarketing.com/#morgan-messick",
+      "name": "Morgan Messick",
+      "jobTitle": "Founder & Lead Strategist",
+      "worksFor": {
+        "@id": "https://messickmarketing.com/#organization"
+      },
+      "url": "https://messickmarketing.com/#founder",
+      "email": "morgan@messickmarketing.com",
+      "knowsAbout": [
+        "Healthcare content marketing",
+        "Answer engine optimization (AEO) for medical practices",
+        "Social media for specialty medical practices"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://messickmarketing.com/#website",
+      "url": "https://messickmarketing.com/",
+      "name": "Messick Marketing",
+      "publisher": {
+        "@id": "https://messickmarketing.com/#organization"
+      },
+      "inLanguage": "en-US"
+    }
   ]
 }
 </script>
