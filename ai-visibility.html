@@ -71,36 +71,33 @@ legend{font-size:1.08rem;line-height:1.4;margin-bottom:10px}
 .note{font-size:.8rem;color:#888;margin-top:12px;text-align:center}
 
 /* results */
-.res{display:grid;gap:18px}
-.res h3{font-size:1.5rem;line-height:1.15}
-.scorebox{display:flex;align-items:center;gap:20px;background:#101010;border:1px solid var(--line);border-radius:16px;padding:18px}
-.ring{width:120px;height:120px;flex:none;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:11}
-.ring .bg{stroke:#2a2a2a}.ring .fg{stroke:var(--sky);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
-.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:2.4rem}
-.ring .num small{font-size:1rem;color:var(--dim);font-weight:500}
-.scorebox p{font-size:1.05rem}
-.scorebox strong{display:block;font-family:'Inter Tight',sans-serif;font-size:1.3rem;margin-bottom:4px}
+.res{display:grid;gap:22px}
+.res .part{font-size:.95rem;color:var(--sky);font-weight:500;margin-bottom:-14px}
+.res h3{font-size:clamp(1.6rem,3.4vw,2.1rem);line-height:1.15}
+.card{background:#101010;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,24px)}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.score .big{font-size:clamp(2.6rem,6vw,3.4rem);font-weight:800;line-height:1;color:var(--sky)}
+.score .big small{font-size:.45em;color:var(--ink);font-weight:700;margin-left:.2em}
+.score strong{font-family:'Inter Tight',sans-serif;font-size:1.3rem}
+.card .why{font-size:1.05rem;margin-bottom:14px}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:flex;align-items:center;gap:12px;font-size:1.08rem}
+.checks b{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:1rem}
+.checks .y b{background:#1f4d33;color:#9be0b6}
+.checks .n b{background:#3a2a1c;color:#f2c58e}
+.checks em{margin-left:auto;font-style:normal;font-size:.95rem;color:var(--dim);white-space:nowrap;padding-left:8px}
+.lab{font-size:.95rem;color:var(--sky);font-weight:500;margin-bottom:8px}
+.fix{background:linear-gradient(135deg,#1d3443,#13232d);border:1px solid #2f5367;border-radius:16px;padding:clamp(18px,3vw,24px);font-size:1.1rem}
+.fix strong{display:block;font-family:'Inter Tight',sans-serif;font-size:1.3rem;margin-bottom:6px}
+.next h4{font-family:'Inter Tight',sans-serif;font-size:1.3rem;line-height:1.25;margin-bottom:12px}
+.next h4 q{color:var(--sky)}
+.next ul{display:grid;gap:10px;padding-left:1.2em;font-size:1.08rem}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .reveal.in{opacity:1;transform:none}
-.lab{font-size:.9rem;color:var(--sky);font-weight:500;margin-bottom:8px}
-.prompt{background:#101010;border-left:4px solid var(--sky);border-radius:10px;padding:16px;font-size:1.2rem;font-family:'Inter Tight',sans-serif;font-weight:500;min-height:58px}
-.prompt .cur{display:inline-block;width:2px;height:1.1em;background:var(--sky);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
-.ais{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ais span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500;opacity:.25;transition:opacity .4s,border-color .4s}
-.ais span.lit{opacity:1;border-color:var(--sky)}
-.ais span i{width:8px;height:8px;border-radius:50%;background:var(--sky)}
-.fix{background:linear-gradient(135deg,#1d3443,#13232d);border:1px solid #2f5367;border-radius:14px;padding:16px 18px;font-size:1.05rem}
-.fix strong{display:block;font-family:'Inter Tight',sans-serif;font-size:1.15rem;margin-bottom:4px}
-.lock{position:relative;border-radius:14px;padding:18px;overflow:hidden;background:#141414;border:1px solid var(--line)}
-.lock .bars{display:grid;gap:9px;filter:blur(4px);opacity:.6}
-.lock .bars i{display:block;height:12px;border-radius:6px;background:#3a3a3a}
-.lock .shine{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(111,180,214,.14) 50%,transparent 70%);background-size:250% 100%;animation:shine 2.6s linear infinite}
-.lock .over{position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.lock .over strong{font-family:'Inter Tight',sans-serif;font-size:1.15rem}
-.lock .over span{color:var(--dim);font-size:.95rem}
 .ok{display:none;background:#14281d;border:1px solid #2e6b47;border-radius:14px;padding:16px;font-size:1.05rem}
+/* once the results show, the landing copy steps aside */
+body.done .kicker,body.done h1,body.done .sub,body.done .chat,body.done .facts,body.done .me{display:none}
+body.done .hero .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
 
 /* lower bands */
 .facts{background:var(--pale);color:var(--dark)}
@@ -121,7 +118,7 @@ footer{text-align:center;padding:28px 16px;color:var(--dim);font-size:.9rem;bord
 @keyframes blink{50%{opacity:0}}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.chat{transform:none;max-width:520px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.me .wrap{grid-template-columns:minmax(0,1fr)}.scorebox{flex-direction:column;text-align:center}.ch span{padding:12px 4px}}
+@media(max-width:520px){.me .wrap{grid-template-columns:minmax(0,1fr)}.ch span{padding:12px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.row,.yours,.reveal{opacity:1;transform:none}}
 </style>
   <!-- Microsoft Clarity -->
@@ -183,29 +180,33 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
         <div class="step" id="s3">
           <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div>
           <div class="res">
-            <h3 id="rname">Your AI visibility report</h3>
-            <div class="scorebox reveal" id="r1">
-              <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="arc" cx="60" cy="60" r="50"/></svg><div class="num"><span><span id="n">0</span><small>/4</small></span></div></div>
-              <p><strong id="verdict"></strong>AI visibility basics in place, based on your answers. This is part 1 of your report, and it's free.</p>
-            </div>
-            <div class="reveal" id="r2">
-              <p class="lab">The question your customers are asking AI</p>
-              <div class="prompt"><span id="typed"></span><span class="cur"></span></div>
-              <div class="ais" id="ais"><span><i></i>AI chat apps</span><span><i></i>AI search answers</span><span><i></i>AI assistants</span></div>
+            <p class="part">Part 1 of your report, free</p>
+            <h3 id="rname">Your AI visibility check</h3>
+            <div class="card reveal" id="r1">
+              <div class="score"><span class="big"><span id="n">0</span><small> of 4</small></span><strong id="verdict"></strong></div>
+              <p class="why">AI tools lean on these 4 basics when they decide who to recommend. Here's where you stand, based on your answers:</p>
+              <ul class="checks" id="checks"></ul>
             </div>
             <div class="reveal" id="r3">
               <p class="lab">Your first fix</p>
               <div class="fix" id="fix"></div>
             </div>
-            <div class="lock reveal" id="r4"><div class="bars"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:58%"></i></div><div class="shine"></div><div class="over"><strong>Part 2: What the AIs actually say</strong><span>Whether you're named, where you rank and who they recommend instead, with every answer quoted word for word.</span></div></div>
-            <div class="lock reveal" id="r5"><div class="bars"><i style="width:86%"></i><i style="width:62%"></i><i style="width:76%"></i><i style="width:66%"></i></div><div class="shine"></div><div class="over"><strong>Part 3: Facts and fixes</strong><span>Facts they get wrong about you, the sources and forums they trust, and fixes 2 to 5 in order.</span></div></div>
+            <div class="card next reveal" id="r4">
+              <h4>Next, I ask ChatGPT, Gemini and Claude <q id="typed"></q></h4>
+              <ul>
+                <li>Whether they name you, and who they name instead</li>
+                <li>Every answer quoted word for word</li>
+                <li>Anything they get wrong about you</li>
+                <li>Fixes 2 to 5, in order</li>
+              </ul>
+            </div>
             <div class="reveal" id="r6" style="display:grid;gap:12px">
-              <label for="email">Email to unlock your full report<input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+              <label for="email">Where should I send your full report?<input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
               <p class="err" id="e3">Please add an email so I can send your report.</p>
-              <button type="submit" class="btn" id="send">Unlock my full report</button>
+              <button type="submit" class="btn" id="send">Send my full report</button>
               <p class="ok" id="ok">Got it, thank you! I ask each AI and send your full report, with every answer quoted word for word, within one business day.</p>
               <p class="err" id="e4">Something went wrong. You can email me at <a href="mailto:morgan@messickmarketing.com" style="color:inherit">morgan@messickmarketing.com</a> instead.</p>
-              <p class="fine">No spam. Your details are only used to send your report, and you can unsubscribe anytime.</p>
+              <p class="fine">Free, no call. Your details are only used to send your report, and you can unsubscribe anytime.</p>
             </div>
           </div>
         </div>
@@ -254,10 +255,10 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 <script>
 {
 const QS=[
- {k:'ai',label:'ai_named',q:"Have you asked an AI tool who to go to for what you do in your town, and seen your business named?",tip:["Try the search yourself.","Ask an AI tool who the best option is for what you do in your town, and note who comes up. That's the list you're competing with."]},
- {k:'gbp',label:'google_profile',q:'Is your Google Business Profile claimed, with current hours, services and photos?',tip:["Bring your Google profile up to date.","AI answers often pull hours, services, photos and reviews straight from it."]},
- {k:'dir',label:'directories',q:'Do directories like Yelp and Healthgrades show your current address and phone number?',tip:["Fix your directory listings.","AI tools often repeat an old address or phone number from directories, even after your own site has the right one."]},
- {k:'rev',label:'reviews',q:'Do your recent reviews mention the specific services you offer?',tip:["Ask happy customers to name the service.","A review that names what you did for them tells AI tools what you're known for."]}
+ {k:'ai',short:'Named when you asked an AI',label:'ai_named',q:"Have you asked an AI tool who to go to for what you do in your town, and seen your business named?",tip:["Try the search yourself.","Ask an AI tool who the best option is for what you do in your town, and note who comes up. That's the list you're competing with."]},
+ {k:'gbp',short:'Google profile up to date',label:'google_profile',q:'Is your Google Business Profile claimed, with current hours, services and photos?',tip:["Bring your Google profile up to date.","AI answers often pull hours, services, photos and reviews straight from it."]},
+ {k:'dir',short:'Directory listings correct',label:'directories',q:'Do directories like Yelp and Healthgrades show your current address and phone number?',tip:["Fix your directory listings.","AI tools often repeat an old address or phone number from directories, even after your own site has the right one."]},
+ {k:'rev',short:'Reviews name your services',label:'reviews',q:'Do your recent reviews mention the specific services you offer?',tip:["Ask happy customers to name the service.","A review that names what you did for them tells AI tools what you're known for."]}
 ];
 const $=id=>document.getElementById(id);
 $('qs').innerHTML=QS.map(o=>`<fieldset><legend>${o.q}</legend><div class="ch">${['Yes','No','Not sure'].map(v=>`<label><input type="radio" name="${o.k}" value="${v}"><span>${v}</span></label>`).join('')}</div></fieldset>`).join('');
@@ -272,24 +273,22 @@ $('go3').onclick=async()=>{
  const done=QS.every(o=>val(o.k));$('e2').style.display=done?'none':'block';if(!done)return;
  const score=QS.filter(o=>val(o.k)==='Yes').length;
  const miss=QS.find(o=>val(o.k)!=='Yes');
- $('rname').textContent=$('biz').value.trim()+': AI visibility report';
+ $('rname').textContent=$('biz').value.trim()+': your AI visibility check';
  $('verdict').textContent=['Plenty of room to grow','A start, with gaps','Halfway there','Close, with one gap','The basics are covered'][score];
- const f=miss?miss.tip:["The basics are covered.","Part 2 shows whether the AIs actually name you, and who they name instead."];
+ $('checks').innerHTML=QS.map(o=>{const v=val(o.k),y=v==='Yes';return `<li class="${y?'y':'n'}"><b aria-hidden="true">${y?'&#10003;':'!'}</b><span></span><em>${y?'Yes':v==='No'?'Not yet':'Not sure'}</em></li>`}).join('');
+ [...$('checks').children].forEach((li,i)=>li.querySelector('span').textContent=QS[i].short);
+ const f=miss?miss.tip:["The basics are covered.","The full report shows whether the AIs actually name you, and who they name instead."];
  $('fix').innerHTML='<strong></strong><span></span>';$('fix').querySelector('strong').textContent=f[0];$('fix').querySelector('span').textContent=f[1];
+ $('typed').textContent=`Who is the best ${$('kind').value.trim()} in ${$('town').value.trim()}?`;
  document.querySelectorAll('.reveal').forEach(e=>e.classList.remove('in'));
- document.querySelectorAll('#ais span').forEach(e=>e.classList.remove('lit'));
- $('typed').textContent='';$('arc').style.strokeDashoffset=314;$('n').textContent='0';
+ $('n').textContent='0';
+ document.body.classList.add('done');
  show(3);track('ai_quiz_score');
+ const q=$('quiz');if(q.getBoundingClientRect().top<0||q.getBoundingClientRect().top>innerHeight*.3)q.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
  await wait(150);$('r1').classList.add('in');
- await wait(250);$('arc').style.strokeDashoffset=314-314*score/4;
- for(let i=1;i<=score;i++){await wait(260);$('n').textContent=i}
- await wait(400);$('r2').classList.add('in');
- const text=`"Who is the best ${$('kind').value.trim()} in ${$('town').value.trim()}?"`;
- if(reduce)$('typed').textContent=text;else for(const c of text){$('typed').textContent+=c;await wait(28)}
- for(const s of document.querySelectorAll('#ais span')){await wait(280);s.classList.add('lit')}
+ for(let i=1;i<=score;i++){await wait(220);$('n').textContent=i}
  await wait(350);$('r3').classList.add('in');
- await wait(450);$('r4').classList.add('in');
- await wait(250);$('r5').classList.add('in');
+ await wait(300);$('r4').classList.add('in');
  await wait(250);$('r6').classList.add('in');
 };
 // Same sign-up wiring as /smallbiz: the checkup worker adds them to MailerLite ("offer: AI" picks the
@@ -316,7 +315,7 @@ $('quiz').onsubmit=async e=>{
   if(window.fbq)fbq('track','Lead',{content_name:'AI visibility check'});
   track('ai_check_request');return;
  }
- $('e4').style.display='block';$('send').disabled=false;$('send').textContent='Unlock my full report';
+ $('e4').style.display='block';$('send').disabled=false;$('send').textContent='Send my full report';
 };
 }
 </script>
