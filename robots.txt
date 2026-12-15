@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 # Internal tools and private pages — not for indexing
+# /websites/ concept demos carry a noindex tag instead, so crawlers can read it and drop them from the index
 Disallow: /dashboard/
 Disallow: /expenses/
 Disallow: /feedback/
@@ -13,7 +14,6 @@ Disallow: /leads
 Disallow: /report-feedback-form
 Disallow: /dashboard2/
 Disallow: /engagement/
-Disallow: /websites/
 Disallow: /workers/
 Disallow: /review/
 Disallow: /aios/
