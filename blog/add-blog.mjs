@@ -144,8 +144,8 @@ for (const p of posts) {
     <span class="post-category">${esc(p.category)}</span>
     <h1>${h1}</h1>
     <div class="post-meta">
-      <span>Messick Marketing</span><span class="divider"></span>
-      <span>${esc(p.date)}</span><span class="divider"></span>
+      <span>Morgan Messick</span><span class="divider"></span>
+      <span>${esc(/^\d{4}-\d{2}-\d{2}$/.test(p.isoDate || "") ? new Date(p.isoDate + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : p.date)}</span><span class="divider"></span>
       <span>${esc(p.read)}</span>
     </div>
   </div>
@@ -155,8 +155,8 @@ for (const p of posts) {
   const authorBar =
 `    <div class="author-bar">
       <div class="author-info">
-        <div class="author-name">Messick Marketing</div>
-        <div class="author-bio">We build content strategies for healthcare practices and mission-driven businesses, then execute them. If you want content that goes beyond a calendar, let's talk about what that looks like for your practice.</div>
+        <div class="author-name">Morgan Messick</div>
+        <div class="author-bio">Morgan Messick is the founder of Messick Marketing, a content agency for specialty medical practices. She writes about patient education, local search and how patients now find care through AI.</div>
       </div>
     </div>`;
   const article =
