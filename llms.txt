@@ -1,6 +1,6 @@
 # Messick Marketing
 
-> Messick Marketing is a healthcare content marketing agency. It grows specialty practices by reaching the right patients: social media, video, blogs and websites, written with clinical accuracy. Founded and led by Morgan Messick. Tagline: Ads rent attention. Content earns trust.
+> Messick Marketing is a healthcare content marketing agency. It grows specialty practices by reaching the right patients: social media, video, blogs and websites, written with clinical accuracy. Founded in 2023 and led by Morgan Messick. Tagline: Ads rent attention. Content earns trust.
 
 Messick Marketing does not manage paid advertising. It serves independent specialty practices, office-based labs, multi-location groups and physician societies across the United States.
 
@@ -30,6 +30,7 @@ Interventional radiology, vascular and vein, office-based labs and MSO groups, w
 - [Interventional cardiology marketing](https://messickmarketing.com/interventional-cardiology-marketing): content marketing for interventional cardiology practices, cardiovascular groups and office-based labs
 - [Vascular surgery and vein marketing](https://messickmarketing.com/vascular-surgery-marketing): content marketing for vascular surgery practices and vein clinics: patient education for PAD, CVI, DVT and varicose veins
 - [Portfolio](https://messickmarketing.com/portfolio): client work in social, video, blogs, email and websites
+- [About](https://messickmarketing.com/about): who founded Messick Marketing, what it does and who it serves
 - [Blog](https://messickmarketing.com/blog/): guides for specialty practices
 
 ## Results
