@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Preview: AI visibility check, new first screen</title>
+</head>
+<body style="background:#0e0e0e;color:#faf8f5;font:17px/1.5 Arial,sans-serif;padding:24px">
+<p id="msg">Loading the preview...</p>
+<script>
+// Preview only. Reads the live /ai-visibility page, applies the proposed first-screen change, removes
+// tracking and switches the form's sending off. On Morgan's yes the same edits go into ai-visibility.html.
+(async () => {
+  const fail = (m) => { document.getElementById('msg').textContent = 'The preview could not load: ' + m; };
+  try {
+    const r = await fetch('/ai-visibility', { cache: 'no-store' });
+    if (!r.ok) return fail('the live page answered ' + r.status);
+    let h = await r.text();
+    const missed = [];
+    const swap = (name, from, to) => { if (!h.includes(from)) { missed.push(name); return; } h = h.split(from).join(to); };
+
+    // Keep preview visits out of the real numbers.
+    h = h.replace(/<!-- Microsoft Clarity -->[\s\S]*?<!-- End Meta Pixel Code -->/, '');
+    swap('sending off', 'const post=(url,body)=>fetch(url,', 'const post=()=>Promise.resolve({ok:true});const realPost=(url,body)=>fetch(url,');
+    swap('ribbon', '<body>', '<body><div class="pre">Preview only. Nothing you type here is sent.</div>');
+
+    // 1. The line under the headline.
+    swap('line', 'Answer 4 quick questions and see the first part of your report right now. Your email unlocks the rest.',
+      'Tell me your business and town. I ask ChatGPT, Gemini and Claude who they recommend for what you do there, and email you every answer word for word, plus the 5 fixes that will help most. Free, no call.');
+
+    // 2. The skip link under the first button.
+    swap('link', 'id="go2">Start my check</button>',
+      'id="go2">Start my check</button>\n          <button type="button" class="link" id="skip">Skip the questions, just send my report</button>');
+    swap('skip step', "$('back').onclick=()=>show(1);",
+      "$('back').onclick=()=>show(1);\nlet skipped=false;\n$('skip').onclick=()=>{const ok=['biz','kind'].every(i=>$(i).value.trim());$('e1').style.display=ok?'none':'block';if(!ok)return;skipped=true;document.querySelector('.res .part').style.display='none';['r1','r3','r4'].forEach(i=>$(i).style.display='none');$('rname').textContent='One last thing, '+$('biz').value.trim();$('r6').classList.add('in');show(3);track('ai_quiz_skip')};");
+    swap('skip score', "quiz_score:QS.filter(o=>val(o.k)==='Yes').length+' of 4'", "quiz_score:skipped?'skipped':QS.filter(o=>val(o.k)==='Yes').length+' of 4'");
+    swap('skip answers', "QS.map(o=>o.label+': '+val(o.k).toLowerCase()).join('; ')", "QS.map(o=>o.label+': '+(skipped?'skipped':val(o.k).toLowerCase())).join('; ')");
+
+    if (missed.length) return fail('the live page changed, so these edits no longer fit: ' + missed.join(', '));
+    document.open(); document.write(h); document.close();
+  } catch (e) { fail(e.message); }
+})();
+</script>
+</body>
+</html>

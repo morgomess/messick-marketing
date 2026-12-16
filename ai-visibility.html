@@ -266,7 +266,7 @@ const QS=[
  {k:'ai',short:'Named when you asked an AI',label:'ai_named',q:"Have you asked an AI tool who to go to for what you do, and seen your business named?",tip:["Try the search yourself.","Ask an AI tool who the best option is for what you do, and note who comes up. That's the list you're competing with."]},
  {k:'gbp',short:'Google profile up to date',label:'google_profile',q:'Is your Google Business Profile claimed, with current hours, services and photos?',tip:["Bring your Google profile up to date.","AI answers often pull hours, services, photos and reviews straight from it."]},
  {k:'dir',short:'Directory listings correct',label:'directories',q:'Do directories like Yelp and Healthgrades show your current address and phone number?',tip:["Fix your directory listings.","AI tools often repeat an old address or phone number from directories, even after your own site has the right one."]},
- {k:'rev',short:'Reviews name your services',label:'reviews',q:'Do your recent reviews mention the specific services you offer?',tip:["Ask happy customers to name the service.","A review that names what you did for them tells AI tools what you're known for."]}
+ {k:'rev',short:'Reviews name your services',label:'reviews',q:'Do your recent reviews mention the specific services you offer?',tip:["Ask your customers to name the service.","A review that names what you did for them tells AI tools what you're known for."]}
 ];
 const $=id=>document.getElementById(id);
 $('qs').innerHTML=QS.map(o=>`<fieldset><legend>${o.q}</legend><div class="ch">${['Yes','No','Not sure'].map(v=>`<label><input type="radio" name="${o.k}" value="${v}"><span>${v}</span></label>`).join('')}</div></fieldset>`).join('');
