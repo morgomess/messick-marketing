@@ -346,8 +346,8 @@ h2.sh.on-dark em{color:var(--steel-light)}
 .cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .cf-field{display:flex;flex-direction:column;gap:.35rem}
 .cf-field label{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
-.cf-field input,.cf-field textarea{font-family:var(--font-body);font-size:.9rem;font-weight:300;color:var(--black);background:var(--white);border:1px solid #d0ccc7;border-radius:2px;padding:.75rem 1rem;transition:border-color .2s,box-shadow .2s;outline:none;width:100%;box-sizing:border-box}
-.cf-field input:focus,.cf-field textarea:focus{border-color:var(--steel);box-shadow:0 0 0 3px rgba(58,107,138,.1)}
+.cf-field select,.cf-field input,.cf-field textarea{font-family:var(--font-body);font-size:.9rem;font-weight:300;color:var(--black);background:var(--white);border:1px solid #d0ccc7;border-radius:2px;padding:.75rem 1rem;transition:border-color .2s,box-shadow .2s;outline:none;width:100%;box-sizing:border-box}
+.cf-field select:focus,.cf-field input:focus,.cf-field textarea:focus{border-color:var(--steel);box-shadow:0 0 0 3px rgba(58,107,138,.1)}
 .cf-field textarea{resize:vertical;min-height:110px;line-height:1.6}
 .cf-submit{background:var(--black);color:var(--white);border:none;padding:.85rem 2rem;font-family:var(--font-body);font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:background .2s,transform .15s;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem}
 .cf-submit:hover{background:#2a2a2a;transform:translateY(-1px)}
@@ -757,11 +757,11 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
       <div class="hero-orb"></div>
       <div class="stage" id="stage">
         <div class="hero-copy">
-          <h1 class="hero-headline">Content that reaches the patients your practice was <em>built for.</em></h1>
-          <p class="hero-body">Messick Marketing is a healthcare content marketing agency for specialty practices.<span class="hb-more"> You don't need everyone. You need the patients who qualify for what you do, and most of them don't know the treatment exists yet. We create the social media, video, blogs and web content that reaches them and earns their trust before they book.</span></p>
+          <h1 class="hero-headline">Help patients find you <em>before they know what to ask for.</em></h1>
+          <p class="hero-body">Messick Marketing is a healthcare content marketing agency for interventional radiology, vascular surgery, vein care and interventional cardiology.<span class="hb-more"> We turn the questions patients ask before a visit into videos, articles and website content that explain their options.</span></p>
           <div class="hero-actions">
-            <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn btn-steel" target="_blank" rel="noopener">Book My Growth Assessment</a>
-            <a href="#visibility" class="btn btn-ghost">View Services</a>
+            <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn btn-steel" target="_blank" rel="noopener">Book a 30-minute assessment</a>
+            <a href="/portfolio" class="btn btn-ghost">See specialty work</a>
           </div>
         </div>
         <div class="search-col">
@@ -795,8 +795,8 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
 <section class="stats-bar fu">
   <div class="inner">
     <div>
-      <div class="stat-num" id="stat-views">2M+</div>
-      <div class="stat-label">views in front of the right patients this year</div>
+      <div class="stat-num">1,200+</div>
+      <div class="stat-label">LinkedIn post clicks for a physician society, June to November 2026. <a href="#case-results" style="color:var(--steel);text-decoration:underline">See results</a></div>
     </div>
     <div class="stat-ticker-col">
       <div class="stat-ticker-wrap">
@@ -820,8 +820,8 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
       <div class="stat-label">specialty practices we serve</div>
     </div>
     <div>
-      <div class="stat-num">All-in-one</div>
-      <div class="stat-label">social, blogs, video, web &amp; copy</div>
+      <div class="stat-num">30 minutes</div>
+      <div class="stat-label">to review how patients find one of your procedures</div>
     </div>
   </div>
 </section>
@@ -1098,49 +1098,35 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
 <section id="case-results">
   <div class="res-head fu">
     <p class="eyebrow">Results</p>
-    <h2>A two-location specialty practice nearly doubled its Instagram audience in eleven months.</h2>
-    <p>We keep this practice anonymous here. The numbers come straight from its own social analytics.</p>
+    <h2>What makes someone wake up several times a night to use the bathroom?</h2>
+    <p>Patient education can start with a familiar symptom, even when patients don’t know which specialist to ask.</p>
   </div>
   <div class="res-card fu">
     <p class="res-beat"><strong>The practice</strong>Two clinics in the Mountain West offering minimally invasive procedures, vein care and cosmetic treatments. Many of its best-fit patients had never heard of the procedures it offers.</p>
     <p class="res-beat"><strong>What we did</strong>About 15 pieces of content a month across Facebook, Instagram, LinkedIn, TikTok and YouTube: plain-language procedure explainers, patient stories and provider introductions.</p>
-    <p class="res-beat"><strong>What happened, January to November 2026</strong>Followers grew on Facebook, Instagram and LinkedIn every single month.</p>
-    <div class="res-metrics">
-      <div>
-        <span class="res-val">277 &#8594; 543</span>
-        <span class="res-lbl">Instagram followers, nearly double</span>
-      </div>
-      <div>
-        <span class="res-val">407 &#8594; 596</span>
-        <span class="res-lbl">Facebook followers</span>
-      </div>
-      <div>
-        <span class="res-val">8,600+</span>
-        <span class="res-lbl">Views on one TikTok explainer about waking up at night to use the bathroom</span>
-      </div>
-    </div>
+    <p class="res-beat"><strong>8,600+ views on one TikTok video</strong>The practice’s explainer about waking up at night to use the bathroom drew more than 8,600 views between January and November 2026.</p>
     <p class="res-note">Source: the practice&#8217;s own social analytics, January 1 to November 30, 2026.</p>
   </div>
   <div class="res-head res-second fu">
-    <h2>A national physician society grew its LinkedIn following by nearly half in six months.</h2>
-    <p>Also anonymous, with numbers from its own social analytics.</p>
+    <h2>Physicians behind the annual meeting drew attention on LinkedIn.</h2>
+    <p>A national physician society wanted to reach doctors who practice in outpatient settings.</p>
   </div>
   <div class="res-card fu">
     <p class="res-beat"><strong>The organization</strong>A professional society for physicians who treat patients in outpatient settings. Its audience is small and specific: doctors, not patients.</p>
     <p class="res-beat"><strong>What we did</strong>About 35 pieces of content a month across LinkedIn, Facebook, Instagram, X and YouTube, including physician spotlights, policy updates, meeting news and video clips.</p>
-    <p class="res-beat"><strong>What happened, June to November 2026</strong>LinkedIn followers grew every month. One post introducing the physicians leading its annual meeting was shown more than 5,000 times, about 19 times a typical post.</p>
+    <p class="res-beat"><strong>What happened, June to November 2026</strong>One post introducing the physicians leading its annual meeting was shown more than 5,000 times, about 19 times a typical post.</p>
     <div class="res-metrics">
       <div>
-        <span class="res-val">547 &#8594; 798</span>
-        <span class="res-lbl">LinkedIn followers</span>
+        <span class="res-val">1,200+</span>
+        <span class="res-lbl">Clicks on LinkedIn posts</span>
       </div>
       <div>
         <span class="res-val">41,000</span>
         <span class="res-lbl">Times our 108 LinkedIn posts were shown, approximately</span>
       </div>
       <div>
-        <span class="res-val">1,200+</span>
-        <span class="res-lbl">Clicks on those posts</span>
+        <span class="res-val">108</span>
+        <span class="res-lbl">LinkedIn posts published</span>
       </div>
     </div>
     <p class="res-note">Source: the organization&#8217;s own social analytics, June 1 to November 30, 2026.</p>
@@ -1214,6 +1200,23 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
         <div class="cf-field">
           <label for="cf-message">Message *</label>
           <textarea id="cf-message" name="message" required placeholder="Tell us about your goals..."></textarea>
+        </div>
+        <div class="cf-field">
+          <label for="cf-source">How did you hear about us? (optional)</label>
+          <select id="cf-source" name="discovery_source">
+            <option value="">Choose a source</option>
+            <option>ChatGPT</option>
+            <option>Gemini</option>
+            <option>Claude</option>
+            <option>Perplexity</option>
+            <option>Google AI Overviews</option>
+            <option>Other AI assistant</option>
+            <option>Web search</option>
+            <option>Colleague or referral</option>
+            <option>Social media</option>
+            <option>Conference or professional society</option>
+            <option>Other</option>
+          </select>
         </div>
         <div class="cf-success" id="cf-success">Thanks! We'll be in touch within one business day.</div>
         <div class="cf-error" id="cf-error">Something went wrong. Please email us directly at morgan@messickmarketing.com.</div>
@@ -1397,30 +1400,6 @@ setInterval(() => showTesti(cur + 1), 6000);
 
 // â”€â”€ CONTACT FORM â”€â”€
 
-
-// Counter animation for 2M+
-function animateCounter(el, target, duration) {
-  var start = 0;
-  var step = target / (duration / 16);
-  var timer = setInterval(function() {
-    start += step;
-    if (start >= target) { start = target; clearInterval(timer); }
-    var m = start/1000000; var display = (start >= 1000000) ? ((m % 1 === 0 ? m : m.toFixed(1)) + 'M+') : Math.round(start).toLocaleString();
-    el.textContent = display;
-  }, 16);
-}
-var counterEl = document.getElementById('stat-views');
-if (counterEl) {
-  var counterObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        animateCounter(counterEl, 2000000, 1800);
-        counterObserver.disconnect();
-      }
-    });
-  }, { threshold: 0.4 });
-  counterObserver.observe(counterEl);
-}
 
 document.getElementById('contactForm').addEventListener('submit', async function(e) {
   e.preventDefault();
