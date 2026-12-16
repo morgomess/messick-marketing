@@ -169,8 +169,8 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
           <div class="prog"><i class="on"></i><i></i><i></i></div>
           <label for="biz">Business name<input id="biz" type="text" placeholder="Your business name" autocomplete="organization"></label>
           <label for="kind">What you do<input id="kind" type="text" placeholder="Like dentist, plumber or family law"></label>
-          <label for="town">Town<input id="town" type="text" placeholder="Like Savannah, GA"></label>
-          <p class="err" id="e1">Please fill in all three.</p>
+          <label for="town">Town (skip if online only)<input id="town" type="text" placeholder="Like Savannah, GA"></label>
+          <p class="err" id="e1">Please fill in your business name and what you do.</p>
           <button type="button" class="btn" id="go2">Start my check</button>
         </div>
 
@@ -263,7 +263,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 <script>
 {
 const QS=[
- {k:'ai',short:'Named when you asked an AI',label:'ai_named',q:"Have you asked an AI tool who to go to for what you do in your town, and seen your business named?",tip:["Try the search yourself.","Ask an AI tool who the best option is for what you do in your town, and note who comes up. That's the list you're competing with."]},
+ {k:'ai',short:'Named when you asked an AI',label:'ai_named',q:"Have you asked an AI tool who to go to for what you do, and seen your business named?",tip:["Try the search yourself.","Ask an AI tool who the best option is for what you do, and note who comes up. That's the list you're competing with."]},
  {k:'gbp',short:'Google profile up to date',label:'google_profile',q:'Is your Google Business Profile claimed, with current hours, services and photos?',tip:["Bring your Google profile up to date.","AI answers often pull hours, services, photos and reviews straight from it."]},
  {k:'dir',short:'Directory listings correct',label:'directories',q:'Do directories like Yelp and Healthgrades show your current address and phone number?',tip:["Fix your directory listings.","AI tools often repeat an old address or phone number from directories, even after your own site has the right one."]},
  {k:'rev',short:'Reviews name your services',label:'reviews',q:'Do your recent reviews mention the specific services you offer?',tip:["Ask happy customers to name the service.","A review that names what you did for them tells AI tools what you're known for."]}
@@ -273,7 +273,7 @@ $('qs').innerHTML=QS.map(o=>`<fieldset><legend>${o.q}</legend><div class="ch">${
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=n=>{['s1','s2','s3'].forEach((id,i)=>$(id).classList.toggle('on',i===n-1));const q=$('quiz');if(q.getBoundingClientRect().top<0)q.scrollIntoView({behavior:'smooth'})};
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||'';
-$('go2').onclick=()=>{const ok=['biz','kind','town'].every(i=>$(i).value.trim());$('e1').style.display=ok?'none':'block';if(ok){show(2);track('ai_quiz_start')}};
+$('go2').onclick=()=>{const ok=['biz','kind'].every(i=>$(i).value.trim());$('e1').style.display=ok?'none':'block';if(ok){show(2);track('ai_quiz_start')}};
 $('back').onclick=()=>show(1);
 const track=e=>{if(window.clarity)clarity('event',e)};
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
@@ -287,7 +287,7 @@ $('go3').onclick=async()=>{
  [...$('checks').children].forEach((li,i)=>li.querySelector('span').textContent=QS[i].short);
  const f=miss?miss.tip:["The basics are covered.","The full report shows whether the AIs actually name you, and who they name instead."];
  $('fix').innerHTML='<strong></strong><span></span>';$('fix').querySelector('strong').textContent=f[0];$('fix').querySelector('span').textContent=f[1];
- $('typed').textContent=`Who is the best ${$('kind').value.trim()} in ${$('town').value.trim()}?`;$('copy').textContent='Copy';$('copy').classList.remove('done');
+ $('typed').textContent=$('town').value.trim()?`Who is the best ${$('kind').value.trim()} in ${$('town').value.trim()}?`:`Which ${$('kind').value.trim()} would you recommend?`;$('copy').textContent='Copy';$('copy').classList.remove('done');
  document.querySelectorAll('.reveal').forEach(e=>e.classList.remove('in'));
  $('n').textContent='0';
  document.body.classList.add('done');
@@ -318,7 +318,7 @@ $('quiz').onsubmit=async e=>{
  $('send').disabled=true;$('send').textContent='Sending...';
  const data={
   access_key:'590eb132-940d-4550-917d-7cd59d09b4e3',from_name:'Messick Marketing: AI visibility check',botcheck:$('bot').checked?'on':'',
-  business:$('biz').value.trim(),location:$('town').value.trim(),email:m,
+  business:$('biz').value.trim(),location:$('town').value.trim()||'Online',email:m,
   quiz_score:QS.filter(o=>val(o.k)==='Yes').length+' of 4',
   quiz_answers:'offer: AI; does: '+$('kind').value.trim().replace(/;/g,',').slice(0,120)+'; '+QS.map(o=>o.label+': '+val(o.k).toLowerCase()).join('; ')
  };
