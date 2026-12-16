@@ -15,7 +15,7 @@
   --ivory:#FAF7F2;--line:#ece1ee;--muted:#7a6f7c;
   --display:'Cormorant Garamond',Georgia,serif;--body:'Manrope',system-ui,sans-serif;
 }
-html,body{height:100%}
+html,body{min-height:100%}
 body{font-family:var(--body);background:radial-gradient(120% 80% at 50% 0%,#f1e7f2 0%,var(--ivory) 58%);color:#2b2b2b;-webkit-font-smoothing:antialiased;padding:22px 20px 26px;display:flex;flex-direction:column;line-height:1.55}
 .head{text-align:center;margin-bottom:6px}
 .eyebrow{font-size:.62rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mauve)}
@@ -38,35 +38,21 @@ body{font-family:var(--body);background:radial-gradient(120% 80% at 50% 0%,#f1e7
 .p-pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
 .p-pill{font-size:.78rem;color:var(--plum);background:#f6edf6;border:1px solid rgba(169,122,174,.4);border-radius:30px;padding:6px 13px;font-weight:500}
 .p-note{font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--plum);background:var(--blush-soft);border:1px solid rgba(242,199,207,.7);border-radius:13px;padding:13px 16px;line-height:1.4}
+.arc{justify-content:flex-start;flex-shrink:0}
+.arc .moon-btn:first-child{margin-left:auto}
+.arc .moon-btn:last-child{margin-right:auto}
 </style>
-  <!-- Microsoft Clarity -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xc2edikxg7");
-</script>
-<!-- End Microsoft Clarity -->
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1294794672598859');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+
+<meta name="format-detection" content="telephone=no,email=no,address=no"/>
+<link rel="stylesheet" href="/websites/demo.css">
+<script>if (self !== top) document.documentElement.classList.add('mm-embedded');</script>
+<script src="/websites/demo.js" defer></script>
 </head>
-<body>
+<body class="mm-inset">
+<div class="mm-preview" id="mm-preview">
+  <span>Tool demo · No medical advice</span>
+  <a href="/medical-website-design#examples">Back to design work</a>
+</div>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
   <linearGradient id="moonGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a78"/><stop offset="1" stop-color="#a97aae"/></linearGradient>
 </defs></svg>

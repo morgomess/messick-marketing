@@ -1,42 +1,43 @@
 # Messick Marketing
 
-> Messick Marketing is a healthcare content marketing agency. It grows specialty practices by reaching the right patients: social media, video, blogs and websites, written with clinical accuracy. Founded in 2023 and led by Morgan Messick. Tagline: Ads rent attention. Content earns trust.
+> Messick Marketing is a healthcare content marketing agency. Morgan Messick founded the agency in 2023 and leads content strategy for specialty practices. The work includes patient education, communication with referring physicians and content for professional societies.
 
 Messick Marketing does not manage paid advertising. It serves independent specialty practices, office-based labs, multi-location groups and physician societies across the United States.
 
 ## What it does
-- Content strategy built around a practice's procedures and patient journey
-- Social media management: Instagram, Facebook, LinkedIn and YouTube, including scheduling, moderation and monthly reporting
-- Blog and long-form patient education
-- Website design and web copy
-- Local visibility: Google Business Profile, local search and AI search readiness
+- Builds content strategy around procedures and patient questions
+- Manages social media on Instagram, Facebook, LinkedIn and YouTube, including scheduling, moderation and reporting
+- Writes patient education articles, referral materials and practice websites
+- Designs websites and interactive patient education tools
+- Reviews AI answers, public listings and location pages for missing or conflicting information
 
 ## Who it works with
-Interventional radiology, vascular and vein, office-based labs and MSO groups, women's health, mental health, orthopedics, physical, occupational and speech therapy, cardiovascular, pain management, spine and neurology, multi-location groups, massage and wellness.
+Core specialties include interventional radiology, vascular surgery and vein care, and interventional cardiology. Other areas include women's health, mental health, orthopedics, rehabilitation, pain management, spine and neurology, massage and wellness.
 
 ## How to start
-- Book a 30 minute Growth Assessment call: https://calendly.com/morgan-messickmarketing/30min
-- Or write: morgan@messickmarketing.com
-- Contact form: https://messickmarketing.com/#contact
+- [Book a 30-minute Growth Assessment](https://calendly.com/morgan-messickmarketing/30min)
+- [Send a business inquiry](https://messickmarketing.com/#contact) or email morgan@messickmarketing.com. Please leave out patient information.
 
 ## Key pages
-- [Home](https://messickmarketing.com/): services, specialties, how it works
-- [Healthcare content marketing](https://messickmarketing.com/healthcare-content-marketing): what Messick does for specialty practices, who it is for, how it works and common questions
-- [Healthcare social media management](https://messickmarketing.com/healthcare-social-media-management): what Messick manages on Instagram, Facebook, LinkedIn and YouTube, how it works, results and common questions
-- [Medical blog writing](https://messickmarketing.com/medical-blog-writing): blogs and patient education for specialty practices, written to be found in search and quoted by AI tools
-- [Medical website design and web copy](https://messickmarketing.com/medical-website-design): service pages, provider bios, full site design and patient education tools
-- [AI search visibility](https://messickmarketing.com/ai-search-for-medical-practices): how Messick helps specialty practices show up accurately in ChatGPT, Google AI Overviews, Gemini and Claude
-- [Interventional radiology marketing](https://messickmarketing.com/interventional-radiology-marketing): content marketing for IR practices and office-based labs: patient education for UFE, GAE, PAE and more, plus content for referring physicians
-- [Interventional cardiology marketing](https://messickmarketing.com/interventional-cardiology-marketing): content marketing for interventional cardiology practices, cardiovascular groups and office-based labs
-- [Vascular surgery and vein marketing](https://messickmarketing.com/vascular-surgery-marketing): content marketing for vascular surgery practices and vein clinics: patient education for PAD, CVI, DVT and varicose veins
-- [Portfolio](https://messickmarketing.com/portfolio): client work in social, video, blogs, email and websites
-- [About](https://messickmarketing.com/about): who founded Messick Marketing, what it does and who it serves
-- [Blog](https://messickmarketing.com/blog/): guides for specialty practices
+- [Home](https://messickmarketing.com/) covers specialties, services and selected work.
+- [Healthcare content marketing](https://messickmarketing.com/healthcare-content-marketing) shows how one topic can work across multiple formats.
+- [Healthcare social media management](https://messickmarketing.com/healthcare-social-media-management) includes patient education and examples of practice content.
+- [Medical blog writing](https://messickmarketing.com/medical-blog-writing) includes published patient guides and articles for clinicians.
+- [Medical website design and web copy](https://messickmarketing.com/medical-website-design) covers procedure pages, provider bios and interactive tools.
+- [AI search visibility](https://messickmarketing.com/ai-search-for-medical-practices) explains how the agency checks AI answers about specialty practices. The sample audit is fictional.
+- [Interventional radiology marketing](https://messickmarketing.com/interventional-radiology-marketing) covers procedure education and referring physician content.
+- [Interventional cardiology marketing](https://messickmarketing.com/interventional-cardiology-marketing) covers content for cardiovascular practices and office-based labs.
+- [Vascular surgery and vein marketing](https://messickmarketing.com/vascular-surgery-marketing) covers arterial and vein care for patient and referring physician audiences.
+- [Portfolio](https://messickmarketing.com/portfolio) includes client work and separately labeled website design concepts.
+- [About](https://messickmarketing.com/about) introduces founder Morgan Messick and explains how practices review content.
+- [Blog](https://messickmarketing.com/blog/) offers guides for specialty practices.
 
-## Results
-Two anonymous results pieces are on the home page, with numbers from each client's own social analytics.
-- A two-location specialty practice in the Mountain West: Instagram followers grew from 277 to 543 and Facebook followers from 407 to 596, January to November 2026.
-- A national physician society: LinkedIn followers grew from 547 to 798, June to November 2026.
+## Selected work
+- [ECCO Medical](https://messickmarketing.com/portfolio#ecco) features interventional radiology patient education and printed brochures.
+- [Joint & Vascular Institute](https://messickmarketing.com/portfolio#jvi) features musculoskeletal patient education.
+- [Texas Vascular Institute](https://messickmarketing.com/portfolio#tvi) features vascular and vein patient education.
+- [OEIS](https://messickmarketing.com/portfolio#oeis) features professional society communications for physicians.
+- [Website projects](https://messickmarketing.com/portfolio#websites) include Gentle Hour Wellness as client work. Lumen IR, Meridian Vascular + Vein, Sarah Calloway and Luna Bloom are fictional design concepts.
 
 ## Guides
 - [What Is AEO for Healthcare?](https://messickmarketing.com/blog/what-is-aeo-for-healthcare)

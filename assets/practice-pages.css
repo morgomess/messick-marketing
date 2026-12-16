@@ -1,0 +1,42 @@
+/* Shared accessibility and responsive details for practice pages. */
+:where(a,button,input,select,textarea,video,summary):focus-visible{outline:3px solid #569cbf;outline-offset:4px}
+main:not(#work) section[id],body>section[id],#faq,#morgan-messick{scroll-margin-top:98px}
+.nav-links a:not(.nav-cta){color:#d7d3cf}
+.hamburger{min-height:44px;min-width:44px;align-items:center;justify-content:center}
+.nav-links.open{max-height:calc(100vh - 88px);overflow:auto}
+.breadcrumb span{color:#c2cdd2}
+.cta-strip .email-option{display:block;width:fit-content;color:white;margin:1.15rem auto 0;font-size:.97rem;text-underline-offset:4px}
+.cta-strip .btn-white,.hero-actions .btn-steel{max-width:100%;white-space:normal;line-height:1.55;text-align:center}
+@media(max-width:520px){
+  .cta-strip .btn-white,.hero-actions .btn-steel{font-size:.76rem;padding:.9rem .95rem;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+#portfolio,#sample-audit{scroll-margin-top:105px}
+.hamburger{gap:0}
+.hamburger span+span{margin-top:5px}
+.breadcrumb{gap:0}
+.breadcrumb>*+*{margin-left:.55rem}
+.post-hero:not(.ws-hero) .hero-actions{column-gap:0}
+.post-hero:not(.ws-hero) .hero-actions .btn-steel{margin-right:1.15rem}
+.post-meta{column-gap:0}
+.post-meta>*+*{margin-left:1rem}
+.mm-transcript{font-size:.97rem;line-height:1.55;margin-top:.7rem;overflow-wrap:anywhere}
+.mm-transcript summary{text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.55rem 0}
+.mm-transcript p{margin:.5rem 0;color:inherit;font-size:1rem;line-height:1.6}
+@media(max-width:768px){
+  .post-meta>*+*{margin-left:0}
+  .nav-links.open{gap:0}
+  .nav-links.open li a{display:inline-flex;min-height:44px;align-items:center}
+  .nav-links.open li+li{margin-top:.25rem}
+  .post-hero:not(.ws-hero) .hero-actions .btn-steel{margin-right:0}
+  .post-hero:not(.ws-hero) .hero-actions{flex-direction:column;align-items:flex-start;gap:0}
+  .post-hero:not(.ws-hero) .hero-actions a+a{display:inline-block;margin-top:.9rem}
+}
+@media(min-width:769px){
+  .nav-links:not(.open){column-gap:0}
+  .nav-links:not(.open)>li+li{margin-left:1.65rem}
+}

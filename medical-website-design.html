@@ -4,17 +4,17 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Medical Practice Website Design and Web Copy | Messick Marketing</title>
-<meta name="description" content="Messick Marketing designs websites and writes web copy for specialty medical practices: service pages, provider bios and patient education tools that tell the right patients they are in the right place."/>
-<meta property="og:title" content="A website that tells the right patients they are in the right place"/>
+<meta name="description" content="Explore medical website designs, service pages and interactive tools for specialty practices. See client work and four design concepts from Messick Marketing."/>
+<meta property="og:title" content="Medical Website Design and Interactive Practice Demos | Messick Marketing"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://messickmarketing.com/medical-website-design"/>
 <link rel="canonical" href="https://messickmarketing.com/medical-website-design"/>
 <meta property="og:site_name" content="Messick Marketing"/>
-<meta property="og:description" content="Messick Marketing designs websites and writes web copy for specialty medical practices: service pages, provider bios and patient education tools that tell the right patients they are in the right place."/>
+<meta property="og:description" content="Explore medical website designs, service pages and interactive tools for specialty practices. See client work and four design concepts from Messick Marketing."/>
 <meta property="og:image" content="https://messickmarketing.com/og-image.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="A website that tells the right patients they are in the right place"/>
-<meta name="twitter:description" content="Messick Marketing designs websites and writes web copy for specialty medical practices: service pages, provider bios and patient education tools that tell the right patients they are in the right place."/>
+<meta name="twitter:title" content="Medical Website Design and Interactive Practice Demos | Messick Marketing"/>
+<meta name="twitter:description" content="Explore medical website designs, service pages and interactive tools for specialty practices. See client work and four design concepts from Messick Marketing."/>
 <meta name="twitter:image" content="https://messickmarketing.com/og-image.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -124,6 +124,50 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
 .post-body ol.steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--steel);color:#fff;font-size:.85rem;font-weight:600;display:flex;align-items:center;justify-content:center}
 .res-list li strong{color:var(--steel)}
 .quote-by{font-size:.9rem!important;color:var(--text-muted)!important;margin-top:-1.4rem}
+
+/* Website project gallery */
+.post-hero{background:linear-gradient(124deg,#111b22,#19394b);padding-block:clamp(48px,6vw,90px)}
+.post-hero .inner,#examples .inner{max-width:1160px;margin:0 auto}
+.web-feature,.commission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
+.post-hero h1{line-height:1.08;font-size:clamp(2.3rem,4.8vw,4.2rem);letter-spacing:-.035em}
+.post-hero h1 em,.post-hero .post-category,.post-hero .hero-note{color:#bde1f0}
+.post-hero .post-category{margin-bottom:1rem;display:inline-block}
+.post-hero .lead{margin:0;font-size:1.08rem;font-weight:400}
+.web-feature figcaption{color:#ecf6fb;font-size:.9rem;margin-top:1.25rem}
+.post-hero .hero-actions a{font-weight:500}
+.web-feature .btn-steel{background:#faf8f5;color:#183648;padding:.95rem 1.3rem}
+.web-feature .btn-steel:hover{background:#d7e8f0}
+.web-feature .hero-note{display:inline-block;padding:.5rem 0;text-underline-offset:.25em;font-size:.98rem}
+.devices{position:relative;padding:0 8% 7% 0;display:block}
+.devices img,.commission img{display:block;box-shadow:0 10px 30px #10162133;width:100%;height:auto;border-radius:5px}
+.devices img+img{position:absolute;bottom:0;right:0;width:25%;border:4px solid #121719;border-radius:14px}
+.devices:hover img+img{border-color:#45748e}
+#examples{padding:clamp(45px,6vw,85px) 5%;background:#f1f0ec}
+#examples h2{font:400 clamp(1.7rem,3vw,2.6rem)/1.18 var(--font-heading);letter-spacing:-.025em;max-width:830px}
+#examples h3{font:500 1.35rem/1.25 var(--font-heading);margin-bottom:.7rem}
+#examples p{font-weight:400;color:#414e56;margin-bottom:1rem;line-height:1.6}
+#examples .type{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.8rem}
+#examples a{color:#245b78;text-underline-offset:4px;font-weight:500;font-size:.95rem}
+#examples a:hover{text-decoration-thickness:2px}
+.commission{margin-top:2.5rem;padding-bottom:3rem;border-bottom:1px solid #c3cdd1}
+.commission img{max-width:560px}
+.design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem;margin:3.5rem 0 2.5rem}
+.design-grid .devices{margin-bottom:1.5rem}
+.design-grid .devices img+img{border-width:3px;border-radius:10px}
+.design-grid article{display:flex;flex-direction:column;align-items:flex-start}
+.design-grid article .devices{width:100%}
+.design-grid article a:last-child{margin-top:auto}
+#examples .related-services{margin:0;border-top:1px solid #c3cdd1;padding-top:1.5rem}
+@media(max-width:940px){
+ .web-feature,.commission,.design-grid{grid-template-columns:1fr;gap:2rem}
+ .web-feature figure,.commission>a,.design-grid .devices{max-width:540px;width:100%;margin:0 auto}
+ #examples .inner,.post-hero .inner{max-width:640px}
+ .design-grid article+article{border-top:1px solid #c3cdd1;padding-top:2.5rem}
+ .post-hero .hero-actions{display:block;margin-top:1.4rem}
+ .web-feature .hero-note{display:block;margin-top:.6rem}
+ .web-feature .btn-steel{text-align:center}
+ .web-feature figcaption{margin-top:.75rem}
+}
 </style>
   <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -147,9 +191,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1294794672598859');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
-/></noscript>
+
 <!-- End Meta Pixel Code -->
 <script type="application/ld+json">
 {
@@ -159,7 +201,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   "name": "Medical practice website design and web copy",
   "serviceType": "Medical practice website design and web copy",
   "url": "https://messickmarketing.com/medical-website-design",
-  "description": "Messick Marketing designs websites and writes web copy for specialty medical practices: service pages, provider bios and patient education tools that tell the right patients they are in the right place.",
+  "description": "Explore medical website designs, service pages and interactive tools for specialty practices. See client work and four design concepts from Messick Marketing.",
   "provider": {
     "@id": "https://messickmarketing.com/#organization"
   },
@@ -249,8 +291,13 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/practice-pages.css">
+<script defer src="/assets/practice-pages.js"></script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
+/></noscript>
 <nav id="mainNav">
   <a href="/" class="nav-logo"><img src="/logo.png" alt="Messick Marketing"></a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -261,27 +308,82 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <li><a href="/#visibility">Services</a></li>
     <li><a href="/portfolio">Work</a></li>
     <li><a href="/blog/">Blog</a></li>
-    <li><a href="/#contact" class="nav-cta">Growth Assessment</a></li>
+    <li><a href="/#contact" class="nav-cta">Contact</a></li>
   </ul>
 </nav>
 
 <section class="post-hero">
-  <div class="inner">
-    <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Medical Website Design</span></div>
-    <span class="post-category">Medical Website Design</span>
-    <h1>A website that tells the right patients <em>they are in the right place.</em></h1>
-    <p class="lead">Messick Marketing designs websites and writes web copy for specialty medical practices. Service pages, provider bios and patient education tools, built around the question your patient arrived with.</p>
-    <div class="hero-actions">
-      <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn-steel" target="_blank" rel="noopener">Book My Growth Assessment</a>
-      <span class="hero-note">A 30 minute call about your practice.</span>
+  <div class="inner web-feature">
+    <div>
+      <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Website design</span></div>
+      <span class="post-category">Medical website design</span>
+      <h1>What can a patient find <em>in the first minute?</em></h1>
+      <p class="lead">We design specialty practice websites and write the copy around the questions patients bring. Who treats this? What are my options? How do I schedule a visit?</p>
+      <div class="hero-actions">
+        <a class="btn-steel" data-sample="lumen-library" href="/websites/tools/lumen-library">Try the procedure library</a>
+        <a href="#examples" class="hero-note">See more designs ↓</a>
+      </div>
     </div>
+    <figure>
+      <a href="/websites/lumen" class="devices" data-sample="lumen" aria-label="Open Lumen IR design concept">
+          <img src="/portfolio-assets/lumen-site.webp" width="1024" height="688" loading="eager" alt="Desktop layout of the Lumen IR concept">
+          <img src="/portfolio-assets/lumen-mobile.webp" width="375" height="844" loading="eager" alt="Phone layout of the same website">
+        </a>
+      <figcaption><strong>Lumen IR · Design concept</strong><br>We built a procedure library that lets visitors start with a body area before choosing a treatment to read about.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="examples" aria-labelledby="example-title">
+  <div class="inner">
+    <h2 id="example-title">Different decisions call for different designs.</h2>
+    <div class="commission">
+      <a href="/portfolio-assets/ghw-site.jpg" data-sample="ghw-home"><img loading="lazy" width="1024" height="640" src="/portfolio-assets/ghw-site.jpg" alt="View the Gentle Hour Wellness homepage preview"></a>
+      <div>
+        <p class="type">Client project · Wellness</p>
+        <h3>Gentle Hour Wellness</h3>
+        <p>Someone planning a first visit may be unsure which session to book. We paired the studio’s service pages with a session finder that helps visitors narrow their options.</p>
+        <a href="/websites/tools/ghw-session-finder" data-sample="ghw-finder">Try the session finder →</a>
+      </div>
+    </div>
+    <div class="design-grid">
+      <article>
+        <a href="/websites/vascularandvein" class="devices" data-sample="meridian" aria-label="Open Meridian Vascular + Vein design concept">
+          <img src="/portfolio-assets/meridian-site.webp" width="1024" height="688" loading="lazy" alt="Desktop layout of the Meridian Vascular + Vein concept">
+          <img src="/portfolio-assets/meridian-mobile.webp" width="375" height="844" loading="lazy" alt="Phone layout of the same website">
+        </a>
+        <p class="type">Concept · Vascular care</p>
+        <h3>Meridian Vascular + Vein</h3>
+        <p>A visitor starts with leg discomfort. A symptom checker leads into a library of conditions and procedure explainers.</p>
+        <a href="/websites/vascularandvein" data-sample="meridian">Explore the vascular care demo →</a>
+      </article>
+      <article>
+        <a href="/websites/lunabloom" class="devices" data-sample="luna" aria-label="Open Luna Bloom design concept">
+          <img src="/portfolio-assets/luna-site.webp" width="1024" height="688" loading="lazy" alt="Desktop layout of the Luna Bloom concept">
+          <img src="/portfolio-assets/luna-mobile.webp" width="375" height="844" loading="lazy" alt="Phone layout of the same website">
+        </a>
+        <p class="type">Concept · Women’s health</p>
+        <h3>Luna Bloom</h3>
+        <p>The navigation groups care by life stage so patients can start with what is changing in their lives.</p>
+        <a href="/websites/lunabloom" data-sample="luna">Explore the women’s health demo →</a>
+      </article>
+      <article>
+        <a href="/websites/therapist" class="devices" data-sample="sarah" aria-label="Open Sarah Calloway, LPC design concept">
+          <img src="/portfolio-assets/sarah-site.webp" width="1024" height="688" loading="lazy" alt="Desktop layout of the Sarah Calloway, LPC concept">
+          <img src="/portfolio-assets/sarah-mobile.webp" width="375" height="844" loading="lazy" alt="Phone layout of the same website">
+        </a>
+        <p class="type">Concept · Mental health</p>
+        <h3>Sarah Calloway, LPC</h3>
+        <p>A first-time therapy client can explore what a session looks like and decide whether to request an introductory call.</p>
+        <a href="/websites/therapist" data-sample="sarah">Explore the mental health demo →</a>
+      </article>
+    </div>
+    <p class="related-services">More to explore &nbsp; <a href="/portfolio#tools">Interactive tools</a> &nbsp; · &nbsp; <a href="/interventional-radiology-marketing">IR marketing</a> &nbsp; · &nbsp; <a href="/vascular-surgery-marketing">Vascular and vein marketing</a></p>
   </div>
 </section>
 
 <article class="post-body">
   <div class="inner">
-<p>A patient decides in a few seconds whether a practice website is for her. She is not reading closely. She is checking three things: is this for me, can they help with my problem, and what do I do next. Many practice websites answer none of them at the top of the page.</p>
-
 <h2>What is medical practice website design?</h2>
 
 <div class="def-box"><p><strong>Medical practice website design</strong> is building a practice's site around how its patients decide: a first sentence that says who the practice helps, procedure pages in patient language, provider bios that show what the provider is like in the room, and one clear next step on every page. The words matter as much as the layout.</p></div>
@@ -308,17 +410,11 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 <h2>How it works</h2>
 
 <ol class="steps">
-<li><strong>We learn your practice.</strong> Procedures, patients and providers. We go deep before writing a single word.</li>
+<li><strong>We learn your practice.</strong> We map one patient question to the right provider, service and appointment path.</li>
 <li><strong>We write the copy and design the pages.</strong> Built around your services, your patients and your voice.</li>
 <li><strong>You review and approve.</strong> One round of edits and a quick turnaround. Nothing goes live without your approval.</li>
 <li><strong>The site goes live.</strong> Fast, easy to use on a phone, and ready for search engines and AI tools to read.</li>
 </ol>
-
-<h2>See the work</h2>
-
-<p>The portfolio shows a live client site and concept builds for several specialties, including a therapy practice, a women's health practice and an office-based lab. Each one is designed around a different patient and a different decision.</p>
-
-<p><a href="/portfolio">See the websites in the portfolio</a>.</p>
 
 <h2>Common questions about medical practice websites</h2>
 
@@ -383,8 +479,9 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 
 <section class="cta-strip">
   <h2>What does your website say<br><em>in its first sentence?</em></h2>
-  <p>Book a 30 minute Growth Assessment. We will look at who your practice is built to treat and whether your website tells them they are in the right place.</p>
-  <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn-white" target="_blank" rel="noopener">Book My Growth Assessment</a>
+  <p>Book a 30-minute Growth Assessment. We will look at who your practice is built to treat and whether your website tells them they are in the right place.</p>
+  <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn-white" target="_blank" rel="noopener">Book a 30-minute assessment</a>
+  <a class="email-option" href="/#contact">Send an inquiry</a>
 </section>
 
 <footer>
