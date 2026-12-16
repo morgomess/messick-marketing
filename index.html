@@ -731,6 +731,8 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
     })(window, document, "clarity", "script", "xc2edikxg7");
 </script>
 <!-- End Microsoft Clarity -->
+<link rel="stylesheet" href="/assets/mobile-ux.css">
+<script src="/assets/mobile-navigation.js" defer></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -747,7 +749,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <li><a href="/blog/">Blog</a></li>
     <li><a href="#contact" class="nav-cta">Growth Assessment</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -772,7 +774,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
           <div class="panel-bar"><i></i><i></i><i></i><span class="url">search &middot; GAE for knee pain near me</span></div>
           <div class="search-row">
             <svg class="search-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <div class="search-text"><span class="caret" id="caretPh"></span><span class="search-ph" id="ph">Scroll to search</span><span id="typed"></span><span class="caret" id="caret"></span></div>
+            <div class="search-text"><span class="mobile-search-query">GAE for knee pain near me</span><span class="caret" id="caretPh"></span><span class="search-ph" id="ph">Scroll to search</span><span id="typed"></span><span class="caret" id="caret"></span></div>
             <div class="enter-key" id="go" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></div>
           </div>
           <div class="results" id="results">
@@ -785,6 +787,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
             </div>
           </div>
         </div>
+        <a class="mobile-proof-link" href="/ai-visibility-case-study">See our actual AI search results &#8594;</a>
         </div>
       </div>
       <div class="scroll-cue" id="scrollCue"><b id="cueLabel" style="font-weight:inherit">Scroll to search</b><span>&#8595;</span></div>
@@ -1302,11 +1305,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
 
-// Hamburger
-const hbg = document.getElementById('hamburger');
-const nl = document.getElementById('navLinks');
-hbg.addEventListener('click', () => nl.classList.toggle('open'));
-nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
+
 
 // Fade-up on scroll
 const io = new IntersectionObserver(entries => {
@@ -1425,7 +1424,7 @@ const ph=document.getElementById('ph'),caretPh=document.getElementById('caretPh'
 if(matchMedia('(hover:none)').matches){ph.textContent='Swipe up to search';document.getElementById('cueLabel').textContent='Swipe up to search';}
 const comps=[...document.querySelectorAll('.r-card.comp')];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const stacked=matchMedia('(max-width:900px)');
+const stacked=matchMedia('(max-width:960px)');
 let rowStep=0,risenState=null;
 function measure(){const cs=[...document.querySelectorAll('#rlist .r-card')];rowStep=cs.length>1?cs[1].offsetTop-cs[0].offsetTop:62;}
 function setRisen(on){
@@ -1450,7 +1449,7 @@ let baseW=innerWidth,baseH=innerHeight;
 function onScroll(){
   if(stacked.matches){
     sticky.classList.remove('is-fixed','is-bottom');
-    render(Math.max(0,Math.min(1,scrollY/(baseH*0.42))));
+    if(risenState!==false){setRisen(false);results.classList.add('show');}
     return;
   }
   const rect=track.getBoundingClientRect();
@@ -1460,7 +1459,7 @@ function onScroll(){
   else if(into>=total){sticky.classList.remove('is-fixed');sticky.classList.add('is-bottom');render(1);}
   else{sticky.classList.remove('is-bottom');sticky.classList.add('is-fixed');render(into/total);}
 }
-if(reduce){if(!stacked.matches)track.style.height='100vh';measure();
+if(reduce&&!stacked.matches){track.style.height='100vh';measure();
   document.querySelectorAll('.r-card').forEach(c=>c.style.transition='none');
   typed.innerHTML='GAE for knee pain <span class="near">near me</span>';caret.style.display='none';
   ph.style.display='none';caretPh.style.display='none';results.classList.add('show');setRisen(true);
@@ -1470,7 +1469,7 @@ if(reduce){if(!stacked.matches)track.style.height='100vh';measure();
   addEventListener('resize',()=>{if(innerWidth!==baseW){baseW=innerWidth;baseH=innerHeight;rowStep=0;risenState=null;}else if(!stacked.matches){baseH=innerHeight;}onScroll();});
   addEventListener('load',()=>{measure();onScroll();});onScroll();
   panel.addEventListener('click',()=>{
-    if(stacked.matches){if(scrollY<8)scrollTo({top:innerHeight*0.45,behavior:'smooth'});}
+    if(stacked.matches){return;}
     else if(-track.getBoundingClientRect().top<8)scrollTo({top:track.offsetTop+track.offsetHeight-innerHeight,behavior:'smooth'});
   });
 }

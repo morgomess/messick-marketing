@@ -751,6 +751,8 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/mobile-ux.css">
+<script src="/assets/mobile-navigation.js" defer></script>
 </head>
 <body>
 
@@ -764,7 +766,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <li><a href="/blog/">Blog</a></li>
     <li><a href="/#contact" class="nav-cta">Growth Assessment</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -1361,10 +1363,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 </footer>
 
 <script>
-  const hbg = document.getElementById('hamburger');
-  const nl = document.getElementById('navLinks');
-  hbg.addEventListener('click', () => nl.classList.toggle('open'));
-  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
+
 </script>
 
 <script>
