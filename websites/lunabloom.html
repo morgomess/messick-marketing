@@ -47,6 +47,7 @@ header{position:sticky;top:0;z-index:300;background:rgba(250,247,242,.9);backdro
 .nav-links a{font-size:.86rem;font-weight:500;text-decoration:none;color:var(--plum);transition:color .18s}
 .nav-links a:hover{color:var(--mauve)}
 .btn{font-family:var(--body);font-weight:600;font-size:.82rem;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:0;transition:all .2s ease;border-radius:30px}
+.nav-links a.btn-primary{color:#fff}
 .btn-primary{background:var(--plum);color:#fff;padding:12px 26px}
 .btn-primary:hover{background:var(--plum-deep);transform:translateY(-1px)}
 .btn-ghost{background:transparent;color:var(--plum);padding:12px 26px;border:1px solid rgba(75,46,89,.35)}
@@ -224,37 +225,23 @@ footer{background:var(--plum);color:var(--lav);padding:64px 0 36px}
   .wrap{padding:0 22px}
   .svc-grid,.diff-grid,.prov-grid,.tmon-grid,.steps,.gal-grid{grid-template-columns:1fr}
 }
+.arc{justify-content:flex-start;flex-shrink:0}
+.arc .moon-btn:first-child{margin-left:auto}
+.arc .moon-btn:last-child{margin-right:auto}
 </style>
-  <!-- Microsoft Clarity -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xc2edikxg7");
-</script>
-<!-- End Microsoft Clarity -->
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1294794672598859');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+
+<meta name="format-detection" content="telephone=no,email=no,address=no"/>
+<link rel="stylesheet" href="/websites/demo.css">
+<script>if (self !== top) document.documentElement.classList.add('mm-embedded');</script>
+<script src="/websites/demo.js" defer></script>
 </head>
 <body>
 
 <header>
+<div class="mm-preview" id="mm-preview">
+  <span>Design concept · Fictional practice</span>
+  <a href="/medical-website-design#examples">Back to design work</a>
+</div>
   <div class="utility">
     <div class="wrap">
       <div class="utility-badges">
@@ -285,7 +272,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
         <a href="#providers">Providers</a>
         <a href="#book" class="btn btn-primary">Book a visit</a>
       </nav>
-      <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button class="hamburger" id="ham" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -567,7 +554,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
       </div>
     </div>
     <div class="book-cta reveal">
-      <a href="#top" class="btn btn-primary" style="padding:15px 34px;font-size:.92rem">Request an appointment &#x2192;</a>
+      <a href="#mm-preview" data-demo-action class="btn btn-primary" style="padding:15px 34px;font-size:.92rem">Request an appointment &#x2192;</a>
     </div>
   </div>
 </section>

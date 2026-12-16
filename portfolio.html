@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Healthcare Marketing Portfolio: Social, Video, Blogs and Websites | Messick Marketing</title>
-  <meta name="description" content="Real practices. Real patients. Healthcare content that reaches the right patients for specialty practices and builds lasting authority." />
+  <title>Healthcare Marketing Portfolio | Messick Marketing</title>
+  <meta name="description" content="Browse healthcare marketing work by Messick Marketing, including client campaigns, social posts, videos, published articles, websites and interactive design concepts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://messickmarketing.com/portfolio">
+  <meta property="og:title" content="Healthcare Marketing Portfolio | Messick Marketing">
+  <meta property="og:description" content="Browse healthcare marketing work by Messick Marketing, including client campaigns, social posts, videos, published articles, websites and interactive design concepts.">
+  <meta property="og:image" content="https://messickmarketing.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Healthcare Marketing Portfolio | Messick Marketing">
+  <meta name="twitter:description" content="Browse healthcare marketing work by Messick Marketing, including client campaigns, social posts, videos, published articles, websites and interactive design concepts.">
+  <meta name="twitter:image" content="https://messickmarketing.com/og-image.jpg">
+  <link rel="icon" href="/favicon.ico">
 <link rel="canonical" href="https://messickmarketing.com/portfolio"/>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,19 +36,17 @@
       --font-body: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     }
 
-    html { scroll-behavior: smooth; }
-
     body {
       font-family: var(--font-body);
       background: var(--white);
       color: var(--black);
       font-size: 16px;
       line-height: 1.6;
-      overflow-x: hidden;
+
     }
 
     /* ── NAV ── */
-    nav {
+    .site-nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
@@ -79,12 +87,13 @@
     .hamburger {
       display: none;
       flex-direction: column;
-      gap: 5px;
+      gap: 0;
       cursor: pointer;
       background: none;
       border: none;
       padding: 4px;
     }
+    .hamburger span + span { margin-top:5px; }
     .hamburger span {
       display: block;
       width: 22px;
@@ -92,602 +101,171 @@
       background: var(--white);
     }
 
-    /* ── HERO ── */
-    .hero {
-      background: var(--black);
-      padding: 140px 40px 80px;
-      text-align: center;
-    }
-    .hero-eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--blue-light);
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-family: var(--font-editorial);
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 400;
-      color: var(--white);
-      line-height: 1.1;
-      margin-bottom: 24px;
-    }
-    .hero h1 em {
-      font-family: var(--font-display);
-      font-style: normal;
-      color: var(--blue-light);
-    }
-    .hero-sub {
-      font-family: var(--font-editorial);
-      font-size: 1.25rem;
-      font-style: italic;
-      color: rgba(250,248,245,0.65);
-      max-width: 560px;
-      margin: 0 auto 48px;
-    }
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 60px;
-      flex-wrap: wrap;
-    }
-    .stat {
-      text-align: center;
-    }
-    .stat-number {
-      font-family: var(--font-editorial);
-      font-size: 2.5rem;
-      font-weight: 600;
-      color: var(--white);
-      display: block;
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(250,248,245,0.5);
-      margin-top: 6px;
-      display: block;
-    }
 
-    /* ── SECTION LABELS ── */
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 16px;
-      display: block;
+    html { scroll-padding-top:108px; }
+    :root { --ink:#1c252c; --muted:#475865; --line:#d7dadd; --accent:#315e79; }
+    a { color:var(--accent); text-underline-offset:.22em; }
+    a:hover { text-decoration-thickness:2px; }
+    a:focus, button:focus, video:focus { outline:3px solid #dd9221; outline-offset:4px; }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible), video:focus:not(:focus-visible) { outline:none; }
+    :is(section,article,nav)[id] { scroll-margin-top:8px; }
+    img, video { display:block; max-width:100%; }
+    h1,h2,h3 { font-family:var(--font-editorial); font-weight:400; letter-spacing:-.035em; line-height:1.08; text-wrap:balance; }
+    h2 { font-size:clamp(2.1rem,3.8vw,3.3rem); }
+    h3 { font-size:clamp(1.6rem,2.8vw,2.38rem); }
+    p { color:var(--muted); }
+    .skip { position:fixed; left:16px; top:-120px; z-index:101; background:#fff; padding:10px; }
+    .skip:focus { top:16px; }
+    .external { display:inline-block; transform:rotate(-45deg); }
+    .wrap { width:90%; max-width:1180px; margin:0 auto; }
+    .dark { background:var(--black); color:var(--white); }
+    .dark p { color:#d3d9dc; }
+    .dark a { color:#a5d6ef; }
+    .dark .eyebrow { color:#92c8e3; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.15em; font-size:.77rem; font-weight:500; line-height:1.5; }
+    .hero { padding:150px 0 54px; }
+    .spread { display:grid; grid-template-columns:1.15fr 1fr; gap:8%; align-items:center; }
+    .hero h1 { margin:16px 0 24px; font-size:clamp(2.1rem,4.58vw,3.88rem); }
+    .hero h1 em { color:#99cce6; font-style:normal; }
+    .intro { font-size:clamp(1.05rem,1.55vw,1.24rem); max-width:48ch; }
+    .prints { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .prints a { display:block; color:var(--white); text-decoration:none; font-size:.91rem; }
+    .prints a:last-child { margin-top:38px; }
+    .prints img { width:100%; height:auto; margin-bottom:10px; }
+    .prints a:hover { text-decoration:underline; }
+    .jump { border-top:1px solid #45494d; margin-top:44px; padding-top:20px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
+    .jump a { display:flex; justify-content:space-between; align-items:center; gap:4px; padding:12px 10px; color:var(--white); border-bottom:1px solid #536672; text-decoration:none; }
+    .jump a:hover,.jump a:focus { background:#213443; }
+    .jump span { color:#9cd5f3; }
+    section { padding:80px 0; }
+    .heading { display:flex; justify-content:space-between; gap:24px; align-items:flex-end; margin-bottom:36px; }
+    .heading h2 { margin:12px 0; }
+    .heading p { max-width:66ch; }
+    .heading > a { flex-shrink:0; padding:10px 0; }
+    .index { display:flex; flex-wrap:wrap; gap:0; margin-bottom:24px; }
+    .index a { padding:10px 0; margin-right:22px; }
+    .case { display:grid; grid-template-columns:1fr .93fr; align-items:center; gap:8%; padding:54px 0; border-top:1px solid var(--line); }
+    .case:last-child { padding-bottom:0; }
+    .case:nth-of-type(even) .case-art { order:-1; }
+    .case h3 { margin:12px 0 22px; }
+    .case p + p { margin-top:14px; }
+    .case p strong { color:var(--ink); }
+    .services { display:flex; gap:0; flex-wrap:wrap; margin:20px 0 14px; list-style:none; }
+    .services li { margin:0 6px 6px 0; line-height:1.4; padding:5px 9px; background:var(--blue-pale); color:#27465b; font-size:.85rem; }
+    .case .links { display:flex; flex-direction:column; align-items:flex-start; }
+    .links a { padding:8px 0; }
+    .case-art { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .case-art a, .sample a:first-child { display:block; text-decoration:none; }
+    .art { display:block; position:relative; background:#eee; padding-top:125%; margin-bottom:8px; }
+    .art img { position:absolute; inset:0; top:0; left:0; height:100%; width:100%; object-fit:contain; }
+    .poster { background:#1d2a34; }
+    .case-art a { font-size:.92rem; line-height:1.42; }
+    .case-art a:hover, .sample a:hover h3 { text-decoration:underline; }
+    #social { background:#edf3f6; }
+    .samples { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px 22px; }
+    .sample .art { margin-bottom:14px; }
+    .byline { display:block; font-size:.87rem; font-weight:500; color:var(--accent); margin-bottom:5px; line-height:1.45; }
+    .sample h3, .clip h3 { color:var(--ink); font-size:1.15rem; letter-spacing:-.02em; line-height:1.26; }
+    .sample a + a { display:inline-block; margin-top:10px; font-size:.94rem; }
+    .clips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:42px 30px; }
+    .player { position:relative; width:100%; padding-top:153%; background:#1b1b1b; margin-bottom:18px; }
+    .player video { position:absolute; top:0; left:0; height:100%; width:100%; object-fit:contain; }
+    .clip h3 { color:var(--white); font-size:1.28rem; }
+    .clip .byline { color:#a5d6ef; }
+    .clip a { display:inline-block; margin-top:10px; font-size:.94rem; }
+    .writing-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 44px; }
+    .entry { display:block; padding:24px 0; text-decoration:none; border-top:1px solid var(--line); }
+    .entry h3 { font-size:1.42rem; line-height:1.25; color:var(--ink); }
+    .entry p { margin-top:10px; }
+    .entry .domain { display:block; margin-top:12px; font-weight:500; }
+    .entry:hover .domain { text-decoration:underline; }
+    #websites { background:var(--blue-pale); }
+    .sites { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:42px 32px; }
+    .site:first-child { display:grid; grid-template-columns:1fr 1fr; gap:32px; grid-column:1/-1; align-items:center; padding-bottom:42px; border-bottom:1px solid #c4d3da; }
+    .site h3 { margin:6px 0 12px; font-size:clamp(1.5rem,2.4vw,2rem); }
+    .site p { max-width:52ch; }
+    .site .links { display:flex; flex-wrap:wrap; gap:0; margin-top:10px; }
+    .site .links a { margin-right:20px; }
+    .shot { display:block; position:relative; padding-top:62.5%; background:#fff; box-shadow:0 9px 26px #1a3b511c; margin-bottom:22px; }
+    .shot img { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .site:first-child .shot { margin:0; }
+    .site:not(:first-child) .shot { padding-top:67.19%; }
+    .tool { display:grid; grid-template-columns:1fr 1.2fr auto; align-items:center; gap:32px; border-top:1px solid var(--line); padding:25px 0; text-decoration:none; }
+    .tool h3 { color:var(--ink); font-size:1.55rem; line-height:1.25; }
+    .tool:hover .open { text-decoration:underline; }
+    .open { font-weight:500; }
+    .cta { text-align:center; }
+    .cta p { max-width:56ch; margin:18px auto 24px; font-size:1.1rem; }
+    .cta a { display:inline-block; padding:12px 20px; }
+    .cta a.primary { background:var(--blue); color:#fff; text-decoration:none; }
+    .cta a.primary:hover { background:#315c76; }
+    footer { display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; align-items:center; font-size:.91rem; padding:32px 5%; }
+    footer a { color:inherit; }
+    .footer-logo { font-weight:500; text-decoration:none; }
+    @media(max-width:1050px) {
+      .jump { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .heading { flex-direction:column; align-items:flex-start; gap:4px; }
+      .case { gap:5%; }
+      .samples { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .clips { gap:36px 16px; }
     }
-
-    /* ── FEATURED CASE STUDIES ── */
-    .featured-section {
-      padding: 100px 40px;
-      background: var(--white);
+    @media(max-width:900px) {
+      html { scroll-padding-top:88px; }
+      .site-nav { height:72px; padding:0 5%; }
+      .nav-logo img { height:56px; }
+      .hamburger { display:flex; justify-content:center; align-items:center; width:44px; height:44px; }
+      .nav-links { position:absolute; top:100%; left:0; right:0; background:var(--black); padding:0 5% 18px; flex-direction:column; gap:0; display:none; max-height:calc(100vh - 72px); overflow-y:auto; }
+      .nav-links.open { display:flex; }
+      .nav-links a { display:block; padding:13px 0; }
+      .nav-links .nav-cta { padding:12px 16px; }
+      .hero { padding:108px 0 38px; }
+      .spread { gap:5%; }
+      .prints { gap:10px; }
+      .case { grid-template-columns:1fr; gap:26px; }
+      .case:nth-of-type(even) .case-art { order:0; }
+      .case-art { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .tool { grid-template-columns:1fr 1fr; gap:10px 18px; }
+      .tool .open { grid-column:2; }
     }
-    .featured-section .section-header {
-      text-align: center;
-      margin-bottom: 72px;
+    @media(max-width:730px) {
+      section { padding:52px 0; }
+      .spread { grid-template-columns:minmax(0,1fr); gap:24px; }
+      .prints { max-width:380px; gap:16px; }
+      .prints a:last-child { margin-top:0; }
+      .prints a { font-size:.86rem; }
+      .hero h1 { margin:10px 0 14px; font-size:clamp(2rem,10vw,3.4rem); }
+      .jump { margin-top:20px; padding:0; border:0; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+      .jump a { padding:10px 0; font-size:.94rem; }
+      .heading { margin-bottom:22px; }
+      .index a { margin-right:18px; }
+      .case { padding:34px 0; }
+      .case-art, .samples, .clips { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
+      .sample h3 { font-size:1rem; }
+      .byline { font-size:.83rem; }
+      .writing-grid,.sites,.site:first-child,.tool { grid-template-columns:minmax(0,1fr); }
+      .site:first-child { gap:22px; }
+      .tool .open { grid-column:auto; }
     }
-    .featured-section .section-header h2 {
-      font-family: var(--font-editorial);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 400;
-      color: var(--black);
-      line-height: 1.2;
+    @media(max-width:520px) {
+      .clips { grid-template-columns:minmax(0,1fr); gap:36px; }
+      .clip { width:100%; max-width:340px; margin:auto; }
+      .player { padding-top:160%; }
+      .site:not(:first-child) .shot { padding-top:118%; }
     }
-    .featured-section .section-header p {
-      font-family: var(--font-editorial);
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--gray);
-      margin-top: 12px;
+    @media(max-width:350px) {
+      .prints a { font-size:.8rem; }
+      .jump a { font-size:.87rem; }
+      .case-art, .samples { grid-template-columns:minmax(0,1fr); }
     }
-
-    /* Case Study Card */
-    .case-study {
-      max-width: 1160px;
-      margin: 0 auto 100px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      border: 1px solid var(--gray-light);
-      overflow: hidden;
+  </style>
+  <noscript><style>
+    @media(max-width:900px) {
+      .site-nav { position:static; height:auto; display:block; }
+      .nav-links { display:flex; position:static; flex-flow:row wrap; gap:2px 18px; padding:0; }
+      .hamburger { display:none; }
+      .hero { padding-top:28px; }
     }
-    .case-study:last-child { margin-bottom: 0; }
-    .case-study.reverse { direction: rtl; }
-    .case-study.reverse > * { direction: ltr; }
-
-    .cs-visual {
-      background: var(--black);
-      position: relative;
-      min-height: 500px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .cs-visual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: #1a1a1a;
-      padding: 4px;
-    }
-    .cs-visual-grid img,
-    .cs-visual-grid video {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
-      border-radius: 2px;
-    }
-    .cs-client-badge {
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      background: rgba(17,17,17,0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 8px 14px;
-      border-radius: 4px;
-      z-index: 2;
-    }
-    .cs-client-badge span {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--blue-light);
-    }
-
-    .cs-content {
-      padding: 56px 52px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: var(--white);
-    }
-    .cs-specialty {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 16px;
-    }
-    .cs-content h3 {
-      font-family: var(--font-editorial);
-      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-      font-weight: 500;
-      color: var(--black);
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-    .cs-content p.cs-beat { margin-bottom: 14px; }
-    .cs-content p.cs-beat:last-of-type { margin-bottom: 32px; }
-    .cs-beat strong { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 2px; }
-    .cs-content p {
-      font-size: 0.95rem;
-      color: #444;
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-    .cs-services {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 36px;
-    }
-    .service-tag {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--blue);
-      background: var(--blue-pale);
-      border: 1px solid rgba(58,107,138,0.2);
-      padding: 5px 12px;
-      border-radius: 2px;
-    }
-    .cs-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      padding-top: 32px;
-      border-top: 1px solid var(--gray-light);
-    }
-    .metric {
-      text-align: left;
-    }
-    .metric-value {
-      font-family: var(--font-editorial);
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: var(--black);
-      display: block;
-      line-height: 1;
-      overflow-wrap: break-word;
-    }
-    .metric-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--gray);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 5px;
-      display: block;
-    }
-    .cs-blog-link {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--gray-light);
-    }
-    .cs-blog-link a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--blue);
-      text-decoration: none;
-      transition: gap 0.2s;
-    }
-    .cs-blog-link a:hover { gap: 14px; }
-    .cs-blog-link .blog-meta {
-      font-size: 0.75rem;
-      color: var(--gray);
-      margin-top: 4px;
-    }
-
-    /* ── WORK SAMPLES STRIP ── */
-    .samples-section {
-      background: var(--black);
-      padding: 100px 40px;
-    }
-    .samples-section .section-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-    .samples-section .section-header h2 {
-      font-family: var(--font-editorial);
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 400;
-      color: var(--white);
-    }
-    .samples-section .section-header p {
-      font-family: var(--font-editorial);
-      font-size: 1.05rem;
-      font-style: italic;
-      color: rgba(250,248,245,0.5);
-      margin-top: 10px;
-    }
-
-    .samples-grid {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 3px;
-    }
-    .sample-card {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      cursor: pointer;
-      background: #1a1a1a;
-    }
-    .sample-card img,
-    .sample-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
-    }
-    .sample-card:hover img,
-    .sample-card:hover video { transform: scale(1.04); }
-    .sample-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(17,17,17,0.92) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 20px;
-    }
-    .sample-card:hover .sample-overlay { opacity: 1; }
-    .sample-client {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--blue-light);
-      margin-bottom: 5px;
-    }
-    .sample-title {
-      font-family: var(--font-editorial);
-      font-size: 0.95rem;
-      color: var(--white);
-      line-height: 1.3;
-    }
-
-    /* ── BLOG PREVIEWS ── */
-    .blog-section {
-      background: var(--white);
-      padding: 100px 40px;
-    }
-    .web-section { background: var(--blue-pale); padding: 100px 40px; }
-    .web-grid { max-width: 1160px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-    .web-card { display: block; text-decoration: none; color: inherit; background: var(--white); border: 1px solid var(--gray-light); border-radius: 10px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
-    .web-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,.12); }
-    .web-chrome { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #f1efea; border-bottom: 1px solid var(--gray-light); }
-    .web-dot { width: 10px; height: 10px; border-radius: 50%; background: #cfcbc4; }
-    .web-url { margin-left: 10px; font-family: var(--font-body); font-size: .72rem; color: var(--gray); }
-    .web-preview { position: relative; width: 100%; aspect-ratio: 16/10; overflow: hidden; background: #fff; }
-    .web-preview iframe { position: absolute; top: 0; left: 0; width: 200%; height: 200%; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
-    .web-meta { padding: 1.5rem 1.7rem; }
-    .web-type { font-family: var(--font-body); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); font-weight: 600; }
-    .web-meta h3 { font-family: var(--font-editorial); font-size: 1.5rem; color: var(--black); margin: .4rem 0 .5rem; line-height: 1.2; }
-    .web-meta p { font-family: var(--font-body); font-size: .86rem; color: var(--gray); line-height: 1.6; margin-bottom: .9rem; }
-    .web-built { font-size: .82rem; color: #555; margin: -4px 0 14px; line-height: 1.5; }
-    .web-built strong { color: var(--blue); font-weight: 600; }
-    .web-cta { font-family: var(--font-body); font-size: .8rem; font-weight: 600; color: var(--blue); letter-spacing: .02em; }
-    @media(max-width:760px){ .web-grid { grid-template-columns: 1fr; } .web-section { padding: 70px 24px; } }
-    .tools-section { background: var(--white); padding: 100px 40px; }
-    .tool-embeds { max-width: 1080px; margin: 3rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .tool-embed { background: #fff; border: 1px solid #ded9d2; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.06); }
-    .tool-embed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; background: #f1efea; border-bottom: 1px solid var(--gray-light); }
-    .tool-embed-head .te-title { font-family: var(--font-editorial); font-size: 1.05rem; color: var(--black); }
-    .tool-embed-head .te-type { font-family: var(--font-body); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); font-weight: 600; }
-    .tool-frame { width: 100%; border: 0; display: block; height: 560px; background: #fff; }
-    .tool-embed--wide { grid-column: 1 / -1; }
-    .tool-embed--wide .tool-frame { height: 400px; background: #4F523A; }
-    @media(max-width:760px){ .tools-section { padding: 70px 24px; } .tool-embed-head .te-type { display: none; } .tool-embeds { grid-template-columns: 1fr; } .tool-frame { height: 520px; } .tool-embed--wide .tool-frame { height: 560px; } }
-    .blog-section .section-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-    .blog-section .section-header h2 {
-      font-family: var(--font-editorial);
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 400;
-      color: var(--black);
-    }
-    .blog-section .section-header p {
-      font-family: var(--font-editorial);
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--gray);
-      margin-top: 10px;
-    }
-    .blog-grid {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-    .blog-card {
-      border: 1px solid var(--gray-light);
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      color: inherit;
-    }
-    .blog-card:hover {
-      border-color: var(--blue-light);
-      box-shadow: 0 4px 24px rgba(58,107,138,0.12);
-    }
-    .blog-card-top {
-      background: var(--black);
-      padding: 28px 24px 20px;
-    }
-    .blog-card-client {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--blue-light);
-      margin-bottom: 10px;
-    }
-    .blog-card-title {
-      font-family: var(--font-editorial);
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--white);
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: calc(1.05rem * 1.35 * 3);
-    }
-    .blog-card-body {
-      padding: 20px 24px 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .blog-card-excerpt {
-      font-size: 0.85rem;
-      color: #555;
-      line-height: 1.65;
-      flex: 1;
-      margin-bottom: 16px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: calc(0.85rem * 1.65 * 3);
-    }
-    .blog-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .blog-card-date {
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--gray);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .blog-card-arrow {
-      font-size: 0.9rem;
-      color: var(--blue);
-      font-weight: 500;
-    }
-
-    /* ── CTA ── */
-    .cta-section {
-      background: var(--black);
-      padding: 100px 40px;
-      text-align: center;
-    }
-    .cta-section h2 {
-      font-family: var(--font-editorial);
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 400;
-      color: var(--white);
-      margin-bottom: 20px;
-    }
-    .cta-section h2 em {
-      font-family: var(--font-display);
-      font-style: normal;
-      color: var(--blue-light);
-    }
-    .cta-section p {
-      font-family: var(--font-editorial);
-      font-size: 1.15rem;
-      font-style: italic;
-      color: rgba(250,248,245,0.6);
-      margin-bottom: 40px;
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .btn-primary {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--white);
-      background: var(--blue);
-      border: 1px solid var(--blue);
-      padding: 16px 40px;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--blue-light);
-      border-color: var(--blue-light);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: #0a0a0a;
-      padding: 32px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    footer .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      color: var(--white);
-      text-decoration: none;
-    }
-    footer p {
-      font-size: 0.75rem;
-      color: rgba(250,248,245,0.35);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .case-study,
-      .case-study.reverse { grid-template-columns: 1fr; direction: ltr; }
-      .cs-visual { min-height: 320px; }
-      .cs-content { padding: 40px 32px; }
-      .cs-metrics { grid-template-columns: repeat(3, 1fr); }
-      .samples-grid { grid-template-columns: repeat(3, 1fr); }
-      .blog-grid { grid-template-columns: repeat(2, 1fr); }
-      nav { padding: 0 20px; }
-      .hamburger { display: flex; }
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 88px;
-        left: 0; right: 0;
-        background: var(--black);
-        padding: 1.5rem 20px;
-        gap: 1.4rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
-      }
-      .nav-links.open { display: flex; }
-    }
-    @media (max-width: 600px) {
-      .hero { padding: 110px 20px 60px; }
-      .hero h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
-      .hero-sub { font-size: 1.05rem; }
-      .hero-stats { gap: 28px; }
-      .featured-section, .samples-section, .blog-section, .cta-section { padding: 70px 20px; }
-      .cs-content { padding: 32px 24px; }
-      .samples-grid, .blog-grid { grid-template-columns: 1fr 1fr; }
-      .cs-metrics { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .metric-value { font-size: 1.05rem; line-height: 1.15; }
-      .metric-label { font-size: 0.58rem; letter-spacing: 0.04em; margin-top: 4px; }
-      .sample-overlay { padding: 12px; }
-      .sample-title { font-size: 0.82rem; }
-      .sample-client { font-size: 0.56rem; letter-spacing: 0.12em; }
-      .load-more-btn { padding: 13px 26px; font-size: 0.72rem; }
-      footer { flex-direction: column; gap: 12px; text-align: center; }
-    }
-    @media (max-width: 430px) {
-      .blog-grid { grid-template-columns: 1fr; }
-      .hero-stats { gap: 20px; }
-      .stat-number { font-size: 2.1rem; }
-    }
-    /* Touch devices have no hover, so reveal sample captions by default */
-    @media (hover: none) {
-      .sample-overlay {
-        opacity: 1;
-        background: linear-gradient(to top, rgba(17,17,17,0.85) 0%, transparent 60%);
-      }
-    }
-    .sample-card.is-hidden { display: none; }
-    .load-more-wrap { text-align: center; margin-top: 44px; }
-    .load-more-btn {
-      font-family: var(--font-display);
-      background: var(--blue);
-      color: var(--white);
-      border: none;
-      padding: 15px 38px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background 0.2s ease;
-    }
-    .load-more-btn:hover { background: var(--blue-light); }
-  
-</style>
+  </style></noscript>
   <!-- Microsoft Clarity -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -710,9 +288,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1294794672598859');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
-/></noscript>
+
 <!-- End Meta Pixel Code -->
 <script type="application/ld+json">
 {
@@ -723,7 +299,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
       "@id": "https://messickmarketing.com/portfolio",
       "url": "https://messickmarketing.com/portfolio",
       "name": "Healthcare marketing portfolio",
-      "description": "Social media, video, blog, email and website work Messick Marketing has made for specialty healthcare practices.",
+      "description": "Browse healthcare marketing work by Messick Marketing, including client campaigns, social posts, videos, published articles, websites and interactive design concepts.",
       "isPartOf": {
         "@id": "https://messickmarketing.com/#website"
       },
@@ -751,658 +327,567 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/practice-pages.css">
+<script defer src="/assets/practice-pages.js"></script>
 </head>
 <body>
+<noscript><img height="1" width="1" alt="" style="display:none"
+src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
+/></noscript>
+<a class="skip" href="#work">Skip to work</a>
 
 <!-- NAV -->
-<nav>
+<nav class="site-nav" aria-label="Main">
   <a href="/" class="nav-logo"><img src="/logo.png" alt="Messick Marketing" decoding="async"></a>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
   <ul class="nav-links" id="navLinks">
     <li><a href="/#specialties">Specialties</a></li>
     <li><a href="/#visibility">Services</a></li>
-    <li><a href="/portfolio" class="active">Work</a></li>
+    <li><a href="/portfolio" class="active" aria-current="page">Work</a></li>
     <li><a href="/blog/">Blog</a></li>
-    <li><a href="/#contact" class="nav-cta">Growth Assessment</a></li>
+    <li><a href="/#contact" class="nav-cta">Contact</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <p class="hero-eyebrow">Client Work</p>
-  <h1>Real practices.<br><em>Real patients.</em></h1>
-  <p class="hero-sub">Healthcare content built to reach the right patients, earn their trust, and grow the practice.</p>
-</section>
 
-<!-- FEATURED CASE STUDIES -->
-<section class="featured-section">
-  <div class="section-header">
-    <span class="section-label">Featured Work</span>
-    <h2>One challenge. Four specialties.</h2>
-    <p>Each of these clients serves a small, specific audience that general marketing misses. Here is who they are, what makes them hard to reach, and how content reaches them.</p>
-  </div>
-
-  <!-- CASE STUDY 1: ECCO Medical -->
-  <div id="ecco" style="scroll-margin-top:110px" class="case-study">
-    <div class="cs-visual">
-      <div class="cs-visual-grid">
-        <video src="/portfolio-assets/ecco-gae-explainer.mp4" poster="/portfolio-assets/ecco-gae-explainer-poster.jpg" muted loop playsinline preload="none"></video>
-        <img src="/portfolio-assets/ecco-joint-embolization.png" alt="ECCO Medical: Joint Embolization Infographic" loading="lazy" / decoding="async">
-        <img src="/portfolio-assets/ecco-brochure-gen.jpg" alt="ECCO Medical: general practice brochure cover" loading="lazy" / decoding="async">
-        <img src="/portfolio-assets/ecco-brochure-pae.jpg" alt="ECCO Medical: prostate artery embolization brochure cover" loading="lazy" / decoding="async">
+<main id="work" tabindex="-1">
+  <header class="hero dark">
+    <div class="wrap">
+      <div class="spread">
+        <div>
+          <p class="eyebrow">Healthcare marketing portfolio</p>
+          <h1>What patients ask.<br><em>How we answer.</em></h1>
+          <p class="intro">“Will vein treatment hurt?” One question can shape a social post, a video or an entire treatment page. See how we write and design for patients and the clinicians who refer them.</p>
+        </div>
+        <div class="prints">
+          <a href="#tvi" data-sample="tvi-feature"><img src="/portfolio-assets/tvi-faq-vein.webp" width="900" height="1125" alt="Texas Vascular Institute graphic asking whether vein treatment is painful">Texas Vascular <span aria-hidden="true">↓</span></a>
+          <a href="#jvi" data-sample="jvi-feature"><img src="/portfolio-assets/jvi-hip-oa-home.jpg" width="720" height="900" alt="Joint &amp; Vascular Institute hip osteoarthritis graphic">Joint &amp; Vascular <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-      <div class="cs-client-badge"><span>ECCO Medical</span></div>
+      <nav class="jump" id="browse" aria-label="Browse portfolio">
+        <a href="#clients">Client work <span aria-hidden="true">↓</span></a>
+        <a href="#social">Social posts <span aria-hidden="true">↓</span></a>
+        <a href="#video">Video <span aria-hidden="true">↓</span></a>
+        <a href="#writing">Writing <span aria-hidden="true">↓</span></a>
+        <a href="#websites">Websites <span aria-hidden="true">↓</span></a>
+        <a href="#tools">Interactive tools <span aria-hidden="true">↓</span></a>
+
+      </nav>
     </div>
-    <div class="cs-content">
-      <span class="cs-specialty">Interventional Radiology, Colorado</span>
-      <h3>Patients who've been told surgery is the only option</h3>
-      <p class="cs-beat"><strong>The patients</strong>Adults across Colorado living with knee pain, fibroids, an enlarged prostate, PAD or vein disease.</p>
-      <p class="cs-beat"><strong>What limits the pool</strong>Most have never heard of embolization. Their first stop is a primary care doctor or a surgeon, and the non-surgical option rarely comes up.</p>
-      <p class="cs-beat"><strong>How content reaches them</strong>Monthly social, short-form video, blogs, patient education and printed procedure brochures that explain each procedure in plain language, so patients arrive already knowing what to ask for.</p>
-      <div class="cs-services">
-        <span class="service-tag">Social Media</span>
-        <span class="service-tag">Short-Form Video</span>
-        <span class="service-tag">Blog Content</span>
-        <span class="service-tag">Patient Education</span>
-        <span class="service-tag">Print &amp; Brochures</span>
+  </header>
+
+  <section id="clients" aria-labelledby="clients-heading">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">Client work</p>
+          <h2 id="clients-heading">Who needs the answer?</h2>
+          <p>A patient wants to know what a treatment involves. A referring physician wants to see the evidence. Compare the work we created for each audience.</p>
+        </div>
+        <a href="/healthcare-content-marketing">Healthcare content marketing <span aria-hidden="true">→</span></a>
       </div>
-      <div class="cs-metrics">
-        <div class="metric">
-          <span class="metric-value">IR</span>
-          <span class="metric-label">Specialty</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">Colorado</span>
-          <span class="metric-label">Location</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">4+</span>
-          <span class="metric-label">Platforms</span>
-        </div>
-      </div>
-      <div class="cs-blog-link">
-        <a href="https://eccomedical.com/chronic-pain-non-surgical-treatment-benefits/" target="_blank" rel="noopener">
-          <span>&#8594;</span>
-          <div>
-            <div>The Real Cost of Chronic Pain: How Non-Surgical Treatments Save Time, Money, and Stress</div>
-            <div class="blog-meta">eccomedical.com &middot; Recent Blog Post</div>
+
+      <nav class="index" aria-label="Jump to a client">
+        <a href="#ecco">ECCO Medical</a>
+        <a href="#jvi">Joint &amp; Vascular Institute</a>
+        <a href="#tvi">Texas Vascular Institute</a>
+        <a href="#oeis">OEIS</a>
+      </nav>
+
+      <article class="case" id="ecco">
+        <div>
+          <p class="eyebrow">Interventional radiology · Colorado</p>
+          <h3>ECCO Medical</h3>
+          <p><strong>How do you explain embolization to someone who came looking for help with knee pain?</strong></p>
+          <p>In a short video, an ECCO physician explains how the team reaches the arteries around the knee. We also designed a joint embolization graphic and take-home brochures that patients can revisit before their appointment.</p>
+          <ul class="services" aria-label="Work for ECCO Medical"><li>Social Media</li><li>Short-Form Video</li><li>Blog Content</li><li>Patient Education</li><li>Print &amp; Brochures</li></ul>
+          <div class="links">
+            <a href="https://eccomedical.com/chronic-pain-non-surgical-treatment-benefits/" data-sample="ecco-source" target="_blank" rel="noopener">Read the article on chronic pain <span class="external" aria-hidden="true">→</span></a>
+            <a href="/interventional-radiology-marketing">Interventional radiology marketing <span aria-hidden="true">→</span></a>
           </div>
+        </div>
+        <div class="case-art">
+          <a href="/portfolio-assets/ecco-joint-embolization.png" data-sample="ecco-joint-embolization" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/ecco-joint-embolization.webp" alt="ECCO Medical: Joint Embolization Infographic" loading="lazy" decoding="async"></span>Joint embolization <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/ecco-brochure-gen.jpg" data-sample="ecco-brochure-gen" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/ecco-brochure-gen.jpg" alt="ECCO Medical: general practice brochure cover" loading="lazy" decoding="async"></span>Practice brochure cover <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/ecco-brochure-pae.jpg" data-sample="ecco-brochure-pae" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/ecco-brochure-pae.jpg" alt="ECCO Medical: prostate artery embolization brochure cover" loading="lazy" decoding="async"></span>Prostate artery embolization brochure cover <span class="external" aria-hidden="true">→</span></a>
+          <a href="#ecco-video" data-sample="ecco-video"><span class="art poster"><img src="/portfolio-assets/ecco-gae-preview.jpg" alt="" loading="lazy" decoding="async"></span>Knee embolization video <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+
+      <article class="case" id="jvi">
+        <div>
+          <p class="eyebrow">Musculoskeletal embolization · Illinois</p>
+          <h3>Joint &amp; Vascular Institute</h3>
+          <p><strong>A patient with joint pain and a referring clinician need different levels of detail.</strong></p>
+          <p>We wrote a three-point knee pain post for patients, illustrated hip osteoarthritis and created clinical trial graphics for readers looking for research opportunities. A patient story adds another perspective.</p>
+          <ul class="services" aria-label="Work for Joint &amp; Vascular Institute"><li>Social Media</li><li>Short-Form Video</li><li>Clinical Trial Content</li><li>Patient Education</li><li>Infographics</li></ul>
+          <div class="links">
+            <a href="https://jointvascular.com" data-sample="jvi-source" target="_blank" rel="noopener">Visit Joint &amp; Vascular Institute <span class="external" aria-hidden="true">→</span></a>
+            <a href="/interventional-radiology-marketing">Interventional radiology marketing <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="case-art">
+          <a href="/portfolio-assets/jvi-hip-oa.png" data-sample="jvi-hip-oa" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/jvi-hip-oa-home.jpg" alt="JVI: Hip Osteoarthritis TAME" loading="lazy" decoding="async"></span>Hip osteoarthritis <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/jvi-msk-trials.png" data-sample="jvi-msk-trials" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/jvi-msk-trials.webp" alt="JVI: Active MSK Clinical Trials" loading="lazy" decoding="async"></span>Clinical trial recruitment <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/jvi-knee-pain.png" data-sample="jvi-knee-pain" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/jvi-knee-pain.webp" alt="JVI: 3 Things Every Knee Pain Patient Should Know" loading="lazy" decoding="async"></span>Three things to know about knee pain <span class="external" aria-hidden="true">→</span></a>
+          <a href="#jvi-video" data-sample="jvi-video"><span class="art poster"><img src="/portfolio-assets/jvi-knee-testimonial-poster.jpg" alt="" loading="lazy" decoding="async"></span>Knee pain testimonial <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+
+      <article class="case" id="tvi">
+        <div>
+          <p class="eyebrow">Vascular care &amp; women’s health · Texas</p>
+          <h3>Texas Vascular Institute</h3>
+          <p><strong>Which questions come up before a patient is ready to call?</strong></p>
+          <p>We paired a direct answer about vein treatment with a patient story. In a separate fibroid campaign, we covered alternatives to hysterectomy in a social post and a longer guide. The location video shows patients where to find the team in Dallas, Plano and Hurst.</p>
+          <ul class="services" aria-label="Work for Texas Vascular Institute"><li>Social Media</li><li>Short-Form Video</li><li>Blog Content</li><li>Patient Education</li><li>Testimonial Graphics</li></ul>
+          <div class="links">
+            <a href="https://texasvascular.com/blog/uterine-fibroid-embolization/" data-sample="tvi-source" target="_blank" rel="noopener">Read the fibroid embolization guide <span class="external" aria-hidden="true">→</span></a>
+            <a href="/vascular-surgery-marketing">Vascular marketing <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="case-art">
+          <a href="/portfolio-assets/tvi-hysterectomy.png" data-sample="tvi-hysterectomy" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/tvi-hysterectomy.webp" alt="TVI: You Don&#x27;t Need a Hysterectomy" loading="lazy" decoding="async"></span>Fibroid campaign <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/tvi-faq-vein.png" data-sample="tvi-faq-vein" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/tvi-faq-vein.webp" alt="TVI: FAQ Is Vein Treatment Painful" loading="lazy" decoding="async"></span>Vein treatment FAQ <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/tvi-testimonial.png" data-sample="tvi-testimonial" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/tvi-testimonial.webp" alt="TVI: Patient Testimonial" loading="lazy" decoding="async"></span>Patient testimonial <span class="external" aria-hidden="true">→</span></a>
+          <a href="#tvi-video" data-sample="tvi-video"><span class="art poster"><img src="/portfolio-assets/tvi-dallas-preview.jpg" alt="" loading="lazy" decoding="async"></span>Clinic locations tour <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+
+      <article class="case" id="oeis">
+        <div>
+          <p class="eyebrow">National physician society</p>
+          <h3>OEIS</h3>
+          <p><strong>How do you help physicians, practice administrators and industry partners decide which meeting sessions to attend?</strong></p>
+          <p>For the Outpatient Endovascular and Interventional Society, we carried the meeting identity from the save-the-date graphic into a Saturday email organized by track. A separate referral graphic speaks to clinicians working in outpatient vascular care.</p>
+          <ul class="services" aria-label="Work for OEIS"><li>Social Media</li><li>Brand Video</li><li>YouTube</li><li>Email Campaigns</li><li>Event Promotion</li><li>Brand Identity</li></ul>
+          <div class="links">
+            <a href="https://oeisweb.com/" data-sample="oeis-source" target="_blank" rel="noopener">Visit the society website <span class="external" aria-hidden="true">→</span></a>
+            <a href="/healthcare-social-media-management">Healthcare social media management <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="case-art">
+          <a href="/portfolio-assets/oeis-annual-meeting.png" data-sample="oeis-annual-meeting" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/oeis-annual-meeting.webp" alt="OEIS: 14th Annual Scientific Meeting Save the Date" loading="lazy" decoding="async"></span>Annual meeting announcement <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/oeis-gae-referrals.png" data-sample="oeis-gae-referrals" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/oeis-gae-referrals.webp" alt="OEIS: GAE Referrals Closing Gaps, genicular artery embolization angiogram" loading="lazy" decoding="async"></span>Clinical referral graphic <span class="external" aria-hidden="true">→</span></a>
+          <a href="/portfolio-assets/oeis-saturday-eblast.jpg" data-sample="oeis-saturday-eblast" target="_blank" rel="noopener"><span class="art"><img src="/portfolio-assets/oeis-saturday-eblast.jpg" alt="OEIS: Saturday Sessions email announcing four tracks at the 2027 Annual Meeting" loading="lazy" decoding="async"></span>Saturday session email <span class="external" aria-hidden="true">→</span></a>
+          <a href="#oeis-video" data-sample="oeis-video"><span class="art poster"><img src="/portfolio-assets/oeis-brand-reel-poster.jpg" alt="" loading="lazy" decoding="async"></span>Society brand reel <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="social" aria-labelledby="social-heading">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">Social media</p>
+          <h2 id="social-heading">Social posts patients and peers can use</h2>
+          <p>Select any graphic to see the full-size design. Carousel and reel covers are labeled.</p>
+        </div>
+        <a href="/healthcare-social-media-management">Social media management <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="samples">
+        <article class="sample" id="svv-fibroid-relief">
+          <a href="/portfolio-assets/svv-fibroid-relief.png" data-sample="svv-fibroid-relief" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/svv-fibroid-relief.webp" alt="Sound Vascular: Fibroid Relief Without Surgery" loading="lazy" decoding="async"></span>
+            <span class="byline">Sound Vascular &amp; Vein · Patient education</span>
+            <h3>Fibroid treatment awareness <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="nvavi-diabetic-foot-myth">
+          <a href="/portfolio-assets/nvavi-diabetic-foot-myth.jpg" data-sample="nvavi-diabetic-foot-myth" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/nvavi-diabetic-foot-myth.jpg" alt="Nashville Vascular and Vein Institute: Myth, the diabetic foot exam checks everything" loading="lazy" decoding="async"></span>
+            <span class="byline">Nashville Vascular and Vein Institute · Carousel cover</span>
+            <h3>What does a diabetic foot exam check? <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="svv-gae">
+          <a href="/portfolio-assets/svv-gae-5reasons-cover.png" data-sample="svv-gae-5reasons-cover" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/svv-gae-5reasons-cover.png" alt="Sound Vascular: 5 Reasons to Choose GAE Over Knee Replacement" loading="lazy" decoding="async"></span>
+            <span class="byline">Sound Vascular &amp; Vein · Carousel cover</span>
+            <h3>Genicular artery embolization (GAE) <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+          <a href="/healthcare-social-media-management#gae-carousel">See the editorial approach →</a>
+        </article>
+        <article class="sample" id="oeis-ivl-code">
+          <a href="/portfolio-assets/oeis-ivl-code.png" data-sample="oeis-ivl-code" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/oeis-ivl-code.webp" alt="OEIS: New IVL add-on code and reimbursement implications" loading="lazy" decoding="async"></span>
+            <span class="byline">OEIS · Coding update</span>
+            <h3>An add-on code for intravascular lithotripsy <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="svv-testimonial-dwane">
+          <a href="/portfolio-assets/svv-testimonial-dwane.png" data-sample="svv-testimonial-dwane" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/svv-testimonial-dwane.webp" alt="Sound Vascular: Patient Testimonial Dwane H" loading="lazy" decoding="async"></span>
+            <span class="byline">Sound Vascular &amp; Vein · Patient testimonial</span>
+            <h3>Dwane’s story <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="jvi-hemorrhoid-research">
+          <a href="/portfolio-assets/jvi-hemorrhoid-research.jpg" data-sample="jvi-hemorrhoid-research" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/jvi-hemorrhoid-research.jpg" alt="Joint and Vascular Institute: New hemorrhoid research published in JVIR" loading="lazy" decoding="async"></span>
+            <span class="byline">Joint &amp; Vascular Institute · Research update</span>
+            <h3>A journal study on hemorrhoid treatment <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="tvi-up-four-times">
+          <a href="/portfolio-assets/tvi-up-four-times.jpg" data-sample="tvi-up-four-times" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/tvi-up-four-times.jpg" alt="Texas Vascular Institute: Up four times a night? It may not be just age" loading="lazy" decoding="async"></span>
+            <span class="byline">Texas Vascular Institute · Reel cover</span>
+            <h3>Up four times a night? <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="oeis-obl-success">
+          <a href="/portfolio-assets/oeis-obl-success.png" data-sample="oeis-obl-success" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/oeis-obl-success.webp" alt="OEIS: OBL Success, A Proven Model" loading="lazy" decoding="async"></span>
+            <span class="byline">OEIS · Physician education</span>
+            <h3>Inside the office-based lab model <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="oeis-trainee-hands-on">
+          <a href="/portfolio-assets/oeis-trainee-hands-on.jpg" data-sample="oeis-trainee-hands-on" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/oeis-trainee-hands-on.jpg" alt="OEIS: Get hands-on at OEIS 2027, simulators and mentors for trainees" loading="lazy" decoding="async"></span>
+            <span class="byline">OEIS · Event promotion</span>
+            <h3>Hands-on training at OEIS 2027 <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="svv-gae-faq-bone-on-bone">
+          <a href="/portfolio-assets/svv-gae-faq-bone-on-bone.png" data-sample="svv-gae-faq-bone-on-bone" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/svv-gae-faq-bone-on-bone.webp" alt="Sound Vascular: Will GAE work if I am bone on bone" loading="lazy" decoding="async"></span>
+            <span class="byline">Sound Vascular &amp; Vein · Patient FAQ</span>
+            <h3>A question about GAE and bone-on-bone knees <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="oeis-pin">
+          <a href="/portfolio-assets/oeis-pin.png" data-sample="oeis-pin" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/oeis-pin.webp" alt="OEIS: Outpatient Endovascular and Interventional Society logo over a vascular angiogram" loading="lazy" decoding="async"></span>
+            <span class="byline">OEIS · Brand graphic</span>
+            <h3>The society’s visual identity <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+        <article class="sample" id="nvavi-60-second-foot-check">
+          <a href="/portfolio-assets/nvavi-60-second-foot-check.jpg" data-sample="nvavi-60-second-foot-check" target="_blank" rel="noopener">
+            <span class="art"><img src="/portfolio-assets/nvavi-60-second-foot-check.jpg" alt="Nashville Vascular and Vein Institute: The 60-second foot check" loading="lazy" decoding="async"></span>
+            <span class="byline">Nashville Vascular and Vein Institute · Patient education</span>
+            <h3>The 60-second foot check <span class="external" aria-hidden="true">→</span></h3>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="dark" aria-labelledby="video-heading">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">Short-form video</p>
+          <h2 id="video-heading">In their own words</h2>
+          <p>These clips are silent. Follow the text on screen, or turn on English captions in the player.</p>
+        </div>
+        <a href="/healthcare-social-media-management">Video for social media <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="clips">
+        <article class="clip" id="ecco-video">
+          <div class="player">
+            <video controls playsinline preload="none" poster="/portfolio-assets/ecco-gae-preview.jpg" aria-labelledby="ecco-video-by ecco-video-title" data-sample="ecco-video">
+              <source src="/portfolio-assets/ecco-gae-explainer.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/portfolio-assets/ecco-gae-explainer.vtt">
+            </video>
+          </div>
+          <span class="byline" id="ecco-video-by">ECCO Medical · 55 sec</span>
+          <h3 id="ecco-video-title">How knee embolization works</h3>
+          <a href="/portfolio-assets/ecco-gae-explainer.mp4" target="_blank" rel="noopener" data-sample="ecco-video-file" aria-label="Open How knee embolization works as an MP4">Open MP4 <span class="external" aria-hidden="true">→</span></a>
+          <details class="mm-transcript"><summary>Read the on-screen text</summary><p>As far as how the procedure is done, how does it work and why does it work?</p><p>So usually we do a needle stick into an artery in your groin.</p><p>It’s a big artery.</p><p>It’s just underneath the skin.</p><p>It’s easy to access.</p><p>We don’t have to go through any major tissue or structures in order to get to it.</p><p>We use ultrasound guidance to get into it.</p><p>So it’s a single needle stick.</p><p>We then put a wire through that hollow needle into the artery, and then we use X-ray guidance to guide that wire through the blood vessels into the area of the knee that we’re treating.</p><p>The knee has a very rich vascular supply.</p><p>So you have up to 7 genicular arteries, hence the name genicular artery embolization.</p><p>Genicular means knee.</p><p>Artery is artery itself.</p><p>And you have multiple.</p><p>So I won’t go through all of them, but it’s things like the superior medial genicular arteries, superior lateral, medial and inferior.</p><p>You have all of these different blood vessels.</p><p>And so the MRI that we get beforehand lets us know which arteries we’re going to be treating on procedure day.</p></details>
+        </article>
+        <article class="clip" id="jvi-video">
+          <div class="player">
+            <video controls playsinline preload="none" poster="/portfolio-assets/jvi-knee-testimonial-poster.jpg" aria-labelledby="jvi-video-by jvi-video-title" data-sample="jvi-video">
+              <source src="/portfolio-assets/jvi-knee-testimonial.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/portfolio-assets/jvi-knee-testimonial.vtt">
+            </video>
+          </div>
+          <span class="byline" id="jvi-video-by">Joint &amp; Vascular Institute · 36 sec · Excerpt</span>
+          <h3 id="jvi-video-title">A patient describes changes in daily life</h3>
+          <a href="/portfolio-assets/jvi-knee-testimonial.mp4" target="_blank" rel="noopener" data-sample="jvi-video-file" aria-label="Open A patient describes changes in daily life as an MP4">Open MP4 <span class="external" aria-hidden="true">→</span></a>
+          <details class="mm-transcript"><summary>Read the on-screen text</summary><p>Within two weeks I started noticing longer sessions of improvement.</p><p>And after about a month it was daily improvement noted, and it continues to get better.</p><p>I came in, I sat down and talked with the doctors and staff.</p><p>They explained everything, answered my questions.</p><p>I was awake during the procedure and they were very reassuring.</p><p>Made sure I was completely comfortable at all times.</p><p>There was somebody with me the entire time.</p><p>So I kept a journal, and every couple days I would comment on things that I felt before, like, hey, I’m not noticing burning in my knee, or I was able to go up the stairs better or go down the stairs better.</p><p>And within…</p></details>
+        </article>
+        <article class="clip" id="tvi-video">
+          <div class="player">
+            <video controls playsinline preload="none" poster="/portfolio-assets/tvi-dallas-preview.jpg" aria-labelledby="tvi-video-by tvi-video-title" data-sample="tvi-video">
+              <source src="/portfolio-assets/tvi-legs-back.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/portfolio-assets/tvi-legs-back.vtt">
+            </video>
+          </div>
+          <span class="byline" id="tvi-video-by">Texas Vascular Institute · 9 sec</span>
+          <h3 id="tvi-video-title">A tour of three Texas locations</h3>
+          <a href="/portfolio-assets/tvi-legs-back.mp4" target="_blank" rel="noopener" data-sample="tvi-video-file" aria-label="Open A tour of three Texas locations as an MP4">Open MP4 <span class="external" aria-hidden="true">→</span></a>
+          <details class="mm-transcript"><summary>Read the on-screen text</summary><p>Texas Vascular Institute</p><p>Dallas · Plano · Hurst</p><p>@texasvascularinstitute</p><p>Get your Legs Back. Get your Life Back.</p></details>
+        </article>
+        <article class="clip" id="oeis-video">
+          <div class="player">
+            <video controls playsinline preload="none" poster="/portfolio-assets/oeis-brand-reel-poster.jpg" aria-labelledby="oeis-video-by oeis-video-title" data-sample="oeis-video">
+              <source src="/portfolio-assets/oeis-brand-reel.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/portfolio-assets/oeis-brand-reel.vtt">
+            </video>
+          </div>
+          <span class="byline" id="oeis-video-by">OEIS · 20 sec</span>
+          <h3 id="oeis-video-title">A society for outpatient specialists</h3>
+          <a href="/portfolio-assets/oeis-brand-reel.mp4" target="_blank" rel="noopener" data-sample="oeis-video-file" aria-label="Open A society for outpatient specialists as an MP4">Open MP4 <span class="external" aria-hidden="true">→</span></a>
+          <details class="mm-transcript"><summary>Read the on-screen text</summary><p>What if outpatient interventional specialists had their own dedicated voice?</p><p>OEIS is the national society for IR, vascular surgeons, and interventional cardiologists in OBL settings.</p><p>We advocate for reimbursement, quality standards, and credentialing fairness.</p><p>Through our registry, SCOCAP framework, and policy engagement, we protect your practice.</p><p>Join OEIS – your society for outpatient endovascular medicine.</p><p>OEISweb.com</p></details>
+        </article>
+        <article class="clip" id="svv-video">
+          <div class="player">
+            <video controls playsinline preload="none" poster="/portfolio-assets/svv-quality-of-life-short-poster.jpg" aria-labelledby="svv-video-by svv-video-title" data-sample="svv-video">
+              <source src="/portfolio-assets/svv-quality-of-life-short.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/portfolio-assets/svv-quality-of-life-short.vtt">
+            </video>
+          </div>
+          <span class="byline" id="svv-video-by">Sound Vascular &amp; Vein · 37 sec</span>
+          <h3 id="svv-video-title">Peripheral artery disease and women’s health</h3>
+          <a href="/portfolio-assets/svv-quality-of-life-short.mp4" target="_blank" rel="noopener" data-sample="svv-video-file" aria-label="Open Peripheral artery disease and women’s health as an MP4">Open MP4 <span class="external" aria-hidden="true">→</span></a>
+          <details class="mm-transcript"><summary>Read the on-screen text</summary><p>PAD &amp; Women’s Health Expert Explains</p><p>I’m really sub-specialized in treating patients with peripheral arterial disease as well as women’s health issues.</p><p>The majority of my patients are folks that come in and may have leg pain or leg symptoms and may have a blockage in one of their arteries or in one of their veins.</p><p>And I can work to open that up or close it off as needed.</p><p>For women’s health, I treat a lot of women who have symptomatic uterine fibroids, as well as patients who have pelvic pain, discomfort, and other women’s health issues.</p><p>Sound Vascular &amp; Vein 32014 32nd Ave, Federal Way (253) 874-7107</p></details>
+        </article>
+        <article class="clip" id="ecco-knee-video">
+          <div class="player">
+            <video controls playsinline preload="none" poster="/portfolio-assets/ecco-knee-preview.jpg" aria-labelledby="ecco-knee-video-by ecco-knee-video-title" data-sample="ecco-knee-video">
+              <source src="/portfolio-assets/ecco-knee-end-of-day.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/portfolio-assets/ecco-knee-preview.vtt">
+            </video>
+          </div>
+          <span class="byline" id="ecco-knee-video-by">ECCO Medical · 16 sec · Excerpt</span>
+          <h3 id="ecco-knee-video-title">What “bone-on-bone” means</h3>
+          <a href="/portfolio-assets/ecco-knee-end-of-day.mp4" target="_blank" rel="noopener" data-sample="ecco-knee-video-file" aria-label="Open What “bone-on-bone” means as an MP4">Open MP4 <span class="external" aria-hidden="true">→</span></a>
+          <details class="mm-transcript"><summary>Read the on-screen text</summary><p>After a while, that padding wears away, and it becomes bone-on-bone, which you may have heard if you’re watching this video for your knee pain.</p><p>When the bone has friction, it injures the other bone every single time, with every single step.</p><p>So you’re getting a new…</p></details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" aria-labelledby="writing-heading">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">Published writing</p>
+          <h2 id="writing-heading">From a patient question to a full article</h2>
+          <p>Browse patient guides, provider updates and a LinkedIn post. Each link opens the original publication.</p>
+        </div>
+        <a href="/medical-blog-writing">Medical blog writing <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="writing-grid">
+        <a class="entry" href="https://www.linkedin.com/feed/update/urn:li:activity:7466142266563162112" target="_blank" rel="noopener" data-sample="linkedin-wrist-pain">
+          <span class="byline">Thought Leadership</span>
+          <h3>The wrist pain patients have been told to &quot;just manage.&quot; There may be a better answer</h3>
+          <p>A LinkedIn post introduces a study of wrist pain through language patients might hear in an appointment.</p>
+          <span class="domain">linkedin.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://eccomedical.com/bringing-providers-together-inside-ecco-medicals-education-dinners/" target="_blank" rel="noopener" data-sample="bringing-providers-together-inside-ecco-medicals-education-dinners">
+          <span class="byline">ECCO Medical</span>
+          <h3>Bringing Providers Together: Inside ECCO Medical&#x27;s Education Dinners</h3>
+          <p>A look inside a Colorado practice’s quarterly dinners for referring providers.</p>
+          <span class="domain">eccomedical.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://www.soundvascular.com/is-it-just-a-heavy-period-what-your-body-might-actually-be-telling-you/" target="_blank" rel="noopener" data-sample="is-it-just-a-heavy-period-what-your-body-might-actually-be-telling-you">
+          <span class="byline">Sound Vascular &amp; Vein</span>
+          <h3>Is It &quot;Just a Heavy Period&quot;? What Your Body Might Actually Be Telling You</h3>
+          <p>The opening question gives readers a way to start a conversation about their symptoms.</p>
+          <span class="domain">soundvascular.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://texasvascular.com/blog/uterine-fibroid-embolization/" target="_blank" rel="noopener" data-sample="uterine-fibroid-embolization">
+          <span class="byline">Texas Vascular Institute</span>
+          <h3>Uterine Fibroid Embolization (UFE): Treatment Guide</h3>
+          <p>A patient guide follows the questions readers may have before, during and after a procedure.</p>
+          <span class="domain">texasvascular.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://northstarfibroidclinic.com/choose-the-best-fibroid-treatment/" target="_blank" rel="noopener" data-sample="choose-the-best-fibroid-treatment">
+          <span class="byline">North Star Fibroid Clinic</span>
+          <h3>Struggling with Painful Fibroids? How to Choose the Best Treatment</h3>
+          <p>A comparison of six treatment approaches organizes the choices around patient priorities.</p>
+          <span class="domain">northstarfibroidclinic.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://alliancevascularcare.com/who-is-a-good-candidate-for-prostate-artery-embolization-pae/" target="_blank" rel="noopener" data-sample="who-is-a-good-candidate-for-prostate-artery-embolization-pae">
+          <span class="byline">Alliance Vascular Care</span>
+          <h3>Who Is a Good Candidate for Prostate Artery Embolization (PAE)?</h3>
+          <p>A candidacy guide written for people researching treatment for an enlarged prostate.</p>
+          <span class="domain">alliancevascularcare.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://eccomedical.com/5-reasons-more-women-are-choosing-uterine-fibroid-embolization-over-surgery/" target="_blank" rel="noopener" data-sample="5-reasons-more-women-are-choosing-uterine-fibroid-embolization-over-surgery">
+          <span class="byline">ECCO Medical</span>
+          <h3>5 Reasons More Women Are Choosing UFE Over Surgery</h3>
+          <p>A numbered guide addresses questions about recovery and treatment preferences.</p>
+          <span class="domain">eccomedical.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://www.texasvascular.com/blog/find-relief-without-surgery" target="_blank" rel="noopener" data-sample="find-relief-without-surgery">
+          <span class="byline">Texas Vascular Institute</span>
+          <h3>Find Relief Without Surgery</h3>
+          <p>An overview of different services gives readers a starting point based on their symptoms.</p>
+          <span class="domain">texasvascular.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://eccomedical.com/chronic-pain-non-surgical-treatment-benefits/" target="_blank" rel="noopener" data-sample="chronic-pain-non-surgical-treatment-benefits">
+          <span class="byline">ECCO Medical</span>
+          <h3>The Real Cost of Chronic Pain &amp; Non-Surgical Treatment Options</h3>
+          <p>Time away from work and the cost of repeat visits frame a discussion about treatment.</p>
+          <span class="domain">eccomedical.com <span class="external" aria-hidden="true">→</span></span>
+        </a>
+        <a class="entry" href="https://www.texasvascular.com/blog/fix-leg-and-knee-pain" target="_blank" rel="noopener" data-sample="fix-leg-and-knee-pain">
+          <span class="byline">Texas Vascular Institute</span>
+          <h3>Fix Leg &amp; Knee Pain, Keep Your 2026 Movement Goals</h3>
+          <p>A seasonal article connects mobility goals with common questions about leg and knee pain.</p>
+          <span class="domain">texasvascular.com <span class="external" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- CASE STUDY 2: JVI -->
-  <div class="case-study reverse">
-    <div class="cs-visual">
-      <div class="cs-visual-grid">
-        <video src="/portfolio-assets/jvi-knee-testimonial.mp4" poster="/portfolio-assets/jvi-knee-testimonial-poster.jpg" muted loop playsinline preload="none"></video>
-        <img src="/portfolio-assets/jvi-hip-oa.png" alt="JVI: Hip Osteoarthritis TAME" loading="lazy" / decoding="async">
-        <img src="/portfolio-assets/jvi-msk-trials.png" alt="JVI: Active MSK Clinical Trials" loading="lazy" / decoding="async">
-        <img src="/portfolio-assets/jvi-knee-pain.png" alt="JVI: 3 Things Every Knee Pain Patient Should Know" loading="lazy" / decoding="async">
-      </div>
-      <div class="cs-client-badge"><span>Joint &amp; Vascular Institute</span></div>
-    </div>
-    <div class="cs-content">
-      <span class="cs-specialty">IR / MSK Embolization, Multi-Market</span>
-      <h3>Joint pain patients, and the doctors who refer them</h3>
-      <p class="cs-beat"><strong>The patients</strong>People in northern Illinois with knee, shoulder or other joint pain who aren't ready for a joint replacement or can't have one. Plus the providers who refer them.</p>
-      <p class="cs-beat"><strong>What limits the pool</strong>MSK embolization is new enough that most patients, and many referring physicians, don't know it exists.</p>
-      <p class="cs-beat"><strong>How content reaches them</strong>Procedure breakdowns for patients, clear explainers for referring providers, and clinical trial recruitment graphics.</p>
-      <div class="cs-services">
-        <span class="service-tag">Social Media</span>
-        <span class="service-tag">Short-Form Video</span>
-        <span class="service-tag">Clinical Trial Content</span>
-        <span class="service-tag">Patient Education</span>
-        <span class="service-tag">Infographics</span>
-      </div>
-      <div class="cs-metrics">
-        <div class="metric">
-          <span class="metric-value">MSK IR</span>
-          <span class="metric-label">Specialty</span>
+  <section id="websites" aria-labelledby="websites-heading">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">Website design</p>
+          <h2 id="websites-heading">Find the right page, then take the next step</h2>
+          <p>Start with a client homepage, then explore four design concepts. Open any concept to try its navigation and see how the pages work together.</p>
         </div>
-        <div class="metric">
-          <span class="metric-value">Northern IL</span>
-          <span class="metric-label">Location</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">4+</span>
-          <span class="metric-label">Platforms</span>
-        </div>
+        <a href="/medical-website-design#examples">Explore medical website design <span aria-hidden="true">→</span></a>
       </div>
-      <div class="cs-blog-link">
-        <a href="https://jointvascular.com" target="_blank" rel="noopener">
-          <span>&#8594;</span>
+      <div class="sites">
+        <article class="site" id="ghw-site">
+          <a class="shot" href="/portfolio-assets/ghw-site.jpg" data-sample="ghw-preview" target="_blank" rel="noopener" aria-label="View homepage preview for Gentle Hour Wellness"><img src="/portfolio-assets/ghw-site.jpg" alt="Gentle Hour Wellness homepage in the studio’s colors" loading="lazy" decoding="async"></a>
           <div>
-            <div>Active MSK Clinical Trials + Patient Education Content</div>
-            <div class="blog-meta">jointvascular.com</div>
+            <span class="eyebrow">Client work · Massage &amp; wellness</span>
+            <h3>Gentle Hour Wellness</h3>
+            <p>The website uses the same colors as the studio walls. Visitors can compare massage and salt room services and find the booking page.</p>
+            <div class="links">
+              <a href="/portfolio-assets/ghw-site.jpg" data-sample="ghw-site" target="_blank" rel="noopener">View homepage preview <span class="external" aria-hidden="true">→</span></a>
+              <a href="/websites/tools/ghw-session-finder" data-sample="ghw-finder" target="_blank" rel="noopener">Try the session finder <span class="external" aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- CASE STUDY 3: Texas Vascular -->
-  <div id="tvi" style="scroll-margin-top:110px" class="case-study">
-    <div class="cs-visual">
-      <div class="cs-visual-grid">
-        <video src="/portfolio-assets/tvi-legs-back.mp4" poster="/portfolio-assets/tvi-legs-back-poster.jpg" style="object-position:top;" muted loop playsinline preload="none"></video>
-        <img src="/portfolio-assets/tvi-hysterectomy.png" alt="TVI: You Don't Need a Hysterectomy" loading="lazy" / decoding="async">
-        <img src="/portfolio-assets/tvi-faq-vein.png" alt="TVI: FAQ Is Vein Treatment Painful" loading="lazy" / decoding="async">
-        <img src="/portfolio-assets/tvi-testimonial.png" alt="TVI: Patient Testimonial" loading="lazy" / decoding="async">
-      </div>
-      <div class="cs-client-badge"><span>Texas Vascular Institute</span></div>
-    </div>
-    <div class="cs-content">
-      <span class="cs-specialty">Vascular / PAD / Women's Health, Texas</span>
-      <h3>Women told they need a hysterectomy, and legs nobody looked at</h3>
-      <p class="cs-beat"><strong>The patients</strong>Women in Dallas, Plano and Hurst living with fibroids, and adults with PAD or vein disease.</p>
-      <p class="cs-beat"><strong>What limits the pool</strong>For fibroids, the default answer is still a hysterectomy. PAD often goes undiagnosed until it's advanced. Both groups have to find the other option on their own.</p>
-      <p class="cs-beat"><strong>How content reaches them</strong>Bold awareness campaigns like "You Don't Need a Hysterectomy," short-form video and patient education that meet patients while they're still searching for another way.</p>
-      <div class="cs-services">
-        <span class="service-tag">Social Media</span>
-        <span class="service-tag">Short-Form Video</span>
-        <span class="service-tag">Blog Content</span>
-        <span class="service-tag">Patient Education</span>
-        <span class="service-tag">Testimonial Graphics</span>
-      </div>
-      <div class="cs-metrics">
-        <div class="metric">
-          <span class="metric-value">Vascular &amp; Vein</span>
-          <span class="metric-label">Specialty</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">Dallas-FW, TX</span>
-          <span class="metric-label">Location</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">4+</span>
-          <span class="metric-label">Platforms</span>
-        </div>
-      </div>
-      <div class="cs-blog-link">
-        <a href="https://texasvascular.com/blog/uterine-fibroid-embolization/" target="_blank" rel="noopener">
-          <span>&#8594;</span>
+        </article>
+        <article class="site" id="lumen-site">
+          <a class="shot" href="/websites/lumen" data-sample="lumen-preview" target="_blank" rel="noopener" aria-label="Open the Lumen Interventional Radiology concept"><picture><source media="(max-width:520px)" srcset="/portfolio-assets/lumen-mobile.webp"><img src="/portfolio-assets/lumen-site.webp" loading="lazy" alt="Lumen Interventional Radiology homepage" decoding="async"></picture></a>
           <div>
-            <div>Uterine Fibroid Embolization (UFE): Treatment Guide</div>
-            <div class="blog-meta">texasvascular.com &middot; Recent Blog Post</div>
+            <span class="eyebrow">Design concept · Interventional radiology</span>
+            <h3>Lumen Interventional Radiology</h3>
+            <p>A procedure library lets visitors explore a specialty by the condition or procedure they already know.</p>
+            <div class="links">
+              <a href="/websites/lumen" data-sample="lumen-site" target="_blank" rel="noopener">Explore Lumen <span class="external" aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- CASE STUDY 4: OEIS -->
-  <div id="oeis" style="scroll-margin-top:110px" class="case-study reverse">
-    <div class="cs-visual">
-      <div class="cs-visual-grid">
-        <video src="/portfolio-assets/oeis-brand-reel.mp4" poster="/portfolio-assets/oeis-brand-reel-poster.jpg" muted loop playsinline preload="none"></video>
-        <img src="/portfolio-assets/oeis-annual-meeting.png" alt="OEIS: 14th Annual Scientific Meeting Save the Date" loading="lazy" decoding="async">
-        <img src="/portfolio-assets/oeis-gae-referrals.png" alt="OEIS: GAE Referrals Closing Gaps, genicular artery embolization angiogram" loading="lazy" decoding="async">
-        <img src="/portfolio-assets/oeis-saturday-eblast.jpg" alt="OEIS: Saturday Sessions email announcing four tracks at the 2027 Annual Meeting" loading="lazy" decoding="async">
-      </div>
-      <div class="cs-client-badge"><span>OEIS</span></div>
-    </div>
-    <div class="cs-content">
-      <span class="cs-specialty">Society &amp; Industry Work, National Physician Society</span>
-      <h3>A physician audience, not a patient one</h3>
-      <p class="cs-beat"><strong>The audience</strong>Physicians, practice administrators and industry partners in office-based labs and outpatient vascular care across the country.</p>
-      <p class="cs-beat"><strong>What limits the pool</strong>A small professional audience with little time, that decides on peer credibility, not ads.</p>
-      <p class="cs-beat"><strong>How content reaches them</strong>B2B social, brand video, YouTube channel management, email campaigns, promotion for the Annual Scientific Meeting, and brand identity work including the meeting's track logos.</p>
-      <div class="cs-services">
-        <span class="service-tag">Social Media</span>
-        <span class="service-tag">Brand Video</span>
-        <span class="service-tag">YouTube</span>
-        <span class="service-tag">Email Campaigns</span>
-        <span class="service-tag">Event Promotion</span>
-        <span class="service-tag">Brand Identity</span>
-      </div>
-      <div class="cs-metrics">
-        <div class="metric">
-          <span class="metric-value">Endovascular</span>
-          <span class="metric-label">Specialty</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">National</span>
-          <span class="metric-label">Reach</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">B2B</span>
-          <span class="metric-label">Audience</span>
-        </div>
-      </div>
-      <div class="cs-blog-link">
-        <a href="https://oeisweb.com/" target="_blank" rel="noopener">
-          <span>&#8594;</span>
+        </article>
+        <article class="site" id="meridian-site">
+          <a class="shot" href="/websites/vascularandvein" data-sample="meridian-preview" target="_blank" rel="noopener" aria-label="Open the Meridian Vascular + Vein concept"><picture><source media="(max-width:520px)" srcset="/portfolio-assets/meridian-mobile.webp"><img src="/portfolio-assets/meridian-site.webp" loading="lazy" alt="Meridian Vascular + Vein homepage" decoding="async"></picture></a>
           <div>
-            <div>Outpatient Endovascular and Interventional Society</div>
-            <div class="blog-meta">oeisweb.com</div>
+            <span class="eyebrow">Design concept · Vascular care</span>
+            <h3>Meridian Vascular + Vein</h3>
+            <p>A symptom-based path connects a visitor’s first question about leg pain to condition and procedure pages.</p>
+            <div class="links">
+              <a href="/websites/vascularandvein" data-sample="meridian-site" target="_blank" rel="noopener">Explore Meridian <span class="external" aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </a>
+        </article>
+        <article class="site" id="sarah-site">
+          <a class="shot" href="/websites/therapist" data-sample="sarah-preview" target="_blank" rel="noopener" aria-label="Explore the therapy site for Sarah Calloway, LPC"><picture><source media="(max-width:520px)" srcset="/portfolio-assets/sarah-mobile.webp"><img src="/portfolio-assets/sarah-site.webp" loading="lazy" alt="Sarah Calloway, LPC homepage" decoding="async"></picture></a>
+          <div>
+            <span class="eyebrow">Design concept · Mental health</span>
+            <h3>Sarah Calloway, LPC</h3>
+            <p>A personal introduction and details about the therapy process help prospective clients decide whether to reach out.</p>
+            <div class="links">
+              <a href="/websites/therapist" data-sample="sarah-site" target="_blank" rel="noopener">Explore the therapy site <span class="external" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="site" id="luna-site">
+          <a class="shot" href="/websites/lunabloom" data-sample="luna-preview" target="_blank" rel="noopener" aria-label="Open the Luna Bloom Women’s Health concept"><picture><source media="(max-width:520px)" srcset="/portfolio-assets/luna-mobile.webp"><img src="/portfolio-assets/luna-site.webp" loading="lazy" alt="Luna Bloom Women’s Health homepage" decoding="async"></picture></a>
+          <div>
+            <span class="eyebrow">Design concept · Women’s health</span>
+            <h3>Luna Bloom Women’s Health</h3>
+            <p>A life-stage navigator organizes care from a first visit through menopause. Visitors can start with their own stage of life.</p>
+            <div class="links">
+              <a href="/websites/lunabloom" data-sample="luna-site" target="_blank" rel="noopener">Explore Luna Bloom <span class="external" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- WORK SAMPLES STRIP -->
-<section class="samples-section">
-  <div class="section-header">
-    <span class="section-label" style="color:var(--blue-light)">Work Samples</span>
-    <h2>More from the roster</h2>
-    <p>A sample of social, video, and design work across specialty healthcare practices.</p>
-  </div>
-  <div class="samples-grid">
-    <div class="sample-card">
-      <video src="/portfolio-assets/ecco-knee-end-of-day.mp4" poster="/portfolio-assets/ecco-knee-end-of-day-poster.jpg" muted loop playsinline preload="none"></video>
-      <div class="sample-overlay">
-        <span class="sample-client">ECCO Medical</span>
-        <span class="sample-title">Why Knee Pain Gets Worse by Evening (Reel)</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/svv-fibroid-relief.png" alt="Sound Vascular: Fibroid Relief Without Surgery" loading="lazy" / decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Sound Vascular &amp; Vein</span>
-        <span class="sample-title">Fibroid Relief Without Surgery</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/nvavi-diabetic-foot-myth.jpg" alt="Nashville Vascular and Vein Institute: Myth, the diabetic foot exam checks everything" loading="lazy" decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Nashville Vascular and Vein Institute</span>
-        <span class="sample-title">Myth: The Diabetic Foot Exam Checks Everything (Carousel)</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/svv-gae-5reasons-cover.png" alt="Sound Vascular: 5 Reasons to Choose GAE Over Knee Replacement" loading="lazy" / decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Sound Vascular &amp; Vein</span>
-        <span class="sample-title">5 Reasons to Choose GAE (Carousel)</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/oeis-ivl-code.png" alt="OEIS: New IVL add-on code and reimbursement implications" loading="lazy" / decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">OEIS</span>
-        <span class="sample-title">The New IVL Add-On Code</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/svv-testimonial-dwane.png" alt="Sound Vascular: Patient Testimonial Dwane H" loading="lazy" / decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Sound Vascular &amp; Vein</span>
-        <span class="sample-title">Patient Testimonial: Dwane H.</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/jvi-hemorrhoid-research.jpg" alt="Joint and Vascular Institute: New hemorrhoid research published in JVIR" loading="lazy" decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Joint &amp; Vascular Institute</span>
-        <span class="sample-title">New Hemorrhoid Research Published in JVIR</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/tvi-up-four-times.jpg" alt="Texas Vascular Institute: Up four times a night? It may not be just age" loading="lazy" decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Texas Vascular Institute</span>
-        <span class="sample-title">Up Four Times a Night? (Reel Cover)</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/oeis-obl-success.png" alt="OEIS: OBL Success, A Proven Model" loading="lazy" / decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">OEIS</span>
-        <span class="sample-title">OBL Success: A Proven Model</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <video src="/portfolio-assets/svv-quality-of-life-short.mp4" poster="/portfolio-assets/svv-quality-of-life-short-poster.jpg" muted loop playsinline preload="none"></video>
-      <div class="sample-overlay">
-        <span class="sample-client">Sound Vascular &amp; Vein</span>
-        <span class="sample-title">One Conversation Could Change Your Quality of Life (YouTube Short)</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/oeis-trainee-hands-on.jpg" alt="OEIS: Get hands-on at OEIS 2027, simulators and mentors for trainees" loading="lazy" decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">OEIS</span>
-        <span class="sample-title">Get Hands-On at OEIS 2027</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/svv-gae-faq-bone-on-bone.png" alt="Sound Vascular: Will GAE work if I am bone on bone" loading="lazy" / decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Sound Vascular &amp; Vein</span>
-        <span class="sample-title">FAQ: GAE for Bone-on-Bone Knees</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/oeis-pin.png" alt="OEIS: Outpatient Endovascular and Interventional Society logo over a vascular angiogram" loading="lazy" / decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">OEIS</span>
-        <span class="sample-title">Brand Identity Graphic</span>
-      </div>
-    </div>
-    <div class="sample-card">
-      <img src="/portfolio-assets/nvavi-60-second-foot-check.jpg" alt="Nashville Vascular and Vein Institute: The 60-second foot check" loading="lazy" decoding="async">
-      <div class="sample-overlay">
-        <span class="sample-client">Nashville Vascular and Vein Institute</span>
-        <span class="sample-title">The 60-Second Foot Check</span>
-      </div>
-    </div>
-  </div>
-  <div class="load-more-wrap">
-    <button class="load-more-btn" id="loadMoreSamples">Load more work</button>
-  </div>
-</section>
-
-<!-- BLOG PREVIEWS -->
-<section class="blog-section">
-  <div class="section-header">
-    <span class="section-label">Long-Form Content</span>
-    <h2>Content that keeps working.</h2>
-    <p>Procedure-level blog posts written for patients and built to be found.</p>
-  </div>
-  <div class="blog-grid">
-
-    <a class="blog-card" href="https://www.linkedin.com/feed/update/urn:li:activity:7466142266563162112" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">Thought Leadership</div>
-        <div class="blog-card-title">The wrist pain patients have been told to "just manage." There may be a better answer</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">New research in CVIR Endovascular found transarterial embolization gave meaningful pain relief to 75% of chronic wrist pain patients who had failed conservative care. A look at where minimally invasive MSK medicine is heading.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">linkedin.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
+  <section id="tools" aria-labelledby="tools-heading">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">Interactive tools</p>
+          <h2 id="tools-heading">Try the tools inside the sites</h2>
+          <p>Open a standalone demo to try the interaction. Use sample answers and leave out personal health information. These design examples do not provide medical advice.</p>
         </div>
+        <a href="/medical-website-design">Website design services <span aria-hidden="true">→</span></a>
       </div>
-    </a>
-
-    <a class="blog-card" href="https://eccomedical.com/bringing-providers-together-inside-ecco-medicals-education-dinners/" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">ECCO Medical</div>
-        <div class="blog-card-title">Bringing Providers Together: Inside ECCO Medical's Education Dinners</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">How ECCO's quarterly IR education dinners connect Colorado providers with minimally invasive treatment options and change the standard of care.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">eccomedical.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card" href="https://www.soundvascular.com/is-it-just-a-heavy-period-what-your-body-might-actually-be-telling-you/" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">Sound Vascular &amp; Vein</div>
-        <div class="blog-card-title">Is It "Just a Heavy Period"? What Your Body Might Actually Be Telling You</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">A guide to understanding when heavy periods may signal fibroids, and what non-surgical options like UFE can do to restore quality of life.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">soundvascular.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card" href="https://texasvascular.com/blog/uterine-fibroid-embolization/" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">Texas Vascular Institute</div>
-        <div class="blog-card-title">Uterine Fibroid Embolization (UFE): Treatment Guide</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">A comprehensive patient guide to UFE: how it works, what to expect, and why it's a proven non-surgical alternative to hysterectomy for fibroid relief.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">texasvascular.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-
-    <a class="blog-card" href="https://northstarfibroidclinic.com/choose-the-best-fibroid-treatment/" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">North Star Fibroid Clinic</div>
-        <div class="blog-card-title">Struggling with Painful Fibroids? How to Choose the Best Treatment</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">A patient guide comparing six fibroid treatment options, and why UFE stands out as the only minimally invasive choice that preserves the uterus and skips surgery.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">northstarfibroidclinic.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card" href="https://alliancevascularcare.com/who-is-a-good-candidate-for-prostate-artery-embolization-pae/" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">Alliance Vascular Care</div>
-        <div class="blog-card-title">Who Is a Good Candidate for Prostate Artery Embolization (PAE)?</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">A guide to PAE for men with an enlarged prostate: how the minimally invasive procedure works, who qualifies, and why it relieves BPH symptoms without surgery.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">alliancevascularcare.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-
-    <a class="blog-card" href="https://eccomedical.com/5-reasons-more-women-are-choosing-uterine-fibroid-embolization-over-surgery/" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">ECCO Medical</div>
-        <div class="blog-card-title">5 Reasons More Women Are Choosing UFE Over Surgery</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">Why a growing number of women choose uterine fibroid embolization instead of a hysterectomy: same-day, minimally invasive relief that preserves the uterus.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">eccomedical.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card" href="https://www.texasvascular.com/blog/find-relief-without-surgery" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">Texas Vascular Institute</div>
-        <div class="blog-card-title">Find Relief Without Surgery</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">Minimally invasive options for varicose veins, fibroids, and knee pain, with lasting relief from chronic pain without surgery or a long recovery.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">texasvascular.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card" href="https://eccomedical.com/chronic-pain-non-surgical-treatment-benefits/" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">ECCO Medical</div>
-        <div class="blog-card-title">The Real Cost of Chronic Pain &amp; Non-Surgical Treatment Options</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">Chronic pain costs more than you think: missed work, endless co-pays, and fixes that only mask the problem. How minimally invasive, image-guided treatments target the source and get patients back to life without major surgery.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">eccomedical.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card" href="https://www.texasvascular.com/blog/fix-leg-and-knee-pain" target="_blank" rel="noopener">
-      <div class="blog-card-top">
-        <div class="blog-card-client">Texas Vascular Institute</div>
-        <div class="blog-card-title">Fix Leg &amp; Knee Pain, Keep Your 2026 Movement Goals</div>
-      </div>
-      <div class="blog-card-body">
-        <p class="blog-card-excerpt">Knee pain and heavy, cramping legs can derail your movement goals, but they are often treatable at the source. A look at GAE for knee pain and minimally invasive care for PAD and vein disease, with no surgery and same-day recovery.</p>
-        <div class="blog-card-footer">
-          <span class="blog-card-date">texasvascular.com</span>
-          <span class="blog-card-arrow">&#8599;</span>
-        </div>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="web-section">
-  <div class="section-header">
-    <span class="section-label">Website Design</span>
-    <h2>Sites built for the right patients.</h2>
-    <p>Live client sites and concept builds showing how we design for healthcare and wellness: fast, responsive, and built so the right people find their answer and reach out.</p>
-  </div>
-  <div class="web-grid">
-    <a class="web-card" href="https://gentlehourwellness.com" target="_blank" rel="noopener">
-      <div class="web-chrome"><span class="web-dot"></span><span class="web-dot"></span><span class="web-dot"></span><span class="web-url">gentlehourwellness.com</span></div>
-      <div class="web-preview"><img src="/portfolio-assets/ghw-site.jpg" alt="Gentle Hour Wellness homepage: Work hard, recover right" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"></div>
-      <div class="web-meta">
-        <span class="web-type">Massage &amp; Wellness &middot; Live client site</span>
-        <h3>Gentle Hour Wellness</h3>
-        <p>A massage and salt room studio in Statesboro, GA. The site is built in the studio&#x2019;s own paint colors, with service and salt room pages, a booking page, and calm, polished copy throughout.</p>
-        <p class="web-built"><strong>Built for:</strong> Adults in and around Statesboro looking for massage, pain relief and recovery.</p>
-        <span class="web-cta">Visit the live site &#x2192;</span>
-      </div>
-    </a>
-    <a class="web-card" href="/websites/lumen" target="_blank" rel="noopener">
-      <div class="web-chrome"><span class="web-dot"></span><span class="web-dot"></span><span class="web-dot"></span><span class="web-url">lumenir.com</span></div>
-      <div class="web-preview"><iframe src="/websites/lumen" loading="lazy" title="Lumen Interventional Radiology concept site" scrolling="no"></iframe></div>
-      <div class="web-meta">
-        <span class="web-type">Interventional Radiology</span>
-        <h3>Lumen Interventional Radiology</h3>
-        <p>An office-based IR concept built around an interactive procedure library, showing patients the minimally invasive option behind their symptoms, with no hospital and same-day recovery.</p>
-        <p class="web-built"><strong>Built for:</strong> Adults with fibroids, knee pain or an enlarged prostate who want to avoid surgery.</p>
-        <span class="web-cta">View live demo &#x2192;</span>
-      </div>
-    </a>
-    <a class="web-card" href="/websites/vascularandvein" target="_blank" rel="noopener">
-      <div class="web-chrome"><span class="web-dot"></span><span class="web-dot"></span><span class="web-dot"></span><span class="web-url">meridian vascular + vein</span></div>
-      <div class="web-preview"><iframe src="/websites/vascularandvein" loading="lazy" title="Meridian Vascular and Vein concept site" scrolling="no"></iframe></div>
-      <div class="web-meta">
-        <span class="web-type">Vascular &amp; Vein</span>
-        <h3>Meridian Vascular + Vein</h3>
-        <p>A multi-location vascular practice concept with a symptom checker, condition library, and procedure pages built around how patients actually search.</p>
-        <p class="web-built"><strong>Built for:</strong> Patients with leg pain, swelling or varicose veins who don't know it's vascular yet.</p>
-        <span class="web-cta">View live demo &#x2192;</span>
-      </div>
-    </a>
-    <a class="web-card" href="/websites/therapist" target="_blank" rel="noopener">
-      <div class="web-chrome"><span class="web-dot"></span><span class="web-dot"></span><span class="web-dot"></span><span class="web-url">sarah calloway, lpc</span></div>
-      <div class="web-preview"><iframe src="/websites/therapist" loading="lazy" title="Sarah Calloway LPC concept site" scrolling="no"></iframe></div>
-      <div class="web-meta">
-        <span class="web-type">Mental Health</span>
-        <h3>Sarah Calloway, LPC</h3>
-        <p>A private-practice therapy concept designed around trust and fit: warm, calm, and built so the right clients can tell she&#x2019;s a fit before they reach out.</p>
-        <p class="web-built"><strong>Built for:</strong> Adults looking for a therapist who fits, not just one who's available.</p>
-        <span class="web-cta">View live demo &#x2192;</span>
-      </div>
-    </a>
-    <a class="web-card" href="/websites/lunabloom" target="_blank" rel="noopener">
-      <div class="web-chrome"><span class="web-dot"></span><span class="web-dot"></span><span class="web-dot"></span><span class="web-url">luna bloom women's health</span></div>
-      <div class="web-preview"><iframe src="/websites/lunabloom" loading="lazy" title="Luna Bloom Women's Health concept site" scrolling="no"></iframe></div>
-      <div class="web-meta">
-        <span class="web-type">Women's Health</span>
-        <h3>Luna Bloom Women's Health</h3>
-        <p>A full-spectrum OB-GYN concept built around an interactive life-stage navigator, meeting every woman wherever she is, from first visits through menopause and beyond.</p>
-        <p class="web-built"><strong>Built for:</strong> Women at every life stage, from a first visit through menopause.</p>
-        <span class="web-cta">View live demo &#x2192;</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<section class="tools-section">
-  <div class="section-header">
-    <span class="section-label" style="color:var(--blue-light)">Interactive Tools</span>
-    <h2>Customized Patient Education Tools</h2>
-    <p>Interactive tools built into each practice's site that help patients work out whether a treatment fits them before they ever call: a filterable procedure library, a guided symptom checker, an animated procedure explainer, a life-stage care navigator, and a session finder that is live on a massage studio's site today. Each one is built around the practice and the way its patients actually search. Try them right here.</p>
-  </div>
-  <div class="tool-embeds">
-    <div class="tool-embed">
-      <div class="tool-embed-head"><span class="te-title">Procedure Library</span><span class="te-type">Interventional Radiology</span></div>
-      <iframe class="tool-frame" src="/websites/tools/lumen-library" title="Interactive procedure library" loading="lazy"></iframe>
+      <a class="tool" href="/websites/tools/ghw-session-finder" target="_blank" rel="noopener" data-sample="ghw-session-finder">
+        <div><span class="byline">Gentle Hour Wellness · Client work</span><h3>Massage session finder</h3></div>
+        <p>Choose preferences and see the studio’s session options.</p>
+        <span class="open">Try the demo <span class="external" aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool" href="/websites/tools/lumen-library" target="_blank" rel="noopener" data-sample="lumen-library">
+        <div><span class="byline">Lumen · Concept</span><h3>Procedure library</h3></div>
+        <p>Filter a collection of procedures to see how a patient can browse related topics.</p>
+        <span class="open">Try the demo <span class="external" aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool" href="/websites/tools/meridian-symptom-checker" target="_blank" rel="noopener" data-sample="meridian-symptom-checker">
+        <div><span class="byline">Meridian · Concept</span><h3>Symptom checker walkthrough</h3></div>
+        <p>Follow a sample path from a symptom to a topic to discuss with a clinician.</p>
+        <span class="open">Try the demo <span class="external" aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool" href="/websites/tools/meridian-procedure-explainer" target="_blank" rel="noopener" data-sample="meridian-procedure-explainer">
+        <div><span class="byline">Meridian · Concept</span><h3>Animated procedure explainer</h3></div>
+        <p>Step through an illustration of a procedure and see how the explanation unfolds.</p>
+        <span class="open">Try the demo <span class="external" aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool" href="/websites/tools/lunabloom-phases" target="_blank" rel="noopener" data-sample="lunabloom-phases">
+        <div><span class="byline">Luna Bloom · Concept</span><h3>Life-stage navigator</h3></div>
+        <p>Select a life stage to explore the services grouped within it.</p>
+        <span class="open">Try the demo <span class="external" aria-hidden="true">→</span></span>
+      </a>
     </div>
-    <div class="tool-embed">
-      <div class="tool-embed-head"><span class="te-title">Symptom Checker Walkthrough</span><span class="te-type">Vascular &amp; Vein</span></div>
-      <iframe class="tool-frame" src="/websites/tools/meridian-symptom-checker" title="Interactive symptom checker walkthrough" loading="lazy"></iframe>
-    </div>
-    <div class="tool-embed tool-embed--wide">
-      <div class="tool-embed-head"><span class="te-title">Session Finder &middot; Gentle Hour Wellness</span><span class="te-type">Massage &amp; Wellness &middot; Live</span></div>
-      <iframe class="tool-frame" src="/websites/tools/ghw-session-finder" title="Gentle Hour Wellness massage session finder" loading="lazy"></iframe>
-    </div>
-    <div class="tool-embed">
-      <div class="tool-embed-head"><span class="te-title">Procedure Explainer</span><span class="te-type">Vascular &amp; Vein</span></div>
-      <iframe class="tool-frame" src="/websites/tools/meridian-procedure-explainer" title="Animated procedure explainer" loading="lazy"></iframe>
-    </div>
-    <div class="tool-embed">
-      <div class="tool-embed-head"><span class="te-title">Care Through Every Phase</span><span class="te-type">Women's Health</span></div>
-      <iframe class="tool-frame" src="/websites/tools/lunabloom-phases" title="Interactive life-stage care navigator" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cta-section">
-  <h2>Who are your<br><em>right patients?</em></h2>
-  <p>Let's talk about your specialty, your market, and how content can reach the patients you're built to treat.</p>
-  <a href="https://calendly.com/morgan-messickmarketing/30min" class="btn-primary" target="_blank" rel="noopener">Book My Growth Assessment</a>
-</section>
-
-<!-- FOOTER -->
+  <section class="cta dark">
+    <div class="wrap">
+      <h2>What do your patients ask first?</h2>
+      <p>Bring one question your team answers every week. We’ll look at where patients search for it and what they can do after they find your answer.</p>
+      <a href="https://calendly.com/morgan-messickmarketing/30min" class="primary" target="_blank" rel="noopener">Book a 30-minute assessment</a>
+      <a href="/#contact">Send an inquiry</a>
+    </div>
+  </section>
+</main>
 <footer>
   <a href="/" class="footer-logo">Messick Marketing</a>
-  <p>&copy; 2026 Messick Marketing. All rights reserved. &middot; <a href="/about" style="color:inherit">About</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a></p>
+  <a href="#browse">Browse portfolio ↑</a>
+  <p>&copy; 2026 Messick Marketing. All rights reserved. &middot; <a href="/about">About</a> &middot; <a href="/privacy">Privacy</a></p>
 </footer>
-
 <script>
-  const hbg = document.getElementById('hamburger');
-  const nl = document.getElementById('navLinks');
-  hbg.addEventListener('click', () => nl.classList.toggle('open'));
-  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
-</script>
-
-<script>
-(function(){
-  var grid = document.querySelector('.samples-grid');
-  if(!grid) return;
-  var cards = [].slice.call(grid.querySelectorAll('.sample-card'));
-  var BATCH = 12, shown = BATCH;
-  var btn = document.getElementById('loadMoreSamples');
-  var wrap = btn ? btn.parentNode : null;
-
-  cards.forEach(function(c, i){ if(i >= BATCH) c.classList.add('is-hidden'); });
-  if(cards.length <= BATCH && wrap){ wrap.style.display = 'none'; }
-
-  function reveal(){
-    cards.slice(shown, shown + BATCH).forEach(function(c){ c.classList.remove('is-hidden'); });
-    shown += BATCH;
-    if(shown >= cards.length && wrap){ wrap.style.display = 'none'; }
+(function () {
+  var button = document.getElementById('hamburger');
+  var links = document.getElementById('navLinks');
+  function setMenu(open) {
+    button.setAttribute('aria-expanded', String(open));
+    links.classList.toggle('open', open);
   }
-  if(btn){ btn.addEventListener('click', reveal); }
-
-  // Play videos only while on screen; pause off screen. Saves load and CPU.
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var v = e.target;
-        if(e.isIntersecting){ var p = v.play(); if(p && p.catch){ p.catch(function(){}); } }
-        else { v.pause(); }
-      });
-    }, { rootMargin: '150px 0px', threshold: 0.1 });
-    grid.querySelectorAll('video').forEach(function(v){ io.observe(v); });
-    document.querySelectorAll('.cs-visual-grid video').forEach(function(v){ io.observe(v); });
-  } else {
-    grid.querySelectorAll('video').forEach(function(v){ v.setAttribute('autoplay',''); });
-    document.querySelectorAll('.cs-visual-grid video').forEach(function(v){ v.setAttribute('autoplay',''); });
-  }
+  button.addEventListener('click', function () {
+    setMenu(button.getAttribute('aria-expanded') !== 'true');
+  });
+  links.addEventListener('click', function () { setMenu(false); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && links.classList.contains('open')) {
+      setMenu(false);
+      button.focus();
+    }
+  });
+  ['click','focusin'].forEach(function (name) {
+    document.addEventListener(name, function (event) {
+      if (!event.target.closest('.site-nav')) setMenu(false);
+    });
+  });
 })();
 </script>
-
 </body>
 </html>

@@ -1260,38 +1260,17 @@
     .logo-name { font-size: 21px; }
   }
 </style>
-  <!-- Microsoft Clarity -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xc2edikxg7");
-</script>
-<!-- End Microsoft Clarity -->
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1294794672598859');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+
+<meta name="format-detection" content="telephone=no,email=no,address=no"/>
+<link rel="stylesheet" href="/websites/demo.css">
+<script>if (self !== top) document.documentElement.classList.add('mm-embedded');</script>
+<script src="/websites/demo.js" defer></script>
 </head>
 <body>
 
 <!-- MOBILE OVERLAY -->
 <div class="mobile-overlay" id="mobileNav">
-  <span class="close-overlay" onclick="toggleNav()">✕</span>
+  <button type="button" class="close-overlay" onclick="toggleNav()" aria-label="Close menu">✕</button>
   <a href="#about" onclick="toggleNav()">About</a>
   <a href="#specialties" onclick="toggleNav()">Specialties</a>
   <a href="#expect" onclick="toggleNav()">What to Expect</a>
@@ -1302,19 +1281,23 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 
 <!-- HEADER -->
 <header>
+<div class="mm-preview" id="mm-preview">
+  <span>Design concept · Fictional practice</span>
+  <a href="/medical-website-design#examples">Back to design work</a>
+</div>
   <div class="header-top">
     <div class="status-badge">
       <span class="status-dot"></span>
       <span>Currently Accepting New Clients</span>
     </div>
-    <div class="header-phone"><a href="tel:+17205550192">(720) 555-0192</a></div>
+    <div class="header-phone"><a href="#mm-preview" data-demo-action>(720) 555-0192</a></div>
   </div>
   <div class="header-main" style="position:relative;">
     <div class="logo-name">Sarah Calloway</div>
     <div class="logo-subtitle">Licensed Professional Counselor · Denver, CO</div>
-    <div class="hamburger" onclick="toggleNav()">
+    <button type="button" class="hamburger" onclick="toggleNav()" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
       <span></span><span></span><span></span>
-    </div>
+    </button>
   </div>
   <nav>
     <a href="#about">About</a>
@@ -1635,8 +1618,8 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <h2 class="booking-h2 reveal">Ready when <em>you are.</em></h2>
     <p class="booking-sub reveal" style="transition-delay:.1s">Scheduling a free consultation takes less than 5 minutes. No commitment, no pressure - just a conversation to see if working together makes sense.</p>
     <div class="reveal" style="transition-delay:.2s">
-      <a href="#" class="btn-primary">Schedule Your Free Consultation</a>
-      <div class="booking-phone">Or call directly: <a href="tel:+17205550192">(720) 555-0192</a></div>
+      <a href="#mm-preview" data-demo-action class="btn-primary">Schedule Your Free Consultation</a>
+      <div class="booking-phone">Or call directly: <a href="#mm-preview" data-demo-action>(720) 555-0192</a></div>
     </div>
   </div>
 </section>
@@ -1648,8 +1631,8 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <a href="#about">About</a>
     <a href="#specialties">Specialties</a>
     <a href="#faq">FAQ</a>
-    <a href="#">Privacy Policy</a>
-    <a href="#">Good Faith Estimate</a>
+    <a href="#mm-preview" data-demo-action>Privacy Policy</a>
+    <a href="#mm-preview" data-demo-action>Good Faith Estimate</a>
   </div>
   <p class="footer-copy">
     1234 Larimer St, Suite 310 · Denver, CO 80202<br>
