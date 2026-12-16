@@ -461,7 +461,9 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
 .r-badge{flex-shrink:0;font-family:var(--ui);font-size:.54rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--steel);padding:.32rem .58rem;border-radius:20px;opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s}
 .r-card.you.crowned .r-badge{opacity:1;transform:scale(1)}
 .hero-headline{font-family:var(--display);font-size:clamp(2.4rem,3.9vw,3.9rem);font-weight:500;line-height:1.04;letter-spacing:-.01em;color:var(--white);margin-bottom:1.1rem}
-.hero-headline em{font-style:italic;color:var(--steel-light);font-weight:400}
+.hero-headline em{font-style:italic;color:#b9e4f7;font-weight:400;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+.stats-bar .inner>div,.cf-field,.cf-field select{min-width:0}
+@media(max-width:580px){.stats-bar .inner{padding-inline:1.25rem}.cf-field select{font-size:1rem}}
 .hero-body{font-family:var(--body);font-size:clamp(1.02rem,1.25vw,1.2rem);font-weight:400;color:rgba(232,228,222,.9);max-width:540px;margin:0 0 2rem;line-height:1.75}
 .hero-actions{display:flex;gap:1rem;justify-content:flex-start;flex-wrap:wrap;margin-bottom:0}
 .scroll-cue{position:absolute;bottom:30px;bottom:max(30px,calc(100vh - 100svh + 24px));left:50%;transform:translateX(-50%);z-index:5;font-family:var(--ui);font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(250,248,245,.78);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transition:opacity .5s;white-space:nowrap}
