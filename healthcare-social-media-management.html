@@ -124,6 +124,15 @@ footer{background:var(--black);padding:1.8rem 5%;display:flex;align-items:center
 .post-body ol.steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--steel);color:#fff;font-size:.85rem;font-weight:600;display:flex;align-items:center;justify-content:center}
 .res-list li strong{color:var(--steel)}
 .quote-by{font-size:.9rem!important;color:var(--text-muted)!important;margin-top:-1.4rem}
+
+/* Reuse portfolio artwork within the service pages. */
+.post-body .work-example{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:1.25rem;align-items:center;margin:1.5rem 0;padding:1.1rem;background:var(--gray);border-left:3px solid var(--steel)}
+.work-example img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
+.post-body .work-example h3{margin:0 0 .55rem;color:var(--black);text-transform:none;letter-spacing:0;font-size:1.04rem}
+.post-body .work-example p{font-size:.96rem;line-height:1.65;margin:0 0 .6rem}
+.post-body .work-example p:last-child{margin-bottom:0}
+@media(max-width:520px){.post-body .work-example{grid-template-columns:1fr;gap:.8rem}.work-example img{width:auto;max-width:100%;max-height:240px;margin:auto}}
+
 </style>
   <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -329,6 +338,11 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 <p>If people keep asking the same question in comments, we can turn the answer into a short video and a page your practice can share. We review saves and shares separately from appointment inquiries.</p>
 
 <p><a href="/portfolio#tvi">See our work for Texas Vascular Institute</a> or <a href="/ai-search-for-medical-practices">explore our AI visibility audits</a>.</p>
+
+<figure class="work-example">
+  <img src="/portfolio-assets/tvi-faq-vein-preview.webp" width="720" height="900" alt="Texas Vascular Institute educational graphic answering whether vein treatment is painful" loading="lazy" decoding="async">
+  <figcaption><h3>Texas Vascular Institute | Vein patient education</h3><p>We answer questions about vein treatment in plain language for people who may be unsure what a consultation involves. The same questions can guide a practice’s service pages and referral materials.</p><p><a href="/portfolio#tvi">Explore the vascular portfolio</a></p></figcaption>
+</figure>
 
 <h2>Common questions about healthcare social media</h2>
 
