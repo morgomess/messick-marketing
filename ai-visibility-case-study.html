@@ -207,6 +207,8 @@ fbq('track', 'PageView');
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/mobile-ux.css">
+<script src="/assets/mobile-navigation.js" defer></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -214,7 +216,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 /></noscript>
 <nav id="mainNav">
   <a href="/" class="nav-logo"><img src="/logo.png" alt="Messick Marketing"></a>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks">
@@ -247,17 +249,17 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
     <p>ChatGPT linked to our <a href="/interventional-radiology-marketing">interventional radiology marketing page</a>, <a href="/interventional-cardiology-marketing">interventional cardiology marketing page</a> and <a href="/healthcare-social-media-management">healthcare social media management page</a> in the corresponding first-place responses. We recorded the page links and visible source labels where available.</p>
     <h2>The exact questions and results</h2>
     <p>Each number below is Messick Marketing’s first placement in a completed web search or named agency list. Web searches are a separate measure of website discovery. Failed and unavailable AI checks are excluded from the recommendation counts. Here, “Absent” means a completed answer or top ten web results did not include Messick.</p>
-    <table class="study-table"><thead><tr><th scope="col">Unbranded question</th><th scope="col">Web</th><th scope="col">ChatGPT</th><th scope="col">Gemini</th></tr></thead><tbody>
-    <tr><td>interventional radiology marketing agency for outpatient practices UFE GAE content</td><td>2</td><td class="first">1</td><td>3</td></tr>
-<tr><td>best marketing agencies for interventional radiology practices</td><td>Absent</td><td>3</td><td>3</td></tr>
-<tr><td>vascular surgery vein practice marketing agency patient education</td><td class="first">1</td><td>Absent</td><td>Absent</td></tr>
-<tr><td>who can help my vein clinic get more referrals</td><td>Absent</td><td>Absent</td><td>Absent</td></tr>
-<tr><td>interventional cardiology marketing agency for outpatient cardiologists</td><td>2</td><td class="first">1</td><td class="first">1</td></tr>
-<tr><td>marketing agency for cardiologists</td><td>Absent</td><td>4</td><td>Absent</td></tr>
-<tr><td>healthcare content marketing agency for specialty practices AI search</td><td class="first">1</td><td>Absent</td><td>Absent</td></tr>
-<tr><td>healthcare social media management agency for specialty practices</td><td class="first">1</td><td class="first">1</td><td>Absent</td></tr>
-<tr><td>AI search visibility services for medical practices</td><td>4</td><td>3</td><td>Absent</td></tr>
-<tr><td>who can help an OBL market embolization procedures</td><td>Absent</td><td>3</td><td>Absent</td></tr>
+    <table class="study-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Unbranded question</th><th role="columnheader" scope="col">Web</th><th role="columnheader" scope="col">ChatGPT</th><th role="columnheader" scope="col">Gemini</th></tr></thead><tbody role="rowgroup">
+    <tr role="row"><td role="cell">interventional radiology marketing agency for outpatient practices UFE GAE content</td><td role="cell" data-engine="Web">2</td><td role="cell" data-engine="ChatGPT" class="first">1</td><td role="cell" data-engine="Gemini">3</td></tr>
+<tr role="row"><td role="cell">best marketing agencies for interventional radiology practices</td><td role="cell" data-engine="Web">Absent</td><td role="cell" data-engine="ChatGPT">3</td><td role="cell" data-engine="Gemini">3</td></tr>
+<tr role="row"><td role="cell">vascular surgery vein practice marketing agency patient education</td><td role="cell" data-engine="Web" class="first">1</td><td role="cell" data-engine="ChatGPT">Absent</td><td role="cell" data-engine="Gemini">Absent</td></tr>
+<tr role="row"><td role="cell">who can help my vein clinic get more referrals</td><td role="cell" data-engine="Web">Absent</td><td role="cell" data-engine="ChatGPT">Absent</td><td role="cell" data-engine="Gemini">Absent</td></tr>
+<tr role="row"><td role="cell">interventional cardiology marketing agency for outpatient cardiologists</td><td role="cell" data-engine="Web">2</td><td role="cell" data-engine="ChatGPT" class="first">1</td><td role="cell" data-engine="Gemini" class="first">1</td></tr>
+<tr role="row"><td role="cell">marketing agency for cardiologists</td><td role="cell" data-engine="Web">Absent</td><td role="cell" data-engine="ChatGPT">4</td><td role="cell" data-engine="Gemini">Absent</td></tr>
+<tr role="row"><td role="cell">healthcare content marketing agency for specialty practices AI search</td><td role="cell" data-engine="Web" class="first">1</td><td role="cell" data-engine="ChatGPT">Absent</td><td role="cell" data-engine="Gemini">Absent</td></tr>
+<tr role="row"><td role="cell">healthcare social media management agency for specialty practices</td><td role="cell" data-engine="Web" class="first">1</td><td role="cell" data-engine="ChatGPT" class="first">1</td><td role="cell" data-engine="Gemini">Absent</td></tr>
+<tr role="row"><td role="cell">AI search visibility services for medical practices</td><td role="cell" data-engine="Web">4</td><td role="cell" data-engine="ChatGPT">3</td><td role="cell" data-engine="Gemini">Absent</td></tr>
+<tr role="row"><td role="cell">who can help an OBL market embolization procedures</td><td role="cell" data-engine="Web">Absent</td><td role="cell" data-engine="ChatGPT">3</td><td role="cell" data-engine="Gemini">Absent</td></tr>
     </tbody></table>
     <p class="study-note">All ten web searches returned ten results. Claude and Perplexity required sign-in during this audit and are recorded as unavailable. Neither engine is included in the recommendation totals.</p>
     <h2>How the audit works</h2>
@@ -294,7 +296,7 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
 <script>
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>30));
-document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+
 </script>
 </body>
 </html>

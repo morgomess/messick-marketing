@@ -354,12 +354,14 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/mobile-ux.css">
+<script src="/assets/mobile-navigation.js" defer></script>
 </head>
 <body>
 
 <nav id="mainNav">
   <a href="/" class="nav-logo"><img src="/logo.png" alt="Messick Marketing"></a>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks">
@@ -878,9 +880,7 @@ const nav = document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{
   nav.classList.toggle('scrolled', window.scrollY > 30);
 });
-document.getElementById('hamburger').addEventListener('click',()=>{
-  document.getElementById('navLinks').classList.toggle('open');
-});
+
 </script>
 </body>
 </html>
