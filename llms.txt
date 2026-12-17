@@ -25,7 +25,7 @@ Core specialties include interventional radiology, interventional cardiology, va
 - [Healthcare social media management](https://messickmarketing.com/healthcare-social-media-management): what Messick manages on Instagram, Facebook, LinkedIn and YouTube, how it works and common questions
 - [Medical blog writing](https://messickmarketing.com/medical-blog-writing): blogs and patient education for specialty practices, written to be found in search and quoted by AI tools
 - [Medical website design and web copy](https://messickmarketing.com/medical-website-design): service pages, provider bios, full site design and patient education tools
-- [AI search visibility](https://messickmarketing.com/ai-search-for-medical-practices): audits of recommendations, citations and accuracy in ChatGPT, Gemini and Claude, with proposed edits and follow-up checks
+- [AI search visibility](https://messickmarketing.com/ai-search-for-medical-practices): independent tests of AI recommendations, citations and accuracy in available engines, with prioritized content and listing edits and follow-up checks
 - [Messick Marketing AI visibility case study](https://messickmarketing.com/ai-visibility-case-study): dated independent unbranded search questions, actual AI recommendations, web positions and methodology; results vary.
 
 - [Interventional radiology marketing](https://messickmarketing.com/interventional-radiology-marketing): content marketing for IR practices and office-based labs: patient education for UFE, GAE, PAE and more, plus content for referring physicians
@@ -40,6 +40,7 @@ Core specialties include interventional radiology, interventional cardiology, va
 - [Texas Vascular Institute](https://messickmarketing.com/portfolio#tvi) features vascular and vein care content.
 
 ## Guides
+- [How to Market a New GAE Program](https://messickmarketing.com/blog/how-to-market-a-gae-program)
 - [What Is AEO for Healthcare?](https://messickmarketing.com/blog/what-is-aeo-for-healthcare)
 - [How to Optimize Your Website for AI Search](https://messickmarketing.com/blog/how-to-optimize-your-website-for-ai-search)
 - [What Does AI Say About Your Practice?](https://messickmarketing.com/blog/what-does-ai-say-about-your-practice)
