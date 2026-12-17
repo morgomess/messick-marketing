@@ -136,6 +136,8 @@ for (const p of posts) {
   const ldRe = /<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type":\s*"BlogPosting"(?:(?!<\/script>)[\s\S])*?<\/script>/;
   if (!ldRe.test(html)) die(`post "${p.slug}": BlogPosting block not found in the template skeleton`);
   html = html.replace(ldRe, `<script type="application/ld+json">\n${blogPosting}\n</script>`);
+  // The template has its own FAQPage block (since 2026-12-14). Its questions are not on the new post, so drop it.
+  html = html.replace(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type":\s*"FAQPage"(?:(?!<\/script>)[\s\S])*?<\/script>\r?\n?/g, '');
 
   const hero =
 `<section class="post-hero">
