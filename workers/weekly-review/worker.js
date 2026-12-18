@@ -1,7 +1,8 @@
 // Weekly review worker. Serves the client weekly review page at messickmarketing.com/review/?c=<code>.
 //
 // Public (the code is the only key; it is unguessable and never appears in the public repo):
-//   GET  /api/week?c=         posts for the review week (Status = Done, plus Edits Needed flagged), approved insights, review state
+//   GET  /api/week?c=         posts for the review week (Status = Ready for Client Review, plus rows the
+//                             client commented on that are now Edits Needed), approved insights, review state
 //   POST /api/approve         {c, post, name, approved}   -> Airtable record comment + state
 //   POST /api/comment         {c, post, name, text}       -> Airtable record comment + state
 //   POST /api/submit          {c, name, approvals?, comments?} -> Telegram summary to Morgan + state
@@ -23,6 +24,14 @@
 // client's device until Send my review, which posts them all and texts Morgan once. Clients kept
 // adding a late comment after their first batch, and that one slipped past the alert window.
 // /api/approve and /api/comment refuse held weeks; earlier weeks keep posting each one at once.
+//
+// Working calendars (Morgan, 2026-12-17): the free "Preview Calendars (Client-Facing)" workspace hit
+// Airtable's monthly API cap, so each client's config now points at its working calendar in the paid
+// workspace. Only rows marked "Ready for Client Review" show, with client-safe fields only (title,
+// date, caption, hashtags, platforms, the Image attachments). Rida's own statuses never show. A row
+// the client commented on flips to Edits Needed and stays on the page with a banner; an Edits Needed
+// row nobody commented on is internal and stays hidden. Video posters live in KV as img:<code>:cover-<recId>,
+// never as an image on the working row (an image there could be posted with the video).
 
 import { aios } from './aios.js';
 
@@ -104,19 +113,24 @@ function monthTables(tables, start, end) {
   return tables.filter(t => want.has(t.name.trim()));
 }
 
+const READY = /^ready for client review$/i;
+const NETWORKS = new Set(['facebook', 'instagram', 'linkedin', 'tiktok', 'youtube', 'x', 'twitter', 'pinterest', 'threads', 'google business profile']);
+
 async function loadPosts(env, client, start, end) {
   const cacheKey = `posts:${client.baseId}:${ymd(start)}`;
   const cached = await env.REVIEW.get(cacheKey, 'json');
   if (cached) return cached;
   const meta = await at(env, `meta/bases/${client.baseId}/tables`);
   const posts = [];
-  let unfinished = 0;
   for (const t of monthTables(meta.tables, start, end)) {
     const byName = n => t.fields.find(f => f.name.trim().toLowerCase() === n);
     const f = {
       title: t.fields.find(x => x.id === t.primaryFieldId),
       date: byName('publishing date'), status: byName('status'), caption: byName('caption'),
-      tags: byName('hashtags'), platforms: byName('platforms'), media: byName('image') || t.fields.find(x => x.type === 'multipleAttachments'),
+      tags: byName('hashtags') || byName('hashtag'),
+      // JVI keeps its networks in a multi-select called "Tags"; only network names are read from it.
+      platforms: byName('platforms') || (byName('tags')?.type === 'multipleSelects' ? byName('tags') : null),
+      media: byName('image'),
     };
     if (!f.date) continue;
     let offset;
@@ -131,8 +145,9 @@ async function loadPosts(env, client, start, end) {
         const statusName = typeof status === 'string' ? status : status?.name;
         // "Edits Needed" rows stay on the page with a banner (Morgan, 2026-10-16).
         const editsNeeded = /^edits needed$/i.test(String(statusName || '').trim());
-        if (statusName !== 'Done' && !editsNeeded) { unfinished++; continue; }
-        const plats = f.platforms ? (v[f.platforms.id] || []).map(x => (typeof x === 'string' ? x : x.name)) : [];
+        if (!READY.test(String(statusName || '').trim()) && !editsNeeded) continue;
+        let plats = f.platforms ? (v[f.platforms.id] || []).map(x => (typeof x === 'string' ? x : x.name)) : [];
+        if (f.platforms && !/^platforms$/i.test(f.platforms.name.trim())) plats = plats.filter(x => NETWORKS.has(String(x).trim().toLowerCase()));
         const media = (f.media ? v[f.media.id] || [] : []).map(a => ({
           url: a.url, type: a.type || '', w: a.width, h: a.height,
           thumb: a.thumbnails?.large?.url || null,
@@ -149,10 +164,26 @@ async function loadPosts(env, client, start, end) {
   }
   posts.sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
   for (const x of posts) { const d = new Date(x.date + 'T00:00:00Z'); x.day = DAYS[d.getUTCDay()]; x.dateLabel = label(d); }
-  const out = { posts, unfinished };
+  // No count of unfinished rows: what else sits in a working calendar is internal.
+  const out = { posts, unfinished: 0 };
   // Attachment URLs from Airtable last about two hours; five minutes of cache is safe.
   await env.REVIEW.put(cacheKey, JSON.stringify(out), { expirationTtl: 300 });
   return out;
+}
+
+// Edits Needed rows show only when this client commented on them this week; otherwise they are the team's own.
+const visible = (posts, state) => posts.filter(x => !x.editsNeeded || (state.comments || []).some(c => c.post === x.id));
+
+// Video posters stored by weekly-review.mjs mark-ready, keyed by record id.
+async function addCovers(env, code, posts) {
+  const vids = posts.filter(x => x.media.some(m => m.type.startsWith('video/')) && !x.media.some(m => !m.type.startsWith('video/')));
+  if (!vids.length) return posts;
+  const keys = new Set((await env.REVIEW.list({ prefix: `img:${code}:cover-` })).keys.map(k => k.name));
+  return posts.map(x => {
+    const rec = x.id.split(':')[1];
+    if (!vids.includes(x) || !keys.has(`img:${code}:cover-${rec}`)) return x;
+    return { ...x, media: [...x.media, { url: `https://weekly-review.morgan-2bf.workers.dev/img?c=${code}&k=cover-${rec}`, type: 'image/jpeg' }] };
+  });
 }
 
 // ---------- routes ----------
@@ -162,10 +193,11 @@ async function week(env, code, draftKey) {
   const draft = draftKey ? await env.REVIEW.get('draft:' + code, 'json') : null;
   const isDraft = !!(draft && draft.draftKey === draftKey);
   const { start, end } = isDraft ? { start: new Date(draft.weekStart + 'T00:00:00Z'), end: addDays(new Date(draft.weekStart + 'T00:00:00Z'), 6) } : reviewWeek(client.tz);
-  const { posts, unfinished } = await loadPosts(env, client, start, end);
+  const loaded = await loadPosts(env, client, start, end);
   // An empty draft (no posts of ours last week) previews the week with no highlights section.
   const insights = isDraft ? (draft.empty ? null : { ...draft, draftKey: undefined, draft: true }) : await env.REVIEW.get('insights:' + code, 'json');
   const state = (await env.REVIEW.get(`review:${code}:${ymd(start)}`, 'json')) || { approvals: {}, comments: [], submitted: null };
+  const posts = await addCovers(env, code, visible(loaded.posts, state)), unfinished = 0;
   // Soft deadline: Monday 9 AM of the review week, client's own time (Morgan, 2026-09-30).
   const nowLocal = new Intl.DateTimeFormat('en-CA', { timeZone: client.tz || 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).format(new Date()).replace(', ', 'T');
   const deadline = { label: `Monday, ${label(start)} at 9 AM`, passed: nowLocal >= `${ymd(start)}T09` };
@@ -192,7 +224,7 @@ async function action(env, kind, body) {
   const state = (await env.REVIEW.get(key, 'json')) || { approvals: {}, comments: [], submitted: null };
   const held = isHeld(client, start);
 
-  // Writes one approval or comment to the Airtable Preview row and to state. Returns whether a
+  // Writes one approval or comment to the working calendar row and to state. Returns whether a
   // comment's Edits Needed flip worked; throws if the Airtable comment itself fails.
   const record = async (k, post, value) => {
     const [tableId, recordId] = post.split(':');
@@ -215,7 +247,7 @@ async function action(env, kind, body) {
     if (held) return json({ error: 'held week: send with the review' }, 409);
     if (!validPost(body.post)) return json({ error: 'bad post' }, 400);
     // Only posts that are actually on this week's page can be touched.
-    const { posts } = await loadPosts(env, client, start, reviewWeek(client.tz).end);
+    const posts = visible((await loadPosts(env, client, start, reviewWeek(client.tz).end)).posts, state);
     if (!posts.some(x => x.id === body.post)) return json({ error: 'post not in this week' }, 400);
     const msg = kind === 'comment' ? clean(body.text, 2000) : !!body.approved;
     if (kind === 'comment' && !msg) return json({ error: 'empty' }, 400);
@@ -226,14 +258,14 @@ async function action(env, kind, body) {
     // (Jessica at JVI and Lew at ECCO, 2026-10-16, never alerted).
     if (kind === 'comment') {
       const x = posts.find(y => y.id === body.post);
-      const row = flagged ? 'Saved as a comment on the Airtable Preview row, and the row is now Edits Needed.' : 'Saved as a comment on the Airtable Preview row. Setting the row to Edits Needed FAILED, so set it by hand.';
+      const row = flagged ? 'Saved as a comment on the working calendar row, and the row is now Edits Needed.' : 'Saved as a comment on the working calendar row. Setting the row to Edits Needed FAILED, so set it by hand.';
       await telegram(env, [`Review page comment from ${client.name}`, `${name} on ${x ? `${x.day} ${x.dateLabel}, ${x.title}` : 'a post'}:`, `"${state.comments[state.comments.length - 1].text}"`, '', row].join('\n').replace(/[—–]/g, ','));
     }
     return json({ ok: true, state });
   }
 
   if (kind === 'submit') {
-    const { posts } = await loadPosts(env, client, start, reviewWeek(client.tz).end);
+    const posts = visible((await loadPosts(env, client, start, reviewWeek(client.tz).end)).posts, state);
     const where = id => { const x = posts.find(y => y.id === id); return x ? `${x.day} ${x.dateLabel}, ${x.title}` : 'A post'; };
     // Held weeks: post this batch first. Each item stands alone, so one failed write is reported and
     // handed back to the page to retry instead of losing the rest.
@@ -260,7 +292,7 @@ async function action(env, kind, body) {
     const lines = [`${client.name} weekly review ${again && held ? 'sent again' : 'sent'} by ${name}: ${approved} approved, ${commented} with comments, ${open} left open.`];
     if (held) {
       // Only what this send added, so a second send reads as new notes rather than a repeat.
-      lines.push(added.length ? `${added.length} new ${added.length === 1 ? 'comment' : 'comments'}, saved on the Airtable Preview rows and set to Edits Needed:` : 'No new comments in this send.');
+      lines.push(added.length ? `${added.length} new ${added.length === 1 ? 'comment' : 'comments'}, saved on the working calendar rows and set to Edits Needed:` : 'No new comments in this send.');
       for (const c of added) lines.push('', where(c.post), `${name}: "${c.text}"`);
       if (noFlag.length) lines.push('', `Setting Edits Needed FAILED on ${noFlag.map(where).join('; ')}. Set it by hand.`);
       if (failed.length) lines.push('', `${failed.length} ${failed.length === 1 ? 'item' : 'items'} did not save to Airtable; the page asked them to send again:`, ...failed.map(f => `${where(f.post)}${f.text ? `: "${f.text}"` : f.approved ? ': approval' : ': approval withdrawn'}`));
