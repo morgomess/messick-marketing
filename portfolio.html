@@ -1388,6 +1388,20 @@ src="https://www.facebook.com/tr?id=1294794672598859&ev=PageView&noscript=1"
   // Play videos only while on screen; pause off screen. Saves load and CPU.
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      ent
+      entries.forEach(function(e){
+        var v = e.target;
+        if(e.isIntersecting){ var p = v.play(); if(p && p.catch){ p.catch(function(){}); } }
+        else { v.pause(); }
+      });
+    }, { rootMargin: '150px 0px', threshold: 0.1 });
+    grid.querySelectorAll('video').forEach(function(v){ io.observe(v); });
+    document.querySelectorAll('.cs-visual-grid video').forEach(function(v){ io.observe(v); });
+  } else {
+    grid.querySelectorAll('video').forEach(function(v){ v.setAttribute('autoplay',''); });
+    document.querySelectorAll('.cs-visual-grid video').forEach(function(v){ v.setAttribute('autoplay',''); });
+  }
+})();
+</script>
 
-[truncated at 60000 of 60656 chars]
+</body>
+</html>
