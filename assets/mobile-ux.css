@@ -140,3 +140,20 @@
   .post-hero .hero-actions{gap:0}
   .post-hero .hero-actions>*+*{margin-top:.6rem}
 }
+
+/* Keep the document inside the phone viewport, including iOS Safari.
+   The body-only overflow:clip rule is not sufficient on all mobile engines. */
+@media(max-width:960px){
+  html,body{max-width:100%;overflow-x:hidden}
+  #hero .hero-track,#hero .hero-sticky{width:100%;max-width:100%;min-width:0}
+  #hero .stage,#hero .hero-copy,#hero .search-col,#hero .panel,#hero .search-text{min-width:0}
+  #hero .hero-sticky::after{top:0;right:0;transform:none}
+  .contact-grid>*,.svc-card-unified>*,.port-preview-grid>*{min-width:0}
+  .contact-email a,.footer-email a{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:680px){
+  .port-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .contact-grid,.cf-row{grid-template-columns:minmax(0,1fr)}
+}
