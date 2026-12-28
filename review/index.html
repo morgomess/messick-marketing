@@ -79,6 +79,7 @@
   .plats{display:flex;gap:5px;flex-wrap:wrap}
   .plat{font-size:11px;font-weight:600;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:var(--well);color:var(--ink)}
   .edits{margin:0 16px 12px;padding:10px 12px;border-radius:10px;background:#fdf3e1;border:1px solid #e9c98b;color:#7a5410;font-size:13px;line-height:1.45}
+  .live{margin:0 16px 10px;font:600 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ok)}
   .edits b{display:block;margin-bottom:3px;font:600 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
   .post .title{padding:0 16px 12px;font-weight:500;font-size:15px;color:var(--steel)}
   .media{background:var(--well)}
@@ -308,6 +309,7 @@ function render(){
     h += `<article class="post" data-id="${esc(p.id)}">
       <div class="post-top"><div class="day">${esc(p.day)} <span>${esc(p.dateLabel)}</span></div><div class="plats">${p.platforms.map(x => `<span class="plat">${esc(x)}</span>`).join('')}</div></div>
       ${p.editsNeeded ? `<div class="edits"><b>Edits needed</b><span>Our team is updating this post. The new version will appear here once it's ready.</span></div>` : ''}
+      ${p.live ? `<div class="live">${p.live === 'posted' ? 'Posted' : 'Scheduled'}</div>` : ''}
       ${p.title ? `<div class="title">${esc(p.title)}</div>` : ''}
       ${mediaHtml(p)}
       <div class="body">
