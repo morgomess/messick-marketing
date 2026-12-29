@@ -1024,6 +1024,7 @@ var mm_ai_proxy_worker_default = {
     const statePath = new URL(request.url).pathname;
     if (statePath === "/state") return handleState(request, env);
     if (statePath === "/login") return handleLogin(request, env);
+    if (statePath === "/renew") return handleRenew(request, env);
     if (statePath === "/revenue") return handleRevenue(request, env);
     if (statePath === "/moxie-webhook") return handleMoxieWebhook(request, env);
     const corsHeaders = {
@@ -1343,6 +1344,17 @@ async function handleLogin(request, env) {
   return jsonState({ token: `${exp}.${await hmacSign(env.DASH_TOKEN_SECRET, String(exp))}`, exp });
 }
 __name(handleLogin, "handleLogin");
+// A login code that is still good can swap itself for a fresh 30-day one, so Mo's PC never needs a
+// manual login each month (Morgan, 2026-12-29). An expired or wrong code gets nothing. Rotating
+// DASH_TOKEN_SECRET still voids every code at once, renewed ones included.
+async function handleRenew(request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { headers: CORS_STATE });
+  if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: CORS_STATE });
+  if (!await requireAuth(request, env)) return jsonState({ error: "unauthorized" }, 401);
+  const exp = Date.now() + TOKEN_TTL_MS;
+  return jsonState({ token: `${exp}.${await hmacSign(env.DASH_TOKEN_SECRET, String(exp))}`, exp });
+}
+__name(handleRenew, "handleRenew");
 async function handleState(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { headers: CORS_STATE });
   if (!await requireAuth(request, env)) return jsonState({ error: "unauthorized" }, 401);
