@@ -80,9 +80,15 @@
   </url>
   <url>
     <loc>https://messickmarketing.com/blog/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://messickmarketing.com/blog/how-to-market-an-office-based-lab</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messickmarketing.com/blog/how-to-launch-new-service-specialty-practice-first-90-days</loc>
