@@ -302,7 +302,7 @@ function wire(el){
     const a = b.dataset.a;
     let note;
     if (a === 'reject' || a === 'regenerate') {
-      note = prompt(a === 'reject' ? 'Why reject it? (optional)' : 'What should change in the new version? (optional)');
+      note = prompt(a === 'reject' ? 'What should change? Your comment sends it back to be redone. Leave this blank to drop the post for good.' : 'What should change in the new version? (optional)');
       if (note === null) return;
     }
     el.classList.add('busy');
@@ -314,11 +314,11 @@ function wire(el){
       }
       if (a === 'save') toast('Saved.');
       else {
-        await call('/aios/' + a, { id: it.id, note });
+        const res = await call('/aios/' + a, { id: it.id, note });
         if (a === 'approve') { it.approval = 'Approved'; it.metricool = it.type === 'Blog' || it.needsVideo ? it.metricool : 'Ready to Push'; toast(it.type === 'Blog' ? 'Approved. It publishes on its date.' : it.needsVideo ? 'Script approved. It queues once the video is attached.' : 'Approved and queued for Metricool.'); }
         if (a === 'retry') { it.metricool = 'Ready to Push'; it.response = ''; toast('Queued again for Metricool.'); }
         if (a === 'unapprove') { it.approval = 'Ready for Review'; it.metricool = 'Not Queued'; toast('Back in review.'); }
-        if (a === 'reject' || a === 'regenerate') { items = items.filter(x => x !== it); toast(a === 'reject' ? 'Rejected.' : 'Regenerating. The new version shows up here within about 15 minutes.'); }
+        if (a === 'reject' || a === 'regenerate') { items = items.filter(x => x !== it); toast(res.redo ? 'Sent back to be redone. The new version shows up here, usually within 15 minutes. A new graphic or video takes longer.' : 'Dropped.'); }
       }
       render();
     } catch (e) { el.classList.remove('busy'); toast(e.message); }

@@ -7,8 +7,10 @@
 //   POST /aios/approve    {k,id}          Social Post: Approved + Ready to Push (refuses past slots). Blog: Approved.
 //   POST /aios/retry      {k,id}          Approved + Failed with a future date: back to Ready to Push
 //   POST /aios/unapprove  {k,id}          back to Ready for Review / Not Queued, only before Metricool has it
-//   POST /aios/reject     {k,id,note?}    Rejected + Not Queued, note into Revision Notes
-//   POST /aios/regenerate {k,id,note?}    old record Rejected; brief back to Ready for Generation, note appended to Angle/Hook
+//   POST /aios/reject     {k,id,note?}    no note: Rejected + Not Queued, the post is dropped.
+//                                         with a note: same as regenerate (Morgan, 2027-01-01: a comment means redo it)
+//   POST /aios/regenerate {k,id,note?}    old record Rejected; brief back to Ready for Generation, note appended to Angle/Hook,
+//                                         Publishing Date moved to two days out when the old slot is closer than that
 //   POST /aios/idea       {k,brand,idea}  new Inbox row (Status New, Related Brand) for the */15 intake
 
 const AIOS = {
@@ -162,20 +164,26 @@ export async function aios(req, env, url, { json, at, clean }) {
 
     if (p === '/aios/reject' || p === '/aios/regenerate') {
       if (IN_METRICOOL.has(mc)) return json({ error: 'Already in Metricool. Remove it there.' }, 409);
-      const regen = p === '/aios/regenerate', note = clean(body.note, 1000);
+      const note = clean(body.note, 1000), regen = p === '/aios/regenerate' || !!note;
       const fields = { 'Approval Status': 'Rejected', 'Metricool Status': 'Not Queued' };
-      if (note || regen) fields['Revision Notes'] = [f['Revision Notes'], (regen ? 'Regenerated' : 'Rejected') + (note ? ': ' + note : '')].filter(Boolean).join('\n');
+      if (regen) fields['Revision Notes'] = [f['Revision Notes'], regen ? 'Regenerated' + (note ? ': ' + note : '') : 'Rejected'].filter(Boolean).join('\n');
       if (regen) {
         const briefId = (f.Brief || [])[0];
         if (!briefId) return json({ error: 'No linked brief to regenerate from.' }, 409);
         const brief = await at(env, `${AIOS.base}/${AIOS.brief}/${briefId}`);
         if (!nameOf(brief.fields['Content Type'])) return json({ error: 'The brief has no Content Type. Set it in Airtable first.' }, 409);
         const bf = { Status: 'Ready for Generation' };
-        if (note) bf['Angle/Hook'] = `${brief.fields['Angle/Hook'] || ''}\n\nRevision note: ${note}`.trim();
+        const angle = brief.fields['Angle/Hook'] || '';
+        // Product post briefs hold only a reason, not the message, so the writer needs the last caption to revise.
+        const last = /^Product post \(/.test(angle) ? `\n\nCaption to revise: ${clean(f['Generated Copy'], 3000)}${f['Publishing Link'] ? `\nLink: ${f['Publishing Link']}` : ''}` : '';
+        // The feed graphics and DSDD Reel runners read "Revision note: " lines too. Keep each on one line.
+        if (note) bf['Angle/Hook'] = `${angle}${last}\n\nRevision note: ${note}`.trim();
+        const soonest = Date.now() + 2 * 864e5, when = Date.parse(f['Publish Date'] || '');
+        if (when && when < soonest) bf['Publishing Date'] = new Date(soonest).toLocaleDateString('en-CA', { timeZone: AIOS.tz });
         await at(env, `${AIOS.base}/${AIOS.brief}`, { method: 'PATCH', body: JSON.stringify({ typecast: true, records: [{ id: briefId, fields: bf }] }) });
       }
       await patchGen(r.id, fields);
-      return json({ ok: true });
+      return json({ ok: true, redo: regen });
     }
     return json({ error: 'not found' }, 404);
   } catch (e) {
