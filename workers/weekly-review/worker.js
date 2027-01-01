@@ -189,6 +189,18 @@ async function addCovers(env, code, posts) {
   });
 }
 
+// Approved highlights are stored per review week, so approving next week's on Thursday night never
+// takes the current week's off the client's page. The unkeyed record is the pre-2026-12-31 format.
+async function liveInsights(env, code, weekStart) {
+  return (await env.REVIEW.get(`insights:${code}:${weekStart}`, 'json')) || (await env.REVIEW.get('insights:' + code, 'json'));
+}
+const putInsights = (env, code, b) => env.REVIEW.put(`insights:${code}:${b.weekStart}`, JSON.stringify(b), { expirationTtl: 60 * 60 * 24 * 60 });
+async function dropInsights(env, code, weekStart) {
+  await env.REVIEW.delete(`insights:${code}:${weekStart}`);
+  const old = await env.REVIEW.get('insights:' + code, 'json');
+  if (old && old.weekStart === weekStart) await env.REVIEW.delete('insights:' + code);
+}
+
 // ---------- routes ----------
 async function week(env, code, draftKey) {
   const client = await getClient(env, code);
@@ -198,7 +210,7 @@ async function week(env, code, draftKey) {
   const { start, end } = isDraft ? { start: new Date(draft.weekStart + 'T00:00:00Z'), end: addDays(new Date(draft.weekStart + 'T00:00:00Z'), 6) } : reviewWeek(client.tz);
   const loaded = await loadPosts(env, client, start, end);
   // An empty draft (no posts of ours last week) previews the week with no highlights section.
-  const insights = isDraft ? (draft.empty ? null : { ...draft, draftKey: undefined, draft: true }) : await env.REVIEW.get('insights:' + code, 'json');
+  const insights = isDraft ? (draft.empty ? null : { ...draft, draftKey: undefined, draft: true }) : await liveInsights(env, code, ymd(start));
   const state = (await env.REVIEW.get(`review:${code}:${ymd(start)}`, 'json')) || { approvals: {}, comments: [], submitted: null };
   const posts = await addCovers(env, code, visible(loaded.posts, state)), unfinished = 0;
   // Soft deadline: Monday 9 AM of the review week, client's own time (Morgan, 2026-09-30).
@@ -350,10 +362,10 @@ async function admin(req, env, url) {
     const b = await req.json();
     if (!/^\d{4}-\d\d-\d\d$/.test(b.weekStart || '')) return json({ error: 'weekStart required' }, 400);
     if (/[—–]/.test(JSON.stringify(b))) return json({ error: 'em or en dash in client copy' }, 400);
-    await env.REVIEW.put('insights:' + c, JSON.stringify(b));
+    await putInsights(env, c, b);
     return json({ ok: true });
   }
-  if (p === '/admin/insights' && req.method === 'DELETE') { await env.REVIEW.delete('insights:' + c); return json({ ok: true }); }
+  if (p === '/admin/insights' && req.method === 'DELETE') { await dropInsights(env, c, ymd(reviewWeek().start)); return json({ ok: true }); }
   // Drafts: Morgan previews at /review/?c=<code>&d=<draftKey> before anything reaches the client.
   if (p === '/admin/draft' && req.method === 'PUT') {
     const b = await req.json();
@@ -367,8 +379,8 @@ async function admin(req, env, url) {
     const d = await env.REVIEW.get('draft:' + c, 'json');
     if (!d) return json({ error: 'no draft' }, 404);
     const { draftKey, ...live } = d;
-    if (live.empty) await env.REVIEW.delete('insights:' + c);
-    else await env.REVIEW.put('insights:' + c, JSON.stringify(live));
+    if (live.empty) await dropInsights(env, c, live.weekStart);
+    else await putInsights(env, c, live);
     await env.REVIEW.delete('draft:' + c);
     return json({ ok: true, weekStart: live.weekStart });
   }
